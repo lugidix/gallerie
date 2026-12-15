@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hôtel Albâtre — sur la falaise, face à la Manche</title>
+<meta name="claude:search" content="Site d'un hôtel imaginaire de vingt-quatre chambres posé sur une falaise de craie face à la Manche. On y parcourt les chambres, la table, le bain et une carte de la côte, puis on réserve. Direction minimaliste en papier craie, indigo de mer et rouge, grandes photos qui se dévoilent au défilement.">
+<meta name="description" content="Hôtel Albâtre : vingt-quatre chambres sur la falaise, une table qui suit la marée, un sauna tourné vers le large.">
+<meta name="theme-color" content="#1d2747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/controles.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d2747'/%3E%3Cpath d='M4 20h8l2-7 6-3 2-5h6M4 24h24' fill='none' stroke='%23f1efe9' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='12' r='2.4' fill='%23ee5d45'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="over">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="Hôtel Albâtre, accueil">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 21h9l2-8 7-3 2-6h10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 26h30M7 30h20" stroke="currentColor" stroke-width="1.4"/><circle cx="25" cy="12" r="2.4" fill="#ee5d45"/></svg>
+    <span>Albâtre</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="chambres.html">Chambres</a><a href="table.html">La table</a><a href="bain.html">Le bain</a><a href="index.html#lieu">Venir</a>
+    <a class="btn" href="reserver.html">Réserver une chambre</a>
+  </nav>
+  <a class="btn" href="reserver.html">Réserver</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-t">
+  <div class="bg"><img src="img/hero.webp" width="2000" height="1333" alt="Falaises de craie au crépuscule, la mer calme à leur pied" fetchpriority="high"></div>
+  <div class="wrap">
+    <p class="label rv" style="color:#e9e6df">Hôtel sur la falaise, Côte d’Albâtre</p>
+    <h1 id="hero-t"><span class="ln"><span>Dormir</span></span><span class="ln" style="--i:1"><span>au bord</span></span><span class="ln" style="--i:2"><span><em>de la craie</em></span></span></h1>
+    <div class="hero-foot rv" style="--i:5">
+      <p>Vingt-quatre chambres à quarante mètres du bord, une table qui suit la marée, un sauna tourné vers le large.</p>
+      <div class="tide" data-tide aria-live="off">
+        <svg viewBox="0 0 64 28" aria-hidden="true"><path class="w" d="M0 15 q6 -5 12 0 t12 0 t12 0 t12 0"/><line x1="60" y1="3" x2="60" y2="25" stroke="currentColor" stroke-width="1" opacity=".55"/><rect class="lvl" x="55" y="14" width="10" height="2.6"/></svg>
+        <div><b>La marée</b><small>Calcul en cours</small></div>
+      </div>
+      <a class="btn" href="reserver.html">Réserver une chambre <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="intro-t">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="intro-t" class="rv">Un hôtel posé sur quatre-vingt-dix millions d’années de craie.</h2>
+      <div class="txt rv" style="--i:2">
+        <p class="lede">Albâtre occupe une ancienne station de signaux, entre deux valleuses du Pays de Caux.</p>
+        <p class="muted">Nous l’avons ouverte au vent sans la déplacer : des murs épais, de grandes baies tournées vers le nord-ouest, et rien entre le lit et la Manche. On vient ici pour la lumière qui change toutes les dix minutes, pour le sentier des douaniers et pour dîner de ce que la mer a laissé le matin.</p>
+        <a class="more" href="#lieu">Voir où nous sommes <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="figs" data-loop>
+      <div class="fig">
+        <div class="art"><svg viewBox="0 0 200 120" class="win" aria-hidden="true"><path d="M4 116 H196 M10 116 V18 L100 6 L190 18 V116" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="22" y="28" width="17" height="13"/><rect class="on" x="22" y="28" width="17" height="13" style="--d:5"/><rect x="49" y="28" width="17" height="13"/><rect class="on" x="49" y="28" width="17" height="13" style="--d:18"/><rect x="76" y="28" width="17" height="13"/><rect class="on" x="76" y="28" width="17" height="13" style="--d:22"/><rect x="103" y="28" width="17" height="13"/><rect class="on" x="103" y="28" width="17" height="13" style="--d:15"/><rect x="130" y="28" width="17" height="13"/><rect class="on" x="130" y="28" width="17" height="13" style="--d:7"/><rect x="157" y="28" width="17" height="13"/><rect class="on" x="157" y="28" width="17" height="13" style="--d:14"/><rect x="22" y="49" width="17" height="13"/><rect class="on" x="22" y="49" width="17" height="13" style="--d:23"/><rect x="49" y="49" width="17" height="13"/><rect class="on" x="49" y="49" width="17" height="13" style="--d:21"/><rect x="76" y="49" width="17" height="13"/><rect class="on" x="76" y="49" width="17" height="13" style="--d:6"/><rect x="103" y="49" width="17" height="13"/><rect class="on" x="103" y="49" width="17" height="13" style="--d:19"/><rect x="130" y="49" width="17" height="13"/><rect class="on" x="130" y="49" width="17" height="13" style="--d:13"/><rect x="157" y="49" width="17" height="13"/><rect class="on" x="157" y="49" width="17" height="13" style="--d:16"/><rect x="22" y="70" width="17" height="13"/><rect class="on" x="22" y="70" width="17" height="13" style="--d:8"/><rect x="49" y="70" width="17" height="13"/><rect class="on" x="49" y="70" width="17" height="13" style="--d:0"/><rect x="76" y="70" width="17" height="13"/><rect class="on" x="76" y="70" width="17" height="13" style="--d:9"/><rect x="103" y="70" width="17" height="13"/><rect class="on" x="103" y="70" width="17" height="13" style="--d:11"/><rect x="130" y="70" width="17" height="13"/><rect class="on" x="130" y="70" width="17" height="13" style="--d:3"/><rect x="157" y="70" width="17" height="13"/><rect class="on" x="157" y="70" width="17" height="13" style="--d:17"/><rect x="22" y="91" width="17" height="13"/><rect class="on" x="22" y="91" width="17" height="13" style="--d:2"/><rect x="49" y="91" width="17" height="13"/><rect class="on" x="49" y="91" width="17" height="13" style="--d:1"/><rect x="76" y="91" width="17" height="13"/><rect class="on" x="76" y="91" width="17" height="13" style="--d:20"/><rect x="103" y="91" width="17" height="13"/><rect class="on" x="103" y="91" width="17" height="13" style="--d:12"/><rect x="130" y="91" width="17" height="13"/><rect class="on" x="130" y="91" width="17" height="13" style="--d:4"/><rect x="157" y="91" width="17" height="13"/><rect class="on" x="157" y="91" width="17" height="13" style="--d:10"/></svg></div>
+        <p class="n num" data-count="24">24</p>
+        <p>chambres, et pas une de plus : chacune a sa baie sur la mer.</p>
+      </div>
+      <div class="fig">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true">
+          <path class="draw" style="--len:330" d="M0 22 H40 L44 19 H92 L94 32 L98 46 L95 60 L101 74 L98 90 L104 106" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M104 106 H200 M0 112 H200" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <rect x="52" y="11" width="18" height="8" fill="none" stroke="var(--red)" stroke-width="1.2"/>
+          <line x1="96" y1="19" x2="160" y2="19" stroke="currentColor" stroke-dasharray="2 4" opacity=".6"/>
+          <g class="rise"><line x1="160" y1="19" x2="160" y2="106" stroke="var(--red)" stroke-width="1.2"/><path d="M154 19 H166 M154 106 H166" stroke="var(--red)" stroke-width="1.2"/></g>
+        </svg></div>
+        <p class="n num"><span data-count="62">62</span><small>m</small></p>
+        <p>au-dessus de l’eau. Les marches de la valleuse mènent à la grève.</p>
+      </div>
+      <div class="fig">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true">
+          <defs><clipPath id="tide-clip"><rect x="0" y="0" width="200" height="120"/></clipPath></defs>
+          <path d="M0 52 H200 M0 92 H200" stroke="currentColor" stroke-dasharray="3 4" opacity=".55"/>
+          <text x="0" y="46" style="font:500 11px var(--sans);fill:currentColor">pleine mer</text>
+          <text x="0" y="86" style="font:500 11px var(--sans);fill:currentColor">basse mer</text>
+          <g clip-path="url(#tide-clip)"><g class="sea"><g class="swell"><path d="M0 70 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V130 H0 Z" fill="color-mix(in oklab, var(--red) 14%, transparent)" stroke="var(--red)" stroke-width="1.4"/></g></g></g>
+        </svg></div>
+        <p class="n num"><span data-count="9">9</span><small>m</small></p>
+        <p>de marnage par grande marée : la grève double de largeur deux fois par jour.</p>
+      </div>
+      <div class="fig">
+        <div class="art"><svg viewBox="0 0 200 120" aria-hidden="true">
+          <defs><linearGradient id="beam-g" x1="0" x2="1"><stop offset="0" stop-color="#ee5d45" stop-opacity=".55"/><stop offset="1" stop-color="#ee5d45" stop-opacity="0"/></linearGradient></defs>
+          <polygon class="beam" points="60,40 200,20 200,60" fill="url(#beam-g)"/>
+          <path d="M53 112 L56 48 H64 L67 112 Z M52 48 H68 M55 34 H65 V48 M54 34 L60 28 L66 34" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <circle cx="60" cy="41" r="3.2" fill="#ee5d45"/>
+          <path d="M0 112 H200" stroke="currentColor" stroke-width="1" opacity=".5"/>
+        </svg></div>
+        <p class="n num" data-count="6">6<small>s</small></p>
+        <p>entre deux éclats du feu de la pointe, qui balaie les chambres toute la nuit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="ch-t">
+  <div class="wrap">
+    <div class="head-row">
+      <div><p class="label rv">Chambres</p><h2 id="ch-t" class="rv" style="--i:1">Quatre façons<br>de regarder la mer</h2></div>
+      <a class="more rv" style="--i:2" href="chambres.html">Toutes les chambres <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="stairs">
+      <a class="room-card" href="chambres.html#vigie">
+        <div class="ph"><img src="img/ch-vigie.webp" width="1400" height="933" alt="Lit blanc près d’une grande fenêtre, lumière du matin" loading="lazy"></div>
+        <div class="meta"><h3>Vigie</h3><span class="price">dès 240 €</span></div>
+        <p class="sub">22 m², douche à l’italienne, plein ouest.</p>
+      </a>
+      <a class="room-card" href="chambres.html#falaise">
+        <div class="ph"><img src="img/ch-falaise.webp" width="1400" height="2100" alt="Lit en lin blanc, une branche d’eucalyptus contre un mur clair" loading="lazy"></div>
+        <div class="meta"><h3>Falaise</h3><span class="price">dès 320 €</span></div>
+        <p class="sub">34 m², baignoire, fauteuil à la fenêtre.</p>
+      </a>
+      <a class="room-card" href="chambres.html#grand-large">
+        <div class="ph"><img src="img/voilage.webp" width="1200" height="1600" alt="Voilage léger traversé par le soleil devant une porte-fenêtre" loading="lazy"></div>
+        <div class="meta"><h3>Grand Large</h3><span class="price">dès 450 €</span></div>
+        <p class="sub">48 m², bain face à la mer, salon.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="La falaise">
+  <div class="bg"><img src="img/falaise-blanche.webp" width="1600" height="1067" alt="Falaise de craie blanche qui plonge dans une mer pâle" loading="lazy"></div>
+  <div class="wrap">
+    <blockquote class="rv">La falaise recule d’une vingtaine de centimètres par an. L’hôtel est à quarante mètres du bord : nous avons le temps.</blockquote>
+    <cite class="rv" style="--i:1">Valleuse d’Albâtre, face au nord-ouest</cite>
+  </div>
+</section>
+
+<section class="sec deep" aria-labelledby="table-t">
+  <div class="wrap mosaic">
+    <div class="txt">
+      <p class="label rv">La table</p>
+      <h2 id="table-t" class="rv" style="--i:1">Marée</h2>
+      <p class="lede rv" style="--i:2">Le menu s’écrit chaque matin, d’après la criée de Fécamp et le coefficient du jour.</p>
+      <ul class="specs rv" style="--i:3">
+        <li><span>Menu de la marée, sept temps</span><span class="price">95 €</span></li>
+        <li><span>Accord cidres et vins</span><span class="price">55 €</span></li>
+        <li><span>Dîner, du jeudi au lundi</span><span>19 h 30 – 22 h</span></li>
+        <li><span>Petit-déjeuner, tous les jours</span><span>7 h 30 – 10 h 30</span></li>
+      </ul>
+      <a class="btn rv" style="--i:4" href="table.html">Découvrir la table <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="ph m1"><img src="img/huitre.webp" width="1200" height="1800" alt="Une huître ouverte sur fond noir" loading="lazy"></div>
+    <div class="ph m2"><img src="img/plat-sauce.webp" width="1400" height="1400" alt="Le chef nappe un poisson d’un beurre blanc" loading="lazy"></div>
+    <div class="ph m3"><img src="img/salle.webp" width="844" height="1500" alt="Salle à manger sobre, chaises de bois clair" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="bain-t">
+  <div class="wrap overlap">
+    <div class="ph o1"><img src="img/sauna-mer.webp" width="1400" height="1050" alt="Intérieur d’un sauna en bois, une fenêtre ouverte sur l’eau" loading="lazy"></div>
+    <div class="ph o2"><img src="img/vapeur.webp" width="1000" height="1500" alt="Vapeur qui s’élève des pierres chaudes" loading="lazy"></div>
+    <div class="txt">
+      <p class="label rv">Le bain</p>
+      <h2 id="bain-t" class="rv" style="--i:1">Chaud, puis la&nbsp;Manche</h2>
+      <ul class="specs rv" style="--i:2">
+        <li><span>Sauna face au large</span><span class="num">85 °C</span></li>
+        <li><span>Bassin d’eau de mer</span><span class="num">31 °C</span></li>
+        <li><span>La Manche, en contrebas</span><span class="num">9 – 18 °C</span></li>
+      </ul>
+      <a class="more rv" style="--i:3" href="bain.html">Composer son rituel <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="journee" aria-labelledby="day-t" data-day>
+  <div class="wrap head-row" style="margin-bottom:clamp(32px,5vw,56px)">
+    <div><p class="label rv">Une journée ici</p><h2 id="day-t" class="rv" style="--i:1">De 7 h 10 au dernier éclat du phare</h2></div>
+    <div class="day-ctl rv" style="--i:2"><button type="button" data-prev aria-label="Moment précédent">←</button><button type="button" data-next aria-label="Moment suivant">→</button></div>
+  </div>
+  <ol class="day" tabindex="0" aria-label="Les moments d’une journée, défilement horizontal">
+    <li><div class="ph"><img src="img/matin.webp" width="1200" height="1800" alt="Tasse de café au soleil près d’une fenêtre" loading="lazy"></div><time>7 h 10</time><h4>Le café à la fenêtre</h4><p>Le soleil touche d’abord la falaise d’en face. Le café filtre est déjà dans la chambre.</p></li>
+    <li><div class="ph"><img src="img/sept-falaises.webp" width="1600" height="1201" alt="Falaises blanches au-dessus d’une plage de galets" loading="lazy"></div><time>9 h 00</time><h4>Le sentier des douaniers</h4><p>Le GR21 passe devant la porte. Deux heures jusqu’à Étretat, la navette vous ramène.</p></li>
+    <li><div class="ph"><img src="img/huitres.webp" width="1064" height="1500" alt="Huîtres sur glace avec des quartiers de citron" loading="lazy"></div><time>12 h 30</time><h4>Les huîtres de la cabane</h4><p>Au pied des marches, une douzaine et un verre de cidre sec, quand la marée le permet.</p></li>
+    <li><div class="ph"><img src="img/galets.webp" width="1000" height="1500" alt="Galets lisses et mer laiteuse en pose longue" loading="lazy"></div><time>15 h 00</time><h4>La grève à marée basse</h4><p>La mer s’est retirée de trois cents mètres. On marche sur les platiers jusqu’aux arches.</p></li>
+    <li><div class="ph"><img src="img/pierres.webp" width="1000" height="1500" alt="Pierres de sauna et pied nu sur le bois" loading="lazy"></div><time>17 h 30</time><h4>Le sauna chauffe</h4><p>Une louche d’eau de mer sur les galets, puis quarante marches jusqu’à la Manche.</p></li>
+    <li><div class="ph"><img src="img/greve.webp" width="1400" height="1050" alt="Grève en noir et blanc, la falaise à droite, la mer agitée" loading="lazy"></div><time>19 h 40</time><h4>Le soleil se couche dans l’eau</h4><p>Les chambres font face au nord-ouest : en juin, le soleil disparaît juste devant le lit.</p></li>
+    <li><div class="ph"><img src="img/plat-blanc.webp" width="1200" height="900" alt="Assiette blanche minimaliste, une bouchée et un trait de sauce" loading="lazy"></div><time>21 h 00</time><h4>Le septième temps</h4><p>Le dernier plat de Marée dépend du dernier bateau rentré. Personne ne le connaît à midi.</p></li>
+    <li><div class="ph"><img src="img/phare.webp" width="1125" height="1500" alt="Phare rouge et blanc au pied d’une falaise de craie" loading="lazy"></div><time>23 h 30</time><h4>Le feu veille</h4><p>Toutes les six secondes, un éclat passe sur le plafond. On finit par ne plus le voir.</p></li>
+  </ol>
+  <div class="track" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="sec deep" id="lieu" aria-labelledby="lieu-t">
+  <div class="wrap lieu">
+    <div class="map" data-loop><svg viewBox="0 0 700 600" role="img" aria-labelledby="map-t">
+<title id="map-t">Carte : l'hôtel Albâtre sur la côte, entre Étretat au sud-ouest et Fécamp au nord-est</title>
+<path class="swl" d="M90 120 q10 -5 20 0 t20 0"/><path class="swl" d="M210 200 q10 -5 20 0 t20 0"/><path class="swl" d="M60 300 q10 -5 20 0 t20 0"/><path class="swl" d="M380 120 q10 -5 20 0 t20 0"/><path class="swl" d="M300 240 q10 -5 20 0 t20 0"/><path class="swl" d="M500 90 q10 -5 20 0 t20 0"/><path class="swl" d="M160 330 q10 -5 20 0 t20 0"/><path class="swl" d="M430 200 q10 -5 20 0 t20 0"/>
+<path class="coast" d="M-10 470 L40 452 L78 440 L96 446 L112 430 L160 410 L205 398 L232 402 L250 386 L300 362 L338 346 L352 352 L368 336 L420 308 L468 286 L492 292 L506 272 L560 244 L612 214 L650 196 L710 170 L710 610 L-10 610 Z"/>
+<path class="hatch" d="M-6.4 468.7l2.4 6.6M0.7 466.1l4.1 11.3M7.9 463.6l5.8 16.0M15.0 461.0l2.4 6.6M22.1 458.4l4.1 11.3M29.3 455.9l5.8 16.0M36.4 453.3l2.4 6.6M43.8 450.8l2.1 6.7M51.4 448.4l3.6 11.4M59.0 446.0l5.1 16.2M66.6 443.6l2.1 6.7M74.2 441.2l3.6 11.4M82.5 441.5l-2.2 6.6M91.5 444.5l-3.8 11.4M98.7 443.3l4.9 4.9M104.0 438.0l8.5 8.5M109.3 432.7l12.0 12.0M115.4 428.6l2.7 6.5M122.3 425.7l4.6 11.1M129.1 422.9l6.5 15.7M136.0 420.0l2.7 6.5M142.9 417.1l4.6 11.1M149.7 414.3l6.5 15.7M156.6 411.4l2.7 6.5M163.8 409.0l1.8 6.8M171.2 407.0l3.1 11.6M178.8 405.0l4.4 16.4M186.2 403.0l1.8 6.8M193.8 401.0l3.1 11.6M201.2 399.0l4.4 16.4M209.5 398.7l-1.0 6.9M218.5 400.0l-1.8 11.9M227.5 401.3l-2.5 16.8M235.0 399.3l4.7 5.2M241.0 394.0l8.0 9.0M247.0 388.7l11.3 12.7M253.6 384.3l3.0 6.3M260.7 380.9l5.2 10.8M267.9 377.4l7.4 15.3M275.0 374.0l3.0 6.3M282.1 370.6l5.2 10.8M289.3 367.1l7.4 15.3M296.4 363.7l3.0 6.3M303.8 360.4l2.7 6.5M311.4 357.2l4.7 11.1M319.0 354.0l6.6 15.7M326.6 350.8l2.7 6.5M334.2 347.6l4.7 11.1M341.5 347.5l-2.8 6.4M348.5 350.5l-4.7 11.0M354.7 349.3l4.9 4.9M360.0 344.0l8.5 8.5M365.3 338.7l12.0 12.0M371.2 334.2l3.3 6.2M377.8 330.8l5.7 10.6M384.2 327.2l8.1 15.0M390.8 323.8l3.3 6.2M397.2 320.2l5.7 10.6M403.8 316.8l8.1 15.0M410.2 313.2l3.3 6.2M416.8 309.8l5.7 10.6M423.4 306.4l2.9 6.4M430.3 303.3l5.0 10.9M437.1 300.1l7.1 15.5M444.0 297.0l2.9 6.4M450.9 293.9l5.0 10.9M457.7 290.7l7.1 15.5M464.6 287.6l2.9 6.4M472.0 287.0l-1.7 6.8M480.0 289.0l-2.9 11.6M488.0 291.0l-4.1 16.5M494.3 288.7l5.7 4.0M499.0 282.0l9.8 6.9M503.7 275.3l13.9 9.7M509.4 270.2l3.2 6.2M516.1 266.8l5.5 10.7M522.9 263.2l7.8 15.1M529.6 259.8l3.2 6.2M536.4 256.2l5.5 10.7M543.1 252.8l7.8 15.1M549.9 249.2l3.2 6.2M556.6 245.8l5.5 10.7M563.2 242.1l3.5 6.1M569.8 238.4l6.0 10.4M576.2 234.6l8.5 14.7M582.8 230.9l3.5 6.1M589.2 227.1l6.0 10.4M595.8 223.4l8.5 14.7M602.2 219.6l3.5 6.1M608.8 215.9l6.0 10.4M615.2 212.5l3.0 6.3M621.5 209.5l5.1 10.8M627.8 206.5l7.3 15.4M634.2 203.5l3.0 6.3M640.5 200.5l5.1 10.8M646.8 197.5l7.3 15.4M653.3 194.6l2.8 6.4M660.0 191.7l4.8 11.0M666.7 188.8l6.8 15.6M673.3 185.9l2.8 6.4M680.0 183.0l4.8 11.0M686.7 180.1l6.8 15.6M693.3 177.2l2.8 6.4M700.0 174.3l4.8 11.0M706.7 171.4l6.8 15.6"/>
+<path class="gr" d="M46 478 L84 466 L102 472 L118 456 L166 436 L211 424 L238 428 L256 412 L306 388 L344 372 L358 378 L374 362 L426 334 L474 312 L498 318 L512 298 L566 270 L618 240 L656 222"/>
+<path class="road" d="M40 560 C140 520 220 470 300 440 S470 380 560 330 S650 280 700 262"/>
+<path class="road" d="M330 400 L330 440"/>
+<text class="t-sea" x="120" y="190">La Manche</text>
+<circle class="pin" cx="96" cy="458" r="4"/><text class="t-big" x="62" y="500">Étretat</text>
+<circle class="pin" cx="560" cy="256" r="4"/><text class="t-big" x="566" y="296">Fécamp</text>
+<g transform="translate(300 372)"><path d="M-4 0 L-2 -16 H2 L4 0 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="0" cy="-18" r="2.4" class="pin"/><text x="-48" y="18">Feu de la pointe</text></g>
+<g transform="translate(336 388)"><circle class="ring" r="9"/><circle class="pin" r="6"/><text x="16" y="5" class="t-big" style="font-size:20px">Albâtre</text></g>
+<text x="352" y="430" style="fill:#4a5170">D940</text>
+<text x="446" y="336" style="fill:#b2321f">Sentier GR21</text>
+<g transform="translate(600 540)"><path d="M0 0 H80" stroke="currentColor" stroke-width="1.2"/><path d="M0 -4 V4 M40 -3 V3 M80 -4 V4" stroke="currentColor"/><text x="0" y="22">0</text><text x="66" y="22">2 km</text></g>
+<g transform="translate(640 60)" class="on-sea"><path d="M0 18 L8 -6 L16 18 L8 12 Z" fill="currentColor"/><text class="on-sea" x="3" y="36">N</text></g>
+</svg></div>
+    <div class="txt">
+      <p class="label rv">Venir</p>
+      <h2 id="lieu-t" class="rv" style="--i:1">Entre Étretat et Fécamp</h2>
+      <p class="rv" style="--i:2">La navette de l’hôtel attend chaque train de l’après-midi. En voiture, on se gare en haut de la valleuse : le dernier kilomètre se fait à pied, ou dans notre voiturette électrique avec les bagages.</p>
+      <ul class="specs rv" style="--i:3">
+        <li><span>Paris Saint-Lazare → Bréauté</span><span>2 h 05</span></li>
+        <li><span>Navette depuis la gare</span><span>25 min, offerte</span></li>
+        <li><span>Voiture depuis Paris</span><span>2 h 40</span></li>
+        <li><span>Étretat par le GR21</span><span>14 km</span></li>
+        <li><span>Fécamp</span><span>9 km</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="cta-t">
+  <div class="wrap">
+    <div class="cta">
+      <div style="grid-column:1/9"><p class="label rv">Réserver</p><h2 id="cta-t" class="rv" style="--i:1">Les grandes marées de mars s’ouvrent à la réservation.</h2></div>
+      <p class="side muted rv" style="--i:2">Meilleur tarif sur ce site, petit-déjeuner offert dès deux nuits. Rien n’est débité avant l’arrivée.</p>
+    </div>
+    <form class="quick cm rv" style="--i:3" data-quick novalidate>
+      <div class="q"><label for="q-arr">Arrivée</label><input id="q-arr" name="arr" data-calendrier data-format="court" data-min="aujourdhui" data-suite="#q-dep" required></div>
+      <div class="q"><label for="q-dep">Départ</label><input id="q-dep" name="dep" data-calendrier data-format="court" data-apres="#q-arr" data-ecart-max="14" data-min="aujourdhui" required></div>
+      <div class="q"><label for="q-guests">Voyageurs</label><select id="q-guests" name="guests"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option></select></div>
+      <button class="btn" type="submit">Voir les chambres <span class="arr" aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Albâtre<i></i></p>
+    <div class="foot-grid">
+      <div>
+        <h2 class="h5">Nous trouver</h2>
+        <address><p>Hôtel Albâtre</p><p>Chemin de la Valleuse</p><p>Côte d’Albâtre, Normandie</p><p class="num">+33 2 00 00 00 00</p><p>bonjour@albatre.example</p></address>
+      </div>
+      <div>
+        <h2 class="h5">L’hôtel</h2>
+        <ul><li><a href="chambres.html">Chambres et suite</a></li><li><a href="table.html">Marée, la table</a></li><li><a href="bain.html">Le bain</a></li><li><a href="index.html#journee">Une journée ici</a></li><li><a href="reserver.html">Réserver</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">Arriver</h2>
+        <ul><li><a href="index.html#lieu">Train jusqu’à Bréauté, 2 h 05</a></li><li><a href="index.html#lieu">Navette de l’hôtel, 25 min</a></li><li><a href="index.html#lieu">Voiture depuis Paris, 2 h 40</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">La lettre des marées</h2>
+        <p style="font-size:15px">Une lettre par saison : grandes marées, menus, chambres libres.</p>
+        <form class="news cm" novalidate><label class="sr" for="news-mail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Adresse e-mail</label><input id="news-mail" type="email" required placeholder="Votre adresse e-mail" autocomplete="email"><button type="submit">S’inscrire →</button></form>
+        <p class="news-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Hôtel Albâtre. Hôtel imaginaire, site de démonstration : adresses, prix et disponibilités sont fictifs.</p>
+      <p>Photographies : <a href="https://unsplash.com/license">Unsplash</a>, licence libre. Dessins et plans : maison.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/controles.js"></script><script src="js/site.js"></script>
+</body>
+</html>

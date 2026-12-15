@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domaine de Brumeval · visite nocturne d'un manoir de 1786</title>
+<meta name="description" content="Visite nocturne en 3D du Domaine de Brumeval, manoir imaginaire de 1786 : la grille, l'allée, le hall, la bibliothèque, la salle de bal, la serre, la tour de l'observatoire et le jardin à l'aube.">
+<meta name="theme-color" content="#12110d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2312110d'/%3E%3Cpath d='M20 14H80V48C80 70 66 82 50 90C34 82 20 70 20 48Z' fill='none' stroke='%23e9a94b' stroke-width='5'/%3E%3Cpath d='M43 78V56H41V51H59V56H57V78Z' fill='%23e9a94b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/controles.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script defer src="js/controles.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="cm">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="blason" viewBox="0 0 100 100">
+      <path d="M20 14H80V48C80 70 66 82 50 90C34 82 20 70 20 48Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M24 18H76V48C76 67 64 78 50 85C36 78 24 67 24 48Z" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M60 34a10 10 0 1 1-20 0a10 10 0 1 1 20 0ZM62.5 31a8.5 8.5 0 1 0-17 0a8.5 8.5 0 1 0 17 0Z"/>
+      <path fill="currentColor" d="M43 78V56H41V51H44V53H47V51H50V53H53V51H56V53H59V51V56H57V78H51.6V71a1.6 1.6 0 0 0-3.2 0V78Z"/>
+      <path fill="currentColor" d="M33 26.8l.9 2.6h2.8l-2.2 1.7.8 2.6-2.3-1.6-2.3 1.6.8-2.6-2.2-1.7h2.8zM67 26.8l.9 2.6h2.8l-2.2 1.7.8 2.6-2.3-1.6-2.3 1.6.8-2.6-2.2-1.7h2.8zM50 18.1l.7 1.9h2l-1.6 1.2.6 1.9-1.7-1.2-1.7 1.2.6-1.9-1.6-1.2h2z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="evitement" href="#histoire">Aller au contenu sans la visite 3D</a>
+
+<!-- ============ intro ============ -->
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-titre">
+  <div class="intro-coeur">
+    <svg class="intro-blason" aria-hidden="true"><use href="#blason"/></svg>
+    <p class="surtitre">Val de Loire · fondé en 1786</p>
+    <h1 id="intro-titre" class="intro-nom">Domaine<br>de Brumeval</h1>
+    <div class="intro-charge" aria-live="polite">
+      <div class="jauge"><span id="jauge"></span></div>
+      <p id="charge-texte"><span class="nb" id="charge-pct">0</span> % · on allume les bougies</p>
+    </div>
+    <div class="intro-choix" hidden>
+      <button class="btn btn-plein" data-entrer="son">Entrer avec le son</button>
+      <button class="btn btn-contour" data-entrer="silence">Entrer en silence</button>
+    </div>
+  </div>
+  <p class="intro-pied">Un domaine imaginaire, construit pièce par pièce en 3D. Molette, flèches ou glisser pour avancer.</p>
+</div>
+
+<!-- ============ en-tête flottant ============ -->
+<header class="entete">
+  <a class="marque" href="#haut" aria-label="Domaine de Brumeval, retour au début">
+    <svg aria-hidden="true"><use href="#blason"/></svg><span>Brumeval</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#haut">La visite</a>
+    <a href="#histoire">Histoire</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#visites">Visites</a>
+    <a href="#plan">Plan</a>
+  </nav>
+  <div class="entete-outils">
+    <button class="outil" id="btn-son" aria-pressed="false" aria-label="Activer le son">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="ondes" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="outil" id="btn-auto" aria-pressed="false" aria-label="Lancer la visite automatique">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="lecture" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/><path class="pause" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn btn-plein btn-petit" href="#reserver">Réserver</a>
+  </div>
+</header>
+
+<!-- ============ la visite 3D ============ -->
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="voile-bas" aria-hidden="true"></div>
+<div id="raccord-blason" aria-hidden="true"><svg><use href="#blason"/></svg></div>
+<div id="raccord-lunette" aria-hidden="true"></div>
+
+<main id="haut">
+  <section id="visite" aria-label="Visite du domaine, de la grille au jardin">
+    <div class="arrets">
+      <article class="arret arret-une" data-de="-1" data-a="0.04" data-centre="0">
+        <p class="surtitre">01 · La grille d'honneur</p>
+        <h2 class="titre-une">Domaine<br>de <em>Brumeval</em></h2>
+        <p class="texte">Une nuit dans un manoir de 1786, de la grille forgée jusqu'à la coupole de l'observatoire. On ressort au lever du jour.</p>
+        <p class="indice"><span>Faites défiler pour franchir la grille</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></p>
+      </article>
+      <article class="arret" data-de="0.055" data-a="0.105" data-centre="0.072">
+        <p class="surtitre">02 · L'allée des tilleuls</p>
+        <h2>Cent dix-huit mètres<br>tracés sur le <em>méridien</em></h2>
+        <p class="texte">Aurèle de Brumeval a fait tracer l'allée plein sud pour que la tour voie le ciel sans un arbre devant. Les vingt-six tilleuls ont été replantés en 1921, un pour un.</p>
+      </article>
+      <article class="arret" data-de="0.13" data-a="0.205" data-centre="0.16">
+        <p class="surtitre">03 · Le domaine en entier</p>
+        <h2>Quarante mètres de façade,<br>deux tours, une <em>coupole</em></h2>
+        <p class="texte">Corps de logis à la Mansart, fronton au blason, perron de cinq marches. La tour de droite garde une lunette de 1788, toujours réglée sur l'étoile polaire.</p>
+        <a class="btn btn-contour" href="#plan">Voir le plan du domaine</a>
+      </article>
+      <article class="arret" data-de="0.298" data-a="0.352" data-centre="0.31">
+        <p class="surtitre">04 · Le grand hall</p>
+        <h2>Un damier de marbre<br>et onze mètres sous <em>plafond</em></h2>
+        <p class="texte">Le lustre porte vingt-quatre bougies, allumées une à une avant chaque visite. L'horloge de parquet retarde de trois minutes depuis 1847 : personne n'a voulu la régler.</p>
+      </article>
+      <article class="arret" data-de="0.366" data-a="0.418" data-centre="0.39">
+        <p class="surtitre">05 · L'escalier d'honneur</p>
+        <h2>Trente-deux marches<br>jusqu'à l'étage <em>noble</em></h2>
+        <p class="texte">Gainsborough et Raeburn accompagnent la montée. Sous le palier, deux Grimshaw se répondent : la maison au clair de lune, la même au petit jour.</p>
+        <a class="btn btn-contour" href="#galerie">Voir les tableaux</a>
+      </article>
+      <article class="arret" data-de="0.44" data-a="0.518" data-centre="0.47">
+        <p class="surtitre">06 · La bibliothèque</p>
+        <h2><span class="nb" data-compte="livres">15 000</span> volumes<br>et un feu qui <em>veille</em></h2>
+        <p class="texte">Deux niveaux de rayonnages, une mezzanine de fer, un escalier à vis. Au-dessus de la cheminée, l'homme qui lit à la lampe, peint par Kersting, garde la salle.</p>
+      </article>
+      <article class="arret" data-de="0.545" data-a="0.628" data-centre="0.57">
+        <p class="surtitre">07 · La salle de bal</p>
+        <h2>Quatre fenêtres,<br>quatre miroirs, trois <em>lustres</em></h2>
+        <p class="texte">Les miroirs font face aux fenêtres : les nuits de pleine lune, la salle s'éclaire sans une bougie. Le piano à queue est accordé au la de 1889.</p>
+      </article>
+      <article class="arret" data-de="0.658" data-a="0.716" data-centre="0.68">
+        <p class="surtitre">08 · La serre</p>
+        <h2>Un jardin d'hiver<br>sous une voûte de <em>fonte</em></h2>
+        <p class="texte">Palmiers, fougères et orangers en caisse, carreaux de ciment, banc de fonte. Le Manet attend sur son chevalet, entre deux orangers.</p>
+      </article>
+      <article class="arret" data-de="0.74" data-a="0.848" data-centre="0.78">
+        <p class="surtitre">09 · La tour de l'observatoire</p>
+        <h2>Soixante marches<br>jusqu'aux <em>étoiles</em></h2>
+        <p class="texte">L'escalier tourne trois fois sur lui-même. Sous la coupole, l'orrery fait encore tourner six planètes et la lunette regarde par la fente.</p>
+      </article>
+      <article class="arret arret-fin" data-de="0.9" data-a="1.01" data-centre="0.94">
+        <p class="surtitre">10 · Le jardin à l'aube</p>
+        <h2>Le jour se lève<br>sur le parterre et le <em>lac</em></h2>
+        <p class="texte">Broderies de buis, bassin rond, ifs taillés en cône. La visite finit ici, à 6 h 58, avec un café sur la terrasse.</p>
+        <a class="btn btn-plein" href="#reserver">Réserver une nuit au domaine</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- barre de parcours -->
+  <nav class="parcours" aria-label="Arrêts de la visite">
+    <div class="parcours-rail"><span class="parcours-plein"></span></div>
+    <ol>
+      <li><button data-aller="0"><span>La grille</span></button></li>
+      <li><button data-aller="0.072"><span>L'allée</span></button></li>
+      <li><button data-aller="0.16"><span>La façade</span></button></li>
+      <li><button data-aller="0.31"><span>Le hall</span></button></li>
+      <li><button data-aller="0.39"><span>L'escalier</span></button></li>
+      <li><button data-aller="0.47"><span>La bibliothèque</span></button></li>
+      <li><button data-aller="0.57"><span>La salle de bal</span></button></li>
+      <li><button data-aller="0.68"><span>La serre</span></button></li>
+      <li><button data-aller="0.78"><span>L'observatoire</span></button></li>
+      <li><button data-aller="0.94"><span>Le jardin</span></button></li>
+    </ol>
+    <span class="badge" aria-hidden="true"><svg><use href="#blason"/></svg></span>
+    <p class="heure">Heure au domaine <span class="nb" id="heure">23 h 41</span></p>
+  </nav>
+
+  <!-- ============ histoire ============ -->
+  <section id="histoire" class="papier">
+    <div class="colonne-texte">
+      <p class="surtitre">Histoire</p>
+      <h2>Un astronome, une tour,<br>deux siècles de <em>nuits</em></h2>
+      <p class="chapeau">Brumeval n'a jamais été un château de chasse. Son fondateur voulait un toit pour sa lunette ; le reste du manoir est venu autour.</p>
+    </div>
+    <ol class="frise">
+      <li><span class="annee nb">1786</span><h3>La première pierre</h3><p>Aurèle de Brumeval, astronome de l'Académie, achète la colline la moins brumeuse du val. Le corps de logis monte en trois ans.</p></li>
+      <li><span class="annee nb">1788</span><h3>La coupole</h3><p>Une lunette de six pieds est hissée dans la tour droite. La coupole de cuivre tourne sur douze galets de bronze.</p></li>
+      <li><span class="annee nb">1811</span><h3>La grande comète</h3><p>Le carnet d'observation tient quatre-vingt-dix nuits de suite. Il est encore ouvert sur le bureau de l'observatoire.</p></li>
+      <li><span class="annee nb">1847</span><h3>La serre et l'horloge</h3><p>Une petite-fille botaniste fait couler la voûte de fonte. L'horloge du hall prend ses trois minutes de retard la même année.</p></li>
+      <li><span class="annee nb">1889</span><h3>Le bal des étoiles</h3><p>Trois cents invités, aucune bougie : la salle de bal n'est éclairée que par la pleine lune et ses quatre miroirs.</p></li>
+      <li><span class="annee nb">2026</span><h3>Les visites de nuit</h3><p>Après onze ans de restauration, le domaine ouvre de 23 h à l'aube, par groupes de douze.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ galerie ============ -->
+  <section id="galerie" class="papier papier-sombre">
+    <div class="colonne-texte">
+      <p class="surtitre">Galerie</p>
+      <h2>Onze tableaux accrochés<br>dans le <em>manoir</em></h2>
+      <p class="chapeau">Tous dans le domaine public, et tous à leur place dans la visite : cherchez-les dans le hall, la bibliothèque, la salle de bal, la serre et l'observatoire.</p>
+    </div>
+    <ul class="mur" id="mur"></ul>
+    <dialog id="loupe" aria-labelledby="loupe-titre">
+      <figure><img id="loupe-img" alt="" width="1280" height="860"><figcaption><h3 id="loupe-titre"></h3><p id="loupe-legende"></p></figcaption></figure>
+      <button class="outil fermer" aria-label="Fermer" data-fermer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </dialog>
+  </section>
+
+  <!-- ============ visites et réservation ============ -->
+  <section id="visites" class="papier">
+    <div class="colonne-texte">
+      <p class="surtitre">Visites</p>
+      <h2>Trois façons de passer<br>la nuit au <em>domaine</em></h2>
+    </div>
+    <form id="reserver" class="reservation" novalidate>
+      <fieldset class="choix-visite">
+        <legend class="visually-hidden">Type de visite</legend>
+        <label class="cm-choix"><input type="radio" name="visite" value="32" checked><b>Visite aux chandelles</b><span>Du hall à la serre, à la lueur des bougies.</span><span class="prix nb">2&nbsp;h · 32&nbsp;€</span></label>
+        <label class="cm-choix"><input type="radio" name="visite" value="48"><b>Nuit à l'observatoire</b><span>La visite complète, puis la lunette jusqu'à 3 h.</span><span class="prix nb">3&nbsp;h&nbsp;30 · 48&nbsp;€</span></label>
+        <label class="cm-choix"><input type="radio" name="visite" value="18"><b>Petit matin au jardin</b><span>La tour, la terrasse et le lac au lever du jour.</span><span class="prix nb">1&nbsp;h&nbsp;30 · 18&nbsp;€</span></label>
+      </fieldset>
+      <div class="champs">
+        <div class="champ">
+          <label for="date">Date de la visite</label>
+          <input id="date" name="date" data-calendrier placeholder="Choisir une nuit" required aria-describedby="err-date">
+          <p class="erreur" id="err-date" hidden>Choisissez une nuit.</p>
+        </div>
+        <div class="champ">
+          <label for="creneau">Entrée</label>
+          <select id="creneau" name="creneau">
+            <option value="23:00">23 h 00</option>
+            <option value="23:30">23 h 30</option>
+            <option value="00:00">Minuit</option>
+            <option value="00:30">0 h 30</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="nb">Visiteurs</label>
+          <input id="nb" name="nb" type="number" min="1" max="12" value="2">
+        </div>
+        <div class="champ champ-large">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" autocomplete="name" required aria-describedby="err-nom">
+          <p class="erreur" id="err-nom" hidden>Indiquez votre nom.</p>
+        </div>
+        <div class="champ champ-large">
+          <label for="courriel">Courriel</label>
+          <input id="courriel" name="courriel" type="email" autocomplete="email" required aria-describedby="err-courriel">
+          <p class="erreur" id="err-courriel" hidden>Il manque une adresse valide.</p>
+        </div>
+        <label class="cm-case champ-large"><input type="checkbox" name="lanterne"> Prêter une lanterne à chaque visiteur</label>
+      </div>
+      <div class="total"><span>Total</span><strong class="nb" id="total">64 €</strong></div>
+      <button class="btn btn-plein" type="submit">Réserver la visite</button>
+      <p class="confirmation" id="confirmation" role="status" hidden></p>
+    </form>
+  </section>
+
+  <!-- ============ plan ============ -->
+  <section id="plan" class="papier papier-sombre">
+    <div class="colonne-texte">
+      <p class="surtitre">Plan du domaine</p>
+      <h2>Dix arrêts, de la grille<br>au <em>lac</em></h2>
+      <p class="chapeau">Touchez un numéro pour reprendre la visite à cet endroit.</p>
+    </div>
+    <div class="carte" id="carte"></div>
+  </section>
+
+  <footer class="pied">
+    <div>
+      <svg class="pied-blason" aria-hidden="true"><use href="#blason"/></svg>
+      <p class="pied-nom">Domaine de Brumeval</p>
+      <p>Un domaine imaginaire : le manoir, son histoire et ses habitants sont inventés.</p>
+    </div>
+    <div class="credits">
+      <h3>Images</h3>
+      <p>Tableaux du domaine public, via Wikimedia Commons : <span id="credits-tableaux"></span>.</p>
+      <p>Pierre, ardoise, gravier, parquet, marbre, bois, herbe et ciel de lune : Poly Haven, licence CC0.</p>
+      <p>Bâtiment, mobilier, lustres, flammes, brume et jardin modélisés en code avec Three.js.</p>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marge, bibliothèque publique</title>
+<meta name="description" content="Marge, bibliothèque publique de quatre étages : catalogue, espaces de travail, studio d'écoute, atelier, agenda et réservation de salles. Inscription gratuite, ouvert jusqu'à 22 h le jeudi.">
+<meta name="theme-color" content="#0F1B1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230F1B1C'/%3E%3Cpath d='M9 7v18M13 7h10v18H13' fill='none' stroke='%23E9B24E' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Schibsted+Grotesk:wght@400..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide-core.min.css">
+<link rel="stylesheet" href="assets/controles.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=900&q=70&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=1600&q=70&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=2400&q=68&auto=format&fit=crop 2400w" imagesizes="100vw" fetchpriority="high">
+</head>
+<body class="cm">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ============ EN-TÊTE ============ -->
+<header class="entete" data-hero="nav">
+  <a class="logo" href="#haut" aria-label="Marge, retour en haut">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v20M13 6h10v20H13"/></svg>
+    <span>Marge</span>
+  </a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="#catalogue">Catalogue</a><a href="#espaces">Espaces</a><a href="#collections">Collections</a><a href="#agenda">Agenda</a><a href="#services">Services</a><a href="#infos">Infos pratiques</a>
+  </nav>
+  <p class="statut" data-statut aria-live="polite"><span class="voyant" aria-hidden="true"></span><span data-statut-texte>Horaires du jour</span></p>
+  <a class="btn btn-petit entete-cta" href="#reserver">Réserver une place</a>
+  <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <span class="entete-filet" data-hero="line" aria-hidden="true"></span>
+</header>
+
+<dialog class="menu nuit" id="menu" aria-label="Menu">
+  <div class="menu-tete">
+    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v20M13 6h10v20H13"/></svg><span>Marge</span></span>
+    <button class="menu-fermer" type="button" aria-label="Fermer le menu" autofocus><span></span><span></span></button>
+  </div>
+  <nav aria-label="Navigation du menu">
+    <a href="#catalogue"><i>01</i>Catalogue</a><a href="#espaces"><i>02</i>Espaces</a><a href="#collections"><i>03</i>Collections</a><a href="#agenda"><i>04</i>Agenda</a><a href="#services"><i>05</i>Services</a><a href="#reserver"><i>06</i>Réserver une place</a><a href="#infos"><i>07</i>Infos pratiques</a>
+  </nav>
+  <p class="menu-pied" data-statut-copie>Horaires du jour</p>
+</dialog>
+
+<main id="contenu">
+
+<!-- ============ HÉROS ============ -->
+<section class="hero nuit" id="haut" aria-labelledby="hero-titre">
+  <div class="hero-img" data-hero="img">
+    <img src="https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=1600&q=70&auto=format&fit=crop"
+         srcset="https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=900&q=70&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=1600&q=70&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1761824197923-283b689fe7aa?w=2400&q=68&auto=format&fit=crop 2400w"
+         sizes="100vw" width="1600" height="2133" alt="Hautes étagères de livres éclairées de l'intérieur, sous une verrière" fetchpriority="high">
+  </div>
+  <div class="hero-voile" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-min" data-hero="title-min">La bibliothèque qui reste ouverte tard.</p>
+    <h1 class="hero-titre" id="hero-titre" data-hero="title">Marge</h1>
+    <div class="hero-bas" data-hero="content">
+      <p class="hero-desc" data-hero="subtitle">Quatre étages pour lire, travailler, écouter des disques et apprendre à réparer. Inscription gratuite, sans justificatif de domicile.</p>
+      <form class="recherche" id="form-recherche" role="search" novalidate>
+        <div class="recherche-champ">
+          <label for="q">Chercher dans 182&nbsp;000 documents</label>
+          <input id="q" name="q" type="search" placeholder="Titre, auteur, sujet…" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="recherche-type">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="" selected>Tout le fonds</option>
+            <option value="livre">Livres</option>
+            <option value="bd">Bandes dessinées</option>
+            <option value="musique">Musique</option>
+            <option value="film">Films</option>
+            <option value="jeu">Jeux</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Chercher</button>
+      </form>
+    </div>
+    <a class="hero-scroll" href="#manifeste" data-hero="scroll"><span>Descendre</span><svg viewBox="0 0 12 40" aria-hidden="true"><path d="M6 0v38M1 33l5 5 5-5"/></svg></a>
+  </div>
+</section>
+
+<!-- ============ MANIFESTE + CHIFFRES ============ -->
+<section class="manifeste" id="manifeste" aria-labelledby="manifeste-titre">
+  <div class="grille">
+    <p class="surtitre" id="manifeste-titre">La maison</p>
+    <p class="manifeste-texte" data-lines>Marge est une bibliothèque publique. On y emprunte, on y révise, on y écoute un disque du début à la fin, on y apprend à imprimer une pièce qui manque. Personne ne demande pourquoi vous êtes là.</p>
+    <figure class="manifeste-img1" data-slide-in>
+      <img src="https://images.unsplash.com/photo-1756037020659-6f9d3418f6b6?w=1200&q=70&auto=format&fit=crop" width="1200" height="800" loading="lazy" alt="Espace de lecture lumineux, étagères claires et grande table">
+      <figcaption>Étage 1, la salle des tables longues</figcaption>
+    </figure>
+    <figure class="manifeste-img2" data-clip>
+      <img src="https://images.unsplash.com/photo-1764406807567-a24faaaad034?w=900&q=70&auto=format&fit=crop" width="900" height="1350" loading="lazy" alt="Tour de livres circulaire sous une verrière">
+      <figcaption>La tour des romans, 9 mètres de rayonnages</figcaption>
+    </figure>
+    <dl class="chiffres">
+      <div class="chiffre"><dt>documents à emprunter</dt><dd><span data-compte="182000">182 000</span></dd><span class="chiffre-trait" aria-hidden="true"></span></div>
+      <div class="chiffre"><dt>heures d'ouverture par semaine</dt><dd><span data-compte="53">53</span>&nbsp;h</dd><span class="chiffre-trait" aria-hidden="true"></span></div>
+      <div class="chiffre"><dt>documents par carte, pendant 4 semaines</dt><dd><span data-compte="30">30</span></dd><span class="chiffre-trait" aria-hidden="true"></span></div>
+      <div class="chiffre"><dt>pour s'inscrire, à tout âge</dt><dd><span data-compte="0">0</span>&nbsp;€</dd><span class="chiffre-trait" aria-hidden="true"></span></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ CATALOGUE ============ -->
+<section class="catalogue" id="catalogue" aria-labelledby="catalogue-titre">
+  <div class="grille">
+    <header class="section-tete">
+      <p class="surtitre">Le catalogue</p>
+      <h2 id="catalogue-titre" data-lines>Ce qui est en rayon, et ce qui revient bientôt</h2>
+      <p class="section-chapo" data-resume aria-live="polite">Les documents les plus demandés de décembre, tous types confondus. Cherchez plus haut pour fouiller le fonds entier.</p>
+    </header>
+    <div class="suggestions" aria-label="Recherches rapides">
+      <span class="meta">Essayez</span>
+      <button type="button" class="puce" data-suggere="ernaux">Ernaux</button><button type="button" class="puce" data-suggere="" data-type="musique">Vinyles et CD</button><button type="button" class="puce" data-suggere="" data-type="jeu">Jeux de société</button><button type="button" class="puce" data-suggere="jeunesse">Jeunesse</button><button type="button" class="puce" data-suggere="" data-type="">Tout effacer</button>
+    </div>
+    <ol class="resultats" id="resultats"></ol>
+    <p class="resultats-vide" id="resultats-vide" hidden>Rien dans le fonds pour cette recherche. Les bibliothécaires peuvent le faire venir d'une autre bibliothèque&nbsp;: demandez à l'accueil ou écrivez à <a href="mailto:bonjour@marge-bibliotheque.fr">bonjour@marge-bibliotheque.fr</a>.</p>
+    <p class="cache-visuel" id="annonce" role="status"></p>
+  </div>
+</section>
+
+<!-- ============ ESPACES (masque à tranches) ============ -->
+<section class="espaces nuit" id="espaces" aria-labelledby="espaces-titre">
+  <h2 class="cache-visuel" id="espaces-titre">Les espaces</h2>
+  <div class="esp-scene">
+    <div class="esp-imgs">
+      <img class="esp-img" data-i="0" src="https://images.unsplash.com/photo-1790277525234-db18ddfee462?w=1600&q=70&auto=format&fit=crop" width="1600" height="2400" loading="lazy" alt="Grande nef avec escaliers mécaniques et bibliothèque en bois sur plusieurs étages">
+      <img class="esp-img" data-i="1" src="https://images.unsplash.com/photo-1771894429215-c0f8dc5b586c?w=1600&q=70&auto=format&fit=crop" width="1600" height="1600" loading="lazy" alt="Lecteur absorbé par un livre dans une lumière tamisée">
+      <img class="esp-img" data-i="2" src="https://images.unsplash.com/photo-1616714109948-c74fe5029a4d?w=1600&q=70&auto=format&fit=crop" width="1600" height="1067" loading="lazy" alt="Disque vinyle ambré qui tourne sur une platine">
+      <img class="esp-img" data-i="3" src="https://images.unsplash.com/photo-1762475833699-53a01f26565a?w=1600&q=70&auto=format&fit=crop" width="1600" height="2400" loading="lazy" alt="Jeune fille qui lit assise sur les marches de la bibliothèque">
+      <img class="esp-img" data-i="4" src="https://images.unsplash.com/photo-1760446410679-2d93cd1c2607?w=1600&q=70&auto=format&fit=crop" width="1600" height="1067" loading="lazy" alt="Personne qui travaille à côté d'une imprimante 3D">
+    </div>
+    <div class="esp-textes">
+      <p class="esp-compteur meta" aria-hidden="true"><span data-esp-num>01</span> / 05</p>
+      <article class="esp-txt" data-i="0">
+        <p class="meta">Rez-de-chaussée · accès libre</p>
+        <h3 data-split>La nef</h3>
+        <p data-split>Le grand volume d'entrée&nbsp;: nouveautés, presse du jour, retours en libre-service et l'accueil, où l'on vous inscrit en trois minutes.</p>
+      </article>
+      <article class="esp-txt" data-i="1">
+        <p class="meta">Étage 3 · 64 places · silence</p>
+        <h3 data-split>Le silence</h3>
+        <p data-split>Une salle sans téléphone ni conversation, des lampes individuelles et des prises à chaque place. Les étudiants y restent jusqu'à la fermeture.</p>
+      </article>
+      <article class="esp-txt" data-i="2">
+        <p class="meta">Étage 2 · 6 cabines · casques fournis</p>
+        <h3 data-split>L'écoute</h3>
+        <p data-split>Quatre mille vinyles et CD, deux platines en accès libre, une cabine pour enregistrer un podcast ou une maquette.</p>
+      </article>
+      <article class="esp-txt" data-i="3">
+        <p class="meta">Étage 1 · 0 à 14 ans</p>
+        <h3 data-split>Les petits</h3>
+        <p data-split>Des gradins pour lire par terre, des albums rangés à hauteur d'enfant et une heure du conte chaque mercredi à 15&nbsp;h.</p>
+      </article>
+      <article class="esp-txt" data-i="4">
+        <p class="meta">Sous-sol · sur inscription</p>
+        <h3 data-split>La fabrique</h3>
+        <p data-split>Imprimantes 3D, machine à coudre, établi de réparation. Un médiateur est présent le samedi pour vous montrer les gestes.</p>
+      </article>
+    </div>
+  </div>
+  <div class="esp-pas" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+</section>
+
+<!-- ============ COLLECTIONS (carrousel) ============ -->
+<section class="collections" id="collections" aria-labelledby="collections-titre">
+  <div class="grille">
+    <header class="section-tete">
+      <p class="surtitre">Les collections</p>
+      <h2 id="collections-titre" data-lines>Cinq fonds, rangés par ceux qui les lisent</h2>
+    </header>
+    <div class="col-onglets" role="group" aria-label="Choisir une collection">
+      <button type="button" aria-pressed="true" data-go="0">Littérature</button><button type="button" aria-pressed="false" data-go="1">Patrimoine</button><button type="button" aria-pressed="false" data-go="2">Musique</button><button type="button" aria-pressed="false" data-go="3">Jeunesse</button><button type="button" aria-pressed="false" data-go="4">Savoirs</button>
+    </div>
+  </div>
+  <div class="splide col-slider" aria-label="Collections">
+    <div class="splide__track">
+      <ul class="splide__list">
+        <li class="splide__slide"><img src="https://images.unsplash.com/photo-1758726535099-5b7ff51bcc55?w=1400&q=70&auto=format&fit=crop" width="1400" height="875" loading="lazy" alt="Mur couvert de livres aux dos colorés"></li>
+        <li class="splide__slide"><img src="https://images.unsplash.com/photo-1524401597352-ec4463663233?w=1400&q=70&auto=format&fit=crop" width="1400" height="875" loading="lazy" alt="Dos de livres anciens reliés"></li>
+        <li class="splide__slide"><img src="https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?w=1400&q=70&auto=format&fit=crop" width="1400" height="875" loading="lazy" alt="Casque posé contre une rangée de pochettes de vinyles"></li>
+        <li class="splide__slide"><img src="https://images.unsplash.com/photo-1599689868384-59cb2b01bb21?w=1400&q=70&auto=format&fit=crop" width="1400" height="875" loading="lazy" alt="Enfant penché sur un livre, à une table en bois"></li>
+        <li class="splide__slide"><img src="https://images.unsplash.com/photo-1773578132706-39205095dfb1?w=1400&q=70&auto=format&fit=crop" width="1400" height="875" loading="lazy" alt="Bibliothèque sur plusieurs niveaux vue d'en bas"></li>
+      </ul>
+    </div>
+  </div>
+  <div class="grille">
+    <div class="col-textes" aria-live="polite">
+      <div class="col-txt" data-i="0"><p class="meta">01 · 64 200 documents · étages 1 et 2</p><h3 data-split>Littérature</h3><p data-split>Romans, poésie, théâtre et littératures du monde en version originale. Les nouveautés arrivent le mardi&nbsp;; on peut en suggérer à l'accueil.</p></div>
+      <div class="col-txt" data-i="1"><p class="meta">02 · 9 800 documents · consultation sur place</p><h3 data-split>Patrimoine</h3><p data-split>Éditions anciennes, cartes du quartier et fonds photographique. Les originaux se consultent sur rendez-vous, les copies numériques sont en ligne.</p></div>
+      <div class="col-txt" data-i="2"><p class="meta">03 · 21 500 documents · studio d'écoute</p><h3 data-split>Musique</h3><p data-split>Vinyles, CD, partitions et méthodes. Le jazz et les musiques électroniques sont les fonds les plus empruntés de la maison.</p></div>
+      <div class="col-txt" data-i="3"><p class="meta">04 · 38 700 documents · de 0 à 14 ans</p><h3 data-split>Jeunesse</h3><p data-split>Albums, premières lectures, mangas et documentaires. Les cartes enfants n'ont pas de pénalité de retard&nbsp;: on ne punit pas la lecture.</p></div>
+      <div class="col-txt" data-i="4"><p class="meta">05 · 47 800 documents · étage 3</p><h3 data-split>Savoirs</h3><p data-split>Sciences, histoire, droit, cuisine, bricolage, méthodes de langues et annales d'examens, avec des postes pour réviser en ligne.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COUPS DE CŒUR ============ -->
+<section class="coeurs nuit" id="coups-de-coeur" aria-labelledby="coeurs-titre">
+  <div class="grille">
+    <header class="section-tete">
+      <p class="surtitre">Coups de cœur</p>
+      <h2 id="coeurs-titre" data-lines>Ce que l'équipe vous mettrait entre les mains</h2>
+    </header>
+    <ul class="livres">
+      <li class="livre-item">
+        <div class="livre" style="--c:#2F4A48"><div class="livre-objet"><span class="livre-titre">Les Années</span><span class="livre-auteur">Annie Ernaux</span></div></div>
+        <blockquote><p>Soixante ans de vie racontés comme un album qu'on feuillette à voix basse.</p><footer>Inès, secteur adultes · <span class="cote">R ERN</span></footer></blockquote>
+      </li>
+      <li class="livre-item">
+        <div class="livre" style="--c:#E7E1D3;--t:#18211F"><div class="livre-objet"><span class="livre-titre">Persepolis</span><span class="livre-auteur">Marjane Satrapi</span></div></div>
+        <blockquote><p>Le noir et blanc le plus vivant qu'on connaisse. À donner dès 13 ans.</p><footer>Karim, bandes dessinées · <span class="cote">BD SAT</span></footer></blockquote>
+      </li>
+      <li class="livre-item">
+        <div class="livre" style="--c:#5A3E2B"><div class="livre-objet"><span class="livre-titre">Vingt mille lieues sous les mers</span><span class="livre-auteur">Jules Verne</span></div></div>
+        <blockquote><p>On le croit pour enfants&nbsp;; relu à quarante ans, c'est un livre très mélancolique.</p><footer>Odile, patrimoine · <span class="cote">R VER</span></footer></blockquote>
+      </li>
+      <li class="livre-item">
+        <div class="livre" style="--c:#3B3F52"><div class="livre-objet"><span class="livre-titre">Une chambre à soi</span><span class="livre-auteur">Virginia Woolf</span></div></div>
+        <blockquote><p>Cent pages qui expliquent pourquoi une bibliothèque doit rester ouverte tard.</p><footer>Lou, direction · <span class="cote">823 WOO</span></footer></blockquote>
+      </li>
+      <li class="livre-item">
+        <div class="livre livre-disque" style="--c:#1B2F30"><div class="livre-objet"><span class="livre-titre">Kind of Blue</span><span class="livre-auteur">Miles Davis</span></div></div>
+        <blockquote><p>Le disque le plus emprunté du studio d'écoute, et il ne vieillit pas.</p><footer>Sami, musique · <span class="cote">1.2 DAV</span></footer></blockquote>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ AGENDA ============ -->
+<section class="agenda" id="agenda" aria-labelledby="agenda-titre">
+  <div class="grille">
+    <header class="section-tete">
+      <p class="surtitre">Agenda</p>
+      <h2 id="agenda-titre" data-lines>Ce qui se passe ces prochaines semaines</h2>
+      <p class="section-chapo">Tout est gratuit. Les ateliers demandent une inscription, car les places sont comptées.</p>
+    </header>
+    <fieldset class="filtres">
+      <legend class="cache-visuel">Filtrer les rendez-vous</legend>
+      <label class="puce"><input class="cm-cache" type="radio" name="cat" value="" checked>Tout</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="jeunesse">Jeunesse</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="rencontre">Rencontres</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="atelier">Ateliers</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="musique">Musique</label>
+    </fieldset>
+    <ol class="rdv-liste">
+      <li class="rdv" data-cat="jeunesse">
+        <time class="rdv-date" datetime="2026-12-16T15:00"><b>16</b><span>déc.<br>mer.</span></time>
+        <img src="https://images.unsplash.com/photo-1770226698529-a9c8726949c6?w=480&q=65&auto=format&fit=crop" width="480" height="320" loading="lazy" alt="">
+        <div class="rdv-corps"><p class="meta">Jeunesse · dès 4 ans · Les petits</p><h3>Contes d'hiver à voix haute</h3><p>Trois histoires de neige lues par l'équipe jeunesse, puis un goûter dans les gradins.</p></div>
+        <p class="rdv-heure">15 h 00</p>
+        <button class="btn btn-ligne" type="button" data-inscrire aria-pressed="false">S'inscrire</button>
+      </li>
+      <li class="rdv" data-cat="rencontre">
+        <time class="rdv-date" datetime="2026-12-18T19:00"><b>18</b><span>déc.<br>ven.</span></time>
+        <img src="https://images.unsplash.com/photo-1603478804503-dc909c7f5ce5?w=480&q=65&auto=format&fit=crop" width="480" height="320" loading="lazy" alt="">
+        <div class="rdv-corps"><p class="meta">Rencontre · adultes · La nef</p><h3>Écrire la nuit, table ronde</h3><p>Trois autrices du quartier parlent des heures où elles écrivent, et lisent une page chacune.</p></div>
+        <p class="rdv-heure">19 h 00</p>
+        <button class="btn btn-ligne" type="button" data-inscrire aria-pressed="false">S'inscrire</button>
+      </li>
+      <li class="rdv" data-cat="atelier">
+        <time class="rdv-date" datetime="2026-12-19T14:00"><b>19</b><span>déc.<br>sam.</span></time>
+        <img src="https://images.unsplash.com/photo-1758801305115-9738a1939065?w=480&q=65&auto=format&fit=crop" width="480" height="320" loading="lazy" alt="">
+        <div class="rdv-corps"><p class="meta">Atelier · dès 10 ans · La fabrique</p><h3>Imprimer son marque-page en 3D</h3><p>Dessiner un motif, le préparer pour l'imprimante, repartir avec. Huit places.</p></div>
+        <p class="rdv-heure">14 h 00</p>
+        <button class="btn btn-ligne" type="button" data-inscrire aria-pressed="false">S'inscrire</button>
+      </li>
+      <li class="rdv" data-cat="rencontre">
+        <time class="rdv-date" datetime="2026-12-19T20:00"><b>19</b><span>déc.<br>sam.</span></time>
+        <img src="https://images.unsplash.com/photo-1777351396382-29ffadb94d17?w=480&q=65&auto=format&fit=crop" width="480" height="320" loading="lazy" alt="">
+        <div class="rdv-corps"><p class="meta">Soirée · tout public · La nef</p><h3>Nocturne jeux de société</h3><p>Deux cents boîtes sorties des réserves, des tables sous les lampes et des explications si besoin.</p></div>
+        <p class="rdv-heure">20 h 00</p>
+        <button class="btn btn-ligne" type="button" data-inscrire aria-pressed="false">S'inscrire</button>
+      </li>
+      <li class="rdv" data-cat="musique">
+        <time class="rdv-date" datetime="2027-01-08T18:30"><b>08</b><span>janv.<br>ven.</span></time>
+        <img src="https://images.unsplash.com/photo-1603048588665-791ca8aea617?w=480&q=65&auto=format&fit=crop" width="480" height="320" loading="lazy" alt="">
+        <div class="rdv-corps"><p class="meta">Écoute · adultes · L'écoute</p><h3>Un disque en entier&nbsp;: Kind of Blue</h3><p>Quarante-six minutes sur la platine du studio, puis une discussion autour d'un café.</p></div>
+        <p class="rdv-heure">18 h 30</p>
+        <button class="btn btn-ligne" type="button" data-inscrire aria-pressed="false">S'inscrire</button>
+      </li>
+      <li class="rdv" data-cat="atelier">
+        <time class="rdv-date" datetime="2027-01-09T10:30"><b>09</b><span>janv.<br>sam.</span></time>
+        <img src="https://images.unsplash.com/photo-1766411503488-f90eef1124bb?w=480&q=65&auto=format&fit=crop" width="480" height="320" loading="lazy" alt="">
+        <div class="rdv-corps"><p class="meta">Atelier · adultes · Le silence</p><h3>Café numérique&nbsp;: emprunter sur liseuse</h3><p>Installer l'application, emprunter un livre numérique, le rendre. Venez avec votre appareil.</p></div>
+        <p class="rdv-heure">10 h 30</p>
+        <button class="btn btn-ligne" type="button" data-inscrire aria-pressed="false">S'inscrire</button>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services" aria-labelledby="services-titre">
+  <div class="grille">
+    <header class="section-tete">
+      <p class="surtitre">Services</p>
+      <h2 id="services-titre" data-lines>Une carte, et le reste suit</h2>
+    </header>
+    <ul class="cartes">
+      <li class="carte"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="16" rx="2"/><path d="M8 14h8M8 18h5"/></svg><h3>Carte lecteur gratuite</h3><p>Une pièce d'identité suffit. Les mineurs viennent avec un adulte la première fois.</p></li>
+      <li class="carte"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 10h20v14H6zM6 10l10 7 10-7"/></svg><h3>Retours jour et nuit</h3><p>La boîte de la rue des Tanneurs accepte vos documents même quand la porte est fermée.</p></li>
+      <li class="carte"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="2"/><path d="M14 24h4"/></svg><h3>Bibliothèque numérique</h3><p>Presse quotidienne, livres numériques, cours de langues et de code, depuis chez vous.</p></li>
+      <li class="carte"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15l11-9 11 9M8 13v13h16V13"/><path d="M14 26v-7h4v7"/></svg><h3>Portage à domicile</h3><p>Pour les lecteurs qui ne peuvent plus se déplacer&nbsp;: un bénévole passe toutes les trois semaines.</p></li>
+      <li class="carte"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 12V5h16v7M8 22H5V12h22v10h-3"/><rect x="8" y="18" width="16" height="9"/></svg><h3>Postes, impression, wifi</h3><p>Vingt postes en libre accès, impression à 10 centimes la page, wifi sans compte.</p></li>
+      <li class="carte"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M12.5 13a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M16 22.5v.5"/></svg><h3>Aide aux démarches</h3><p>Le mardi et le jeudi, un écrivain public vous aide pour un dossier, un courrier, un formulaire en ligne.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ RÉSERVER UNE PLACE ============ -->
+<section class="reserver" id="reserver" aria-labelledby="reserver-titre">
+  <div class="grille">
+    <div class="reserver-intro">
+      <p class="surtitre">Réserver</p>
+      <h2 id="reserver-titre" data-lines>Une table, une salle ou une cabine, pour deux heures</h2>
+      <p>Les places de la salle du silence ne se réservent pas&nbsp;: premier arrivé, premier assis. Les salles de groupe et les cabines d'écoute, oui, jusqu'à quatorze jours à l'avance.</p>
+      <figure data-clip>
+        <img src="https://images.unsplash.com/photo-1656849093674-937910978e7a?w=1000&q=70&auto=format&fit=crop" width="1000" height="750" loading="lazy" alt="Escaliers blancs entre les étagères d'une bibliothèque moderne">
+      </figure>
+    </div>
+    <form class="form-resa" id="form-resa" novalidate>
+      <fieldset class="champ">
+        <legend>Espace</legend>
+        <div class="choix-ligne">
+          <label class="cm-choix"><input type="radio" name="espace" value="box" checked><b>Box de travail</b><span>2 places · étage 3</span></label>
+          <label class="cm-choix"><input type="radio" name="espace" value="groupe"><b>Salle de groupe</b><span>8 places · écran</span></label>
+          <label class="cm-choix"><input type="radio" name="espace" value="cabine"><b>Cabine d'écoute</b><span>1 place · étage 2</span></label>
+        </div>
+      </fieldset>
+      <div class="champs-2">
+        <div class="champ">
+          <label for="r-date">Jour</label>
+          <input id="r-date" name="jour" data-calendrier data-min="aujourdhui" placeholder="Choisir un jour" aria-describedby="r-date-err" required>
+          <p class="err" id="r-date-err" hidden>Choisissez un jour dans les quatorze prochains.</p>
+        </div>
+        <div class="champ">
+          <label for="r-creneau">Créneau</label>
+          <select id="r-creneau" name="creneau" aria-describedby="r-creneau-err" required>
+            <option value="" disabled selected hidden>Choisir</option>
+            <option value="10-12">10 h – 12 h</option>
+            <option value="12-14">12 h – 14 h</option>
+            <option value="14-16">14 h – 16 h</option>
+            <option value="16-18">16 h – 18 h</option>
+            <option value="18-20">18 h – 20 h</option>
+          </select>
+          <p class="err" id="r-creneau-err" hidden>Choisissez un créneau.</p>
+        </div>
+      </div>
+      <div class="champs-2">
+        <div class="champ">
+          <label for="r-pers">Personnes</label>
+          <input id="r-pers" name="personnes" type="number" min="1" max="8" value="2">
+        </div>
+        <div class="champ">
+          <label for="r-carte">Numéro de carte lecteur</label>
+          <input id="r-carte" name="carte" inputmode="numeric" autocomplete="off" placeholder="8 chiffres, au dos de la carte" aria-describedby="r-carte-err" required>
+          <p class="err" id="r-carte-err" hidden>Le numéro de carte compte 8 chiffres.</p>
+        </div>
+      </div>
+      <div class="champ">
+        <label for="r-mail">E-mail pour la confirmation</label>
+        <input id="r-mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="r-mail-err" required>
+        <p class="err" id="r-mail-err" hidden>Il manque une adresse e-mail complète.</p>
+      </div>
+      <div class="champ options">
+        <label class="cm-case"><input type="checkbox" switch name="ecran"> Brancher l'écran de la salle</label>
+        <label class="cm-case"><input type="checkbox" switch name="rappel" checked> Recevoir un rappel la veille</label>
+      </div>
+      <button class="btn btn-large" type="submit">Réserver ce créneau</button>
+      <div class="confirmation" id="confirmation" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ INFOS PRATIQUES ============ -->
+<section class="infos nuit" id="infos" aria-labelledby="infos-titre">
+  <div class="grille">
+    <header class="section-tete">
+      <p class="surtitre">Infos pratiques</p>
+      <h2 id="infos-titre" data-lines>Venir à Marge</h2>
+    </header>
+    <div class="infos-horaires">
+      <h3>Horaires</h3>
+      <table class="horaires">
+        <caption class="cache-visuel">Horaires d'ouverture de la semaine</caption>
+        <tbody>
+          <tr data-jour="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+          <tr data-jour="2"><th scope="row">Mardi</th><td>10 h – 19 h</td></tr>
+          <tr data-jour="3"><th scope="row">Mercredi</th><td>10 h – 19 h</td></tr>
+          <tr data-jour="4"><th scope="row">Jeudi</th><td>10 h – 22 h</td></tr>
+          <tr data-jour="5"><th scope="row">Vendredi</th><td>10 h – 19 h</td></tr>
+          <tr data-jour="6"><th scope="row">Samedi</th><td>10 h – 19 h</td></tr>
+          <tr data-jour="0"><th scope="row">Dimanche</th><td>13 h – 18 h</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Fermetures exceptionnelles&nbsp;: 25 décembre et 1<sup>er</sup> janvier.</p>
+    </div>
+    <div class="infos-acces">
+      <h3>Adresse et accès</h3>
+      <p>12 rue des Tanneurs<br>Entrée principale côté parvis, entrée de plain-pied côté jardin.</p>
+      <ul class="liste-simple">
+        <li><b>Tram</b> arrêt Tanneurs, 2 minutes à pied</li>
+        <li><b>Vélo</b> 40 arceaux couverts devant l'entrée</li>
+        <li><b>Voiture</b> pas de parking dédié, parking public à 300 m</li>
+      </ul>
+      <h3>Accessibilité</h3>
+      <ul class="liste-simple">
+        <li>Ascenseurs à tous les étages, boucle magnétique à l'accueil</li>
+        <li>Livres en gros caractères, livres audio et loupes électroniques</li>
+        <li>Visite en langue des signes le premier samedi du mois</li>
+      </ul>
+    </div>
+    <figure class="infos-img" data-clip>
+      <img src="https://images.unsplash.com/photo-1776911059841-a76a68205703?w=1000&q=70&auto=format&fit=crop" width="1000" height="1500" loading="lazy" alt="Lampe de bureau allumée sur un rebord de fenêtre, des arbres dehors">
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PIED ============ -->
+<footer class="pied nuit">
+  <div class="grille">
+    <form class="lettre" id="form-lettre" novalidate>
+      <h2>La lettre du mardi</h2>
+      <p>Les nouveautés arrivées dans la semaine et l'agenda du mois, une fois par semaine, sans rien d'autre.</p>
+      <div class="lettre-ligne">
+        <div class="champ">
+          <label for="l-mail">Votre e-mail</label>
+          <input id="l-mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="l-mail-err" required>
+        </div>
+        <button class="btn" type="submit">S'abonner</button>
+      </div>
+      <p class="err" id="l-mail-err" hidden>Il manque une adresse e-mail complète.</p>
+      <p class="lettre-merci" id="lettre-merci" role="status" hidden></p>
+    </form>
+    <p class="pied-marque" aria-hidden="true">Marge</p>
+    <nav class="pied-liens" aria-label="Liens de pied de page">
+      <div><h3>Bibliothèque</h3><a href="#catalogue">Catalogue</a><a href="#espaces">Espaces</a><a href="#collections">Collections</a><a href="#agenda">Agenda</a></div>
+      <div><h3>Pratique</h3><a href="#infos">Horaires et accès</a><a href="#reserver">Réserver une place</a><a href="#services">S'inscrire</a></div>
+      <div><h3>Contact</h3><a href="mailto:bonjour@marge-bibliotheque.fr">bonjour@marge-bibliotheque.fr</a><a href="tel:+33100000000">01 00 00 00 00</a></div>
+    </nav>
+    <p class="pied-credits meta">Photographies&nbsp;: <a href="https://unsplash.com/license">Unsplash, licence libre</a>. Site de démonstration, lieu imaginaire. © <span data-annee>2026</span> Marge.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js" defer></script>
+<script src="assets/controles.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

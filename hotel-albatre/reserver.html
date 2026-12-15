@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Réserver — Hôtel Albâtre</title>
+<meta name="claude:search" content="Page de réservation d'un hôtel imaginaire face à la Manche : calendrier de deux mois avec les jours complets, nombre de voyageurs, choix de la chambre, options comme le dîner ou le rituel du bain, coordonnées et récapitulatif dont le total se calcule en direct. La confirmation est une démonstration, rien n'est envoyé.">
+<meta name="description" content="Réserver une chambre à l'Hôtel Albâtre : dates, chambre, envies et récapitulatif en direct.">
+<meta name="theme-color" content="#1d2747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/controles.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d2747'/%3E%3Cpath d='M4 20h8l2-7 6-3 2-5h6M4 24h24' fill='none' stroke='%23f1efe9' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='12' r='2.4' fill='%23ee5d45'/%3E%3C/svg%3E">
+
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="booking">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="Hôtel Albâtre, accueil">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 21h9l2-8 7-3 2-6h10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 26h30M7 30h20" stroke="currentColor" stroke-width="1.4"/><circle cx="25" cy="12" r="2.4" fill="#ee5d45"/></svg>
+    <span>Albâtre</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="chambres.html">Chambres</a><a href="table.html">La table</a><a href="bain.html">Le bain</a><a href="index.html#lieu">Venir</a>
+    <a class="btn" href="reserver.html" aria-current="page">Réserver une chambre</a>
+  </nav>
+  <a class="btn" href="reserver.html">Réserver</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
+</header>
+
+<main id="main">
+<section class="page-head wrap" style="padding-bottom:clamp(32px,4vw,56px)">
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Réserver</span></nav>
+  <div class="row">
+    <h1 data-rv><span class="ln"><span>Réserver</span></span></h1>
+    <p class="lede rv" style="--i:2">Choisissez vos dates, puis la chambre. Le prix se calcule au fil des choix ; rien n’est débité avant l’arrivée.</p>
+  </div>
+</section>
+
+<div class="wrap book">
+  <form class="steps" id="book" novalidate>
+    <section class="step" aria-labelledby="s-dates">
+      <h2 class="st" id="s-dates">Vos dates <small data-done="dates">à choisir</small></h2>
+      <div class="cal-head">
+        <button type="button" data-month="-1" aria-label="Mois précédents">←</button>
+        <p data-range aria-live="polite">Touchez votre jour d’arrivée.</p>
+        <button type="button" data-month="1" aria-label="Mois suivants">→</button>
+      </div>
+      <div class="months" data-months></div>
+      <ul class="legend" aria-hidden="true">
+        <li><i style="background:var(--red)"></i>Arrivée et départ</li>
+        <li><i style="background:var(--paper-2)"></i>Nuits du séjour</li>
+        <li><i style="background:linear-gradient(transparent 45%,var(--ink-2) 45% 55%,transparent 55%)"></i>Complet</li>
+      </ul>
+      <div class="guests">
+        <div class="stepper"><span>Adultes<small>13 ans et plus</small></span><div><button type="button" data-g="adults" data-d="-1" aria-label="Un adulte de moins">−</button><output data-out="adults" aria-live="polite">2</output><button type="button" data-g="adults" data-d="1" aria-label="Un adulte de plus">+</button></div></div>
+        <div class="stepper"><span>Enfants<small>jusqu’à 12 ans</small></span><div><button type="button" data-g="kids" data-d="-1" aria-label="Un enfant de moins">−</button><output data-out="kids" aria-live="polite">0</output><button type="button" data-g="kids" data-d="1" aria-label="Un enfant de plus">+</button></div></div>
+      </div>
+    </section>
+
+    <section class="step" aria-labelledby="s-room">
+      <h2 class="st" id="s-room">Votre chambre <small data-done="room">à choisir</small></h2>
+      <div class="rooms" role="radiogroup" aria-labelledby="s-room" data-rooms></div>
+    </section>
+
+    <section class="step" aria-labelledby="s-opts">
+      <h2 class="st" id="s-opts">Vos envies <small>facultatif</small></h2>
+      <ul class="opts" data-opts></ul>
+    </section>
+
+    <section class="step" aria-labelledby="s-you">
+      <h2 class="st" id="s-you">Vos coordonnées <small data-done="you">à remplir</small></h2>
+      <div class="fields cm">
+        <div class="field"><label for="f-first">Prénom</label><input id="f-first" name="first" required autocomplete="given-name" aria-describedby="e-first"><p class="err" id="e-first">Indiquez votre prénom.</p></div>
+        <div class="field"><label for="f-last">Nom</label><input id="f-last" name="last" required autocomplete="family-name" aria-describedby="e-last"><p class="err" id="e-last">Indiquez votre nom.</p></div>
+        <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="mail" type="email" required autocomplete="email" aria-describedby="e-mail"><p class="err" id="e-mail">Cette adresse ne semble pas complète.</p></div>
+        <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" pattern="[+0-9 .()-]{8,}" aria-describedby="e-tel"><p class="err" id="e-tel">Huit chiffres au moins.</p></div>
+        <div class="field"><label for="f-eta">Heure d’arrivée</label><select id="f-eta" name="eta"><option>Avant 15 h</option><option selected>Entre 15 h et 18 h</option><option>Après 18 h</option><option>Avec la navette de la gare</option></select></div>
+        <div class="field"><label for="f-occ">Occasion</label><select id="f-occ" name="occ"><option>Aucune en particulier</option><option>Anniversaire</option><option>Voyage de noces</option><option>Grande marée</option></select></div>
+        <div class="field full"><label for="f-msg">Une demande ?</label><textarea id="f-msg" name="msg" placeholder="Lit bébé, régime, heure du dîner…"></textarea></div>
+      </div>
+      <label class="check"><input type="checkbox" name="cgv" required aria-describedby="e-cgv"><span>J’accepte les conditions : annulation gratuite jusqu’à sept jours avant l’arrivée.<span class="err" id="e-cgv" style="margin-top:6px">À cocher pour confirmer.</span></span></label>
+    </section>
+  </form>
+
+  <aside class="sum" id="sum" aria-labelledby="sum-t">
+    <div class="ph in"><img data-sum-img src="img/hero.webp" width="2000" height="1333" alt="" loading="lazy"></div>
+    <h2 id="sum-t">Votre séjour</h2>
+    <dl data-sum-lines></dl>
+    <div class="tot"><span>Total</span><strong data-total aria-live="polite">— €</strong></div>
+    <button class="btn" type="submit" form="book">Confirmer la réservation <span class="arr" aria-hidden="true">→</span></button>
+    <p class="form-err" data-form-err role="alert"></p>
+    <p class="note">Taxe de séjour comprise. Paiement à l’hôtel, annulation gratuite jusqu’à J−7.</p>
+  </aside>
+</div>
+
+<div class="bar" aria-hidden="true"><span>Total<strong data-total-bar>— €</strong></span><a class="btn" href="#sum" tabindex="-1">Récapitulatif</a></div>
+
+<dialog class="ok" id="ok" aria-labelledby="ok-t">
+  <p class="label">Demande enregistrée</p>
+  <h2 id="ok-t">Merci.</h2>
+  <p>Votre référence : <span class="ref" data-ref></span></p>
+  <dl class="specs" data-ok-lines style="margin:20px 0"></dl>
+  <p class="muted" style="font-size:14px">Démonstration : aucune réservation n’a été transmise et rien n’a été débité. Sur un vrai site, cette étape enverrait la demande à l’hôtel.</p>
+  <form method="dialog" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn">Fermer</button><a class="btn line" href="index.html">Retour à l’accueil</a></form>
+</dialog>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Albâtre<i></i></p>
+    <div class="foot-grid">
+      <div>
+        <h2 class="h5">Nous trouver</h2>
+        <address><p>Hôtel Albâtre</p><p>Chemin de la Valleuse</p><p>Côte d’Albâtre, Normandie</p><p class="num">+33 2 00 00 00 00</p><p>bonjour@albatre.example</p></address>
+      </div>
+      <div>
+        <h2 class="h5">L’hôtel</h2>
+        <ul><li><a href="chambres.html">Chambres et suite</a></li><li><a href="table.html">Marée, la table</a></li><li><a href="bain.html">Le bain</a></li><li><a href="index.html#journee">Une journée ici</a></li><li><a href="reserver.html">Réserver</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">Arriver</h2>
+        <ul><li><a href="index.html#lieu">Train jusqu’à Bréauté, 2 h 05</a></li><li><a href="index.html#lieu">Navette de l’hôtel, 25 min</a></li><li><a href="index.html#lieu">Voiture depuis Paris, 2 h 40</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">La lettre des marées</h2>
+        <p style="font-size:15px">Une lettre par saison : grandes marées, menus, chambres libres.</p>
+        <form class="news cm" novalidate><label class="sr" for="news-mail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Adresse e-mail</label><input id="news-mail" type="email" required placeholder="Votre adresse e-mail" autocomplete="email"><button type="submit">S’inscrire →</button></form>
+        <p class="news-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Hôtel Albâtre. Hôtel imaginaire, site de démonstration : adresses, prix et disponibilités sont fictifs.</p>
+      <p>Photographies : <a href="https://unsplash.com/license">Unsplash</a>, licence libre. Dessins et plans : maison.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/controles.js"></script><script src="js/site.js"></script><script src="js/reserver.js"></script>
+</body>
+</html>

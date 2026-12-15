@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche · Marge, bibliothèque publique</title>
+<meta name="description" content="La fiche d'un document du fonds de Marge : notice, résumé, emplacement, disponibilité et fiche de prêt.">
+<meta name="theme-color" content="#0F1B1C">
+<link rel="icon" href="/gallerie/marge/favicon.svg" type="image/svg+xml">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+  <script type="module" crossorigin src="/gallerie/marge/assets/livre-DTsQDvUP.js"></script>
+  <link rel="modulepreload" crossorigin href="/gallerie/marge/assets/mouvement-XjkIsUbi.js">
+  <link rel="modulepreload" crossorigin href="/gallerie/marge/assets/couverture-oNe7oDD9.js">
+  <link rel="modulepreload" crossorigin href="/gallerie/marge/assets/feuilleteur-DscKHamV.js">
+  <link rel="stylesheet" crossorigin href="/gallerie/marge/assets/mouvement-q7oMqiXx.css">
+</head>
+<body class="cm">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" data-hero="nav">
+  <a class="logo" href="index.html" data-nav="index" aria-label="Marge, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v20M13 6h10v20H13"/></svg>
+    <span>Marge</span>
+  </a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="catalogue.html" data-nav="catalogue">Catalogue</a><a href="index.html#espaces">Espaces</a><a href="agenda.html" data-nav="agenda">Agenda</a><a href="index.html#infos">Infos pratiques</a>
+  </nav>
+  <p class="statut" data-statut aria-live="polite"><span class="voyant" aria-hidden="true"></span><span data-statut-texte>Horaires du jour</span></p>
+  <a class="pile-lien" href="compte.html" data-nav="compte" data-pile>
+    <span class="pile-icone" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="pile-texte">Ma pile</span>
+    <span class="pile-nombre" data-pile-nombre aria-hidden="true">0</span>
+    <span class="cache-visuel" data-pile-lecteur>, aucun document</span>
+  </a>
+  <a class="btn btn-petit entete-cta" href="index.html#reserver">Réserver une place</a>
+  <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <span class="entete-filet" data-hero="line" aria-hidden="true"></span>
+  <span class="signet" aria-hidden="true"><span></span></span>
+</header>
+
+<dialog class="menu nuit" id="menu" aria-label="Menu">
+  <div class="menu-tete">
+    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v20M13 6h10v20H13"/></svg><span>Marge</span></span>
+    <button class="menu-fermer" type="button" aria-label="Fermer le menu" autofocus><span></span><span></span></button>
+  </div>
+  <nav aria-label="Navigation du menu">
+    <a href="index.html" data-nav="index"><i>01</i>Accueil</a><a href="catalogue.html" data-nav="catalogue"><i>02</i>Catalogue</a><a href="index.html#espaces"><i>03</i>Espaces</a><a href="agenda.html" data-nav="agenda"><i>04</i>Agenda</a><a href="compte.html" data-nav="compte"><i>05</i>Ma pile et mes prêts</a><a href="index.html#reserver"><i>06</i>Réserver une place</a><a href="index.html#infos"><i>07</i>Infos pratiques</a>
+  </nav>
+  <p class="menu-pied" data-statut-copie>Horaires du jour</p>
+</dialog>
+
+<div class="toast" id="toast" popover="manual" role="status"></div>
+<p class="cache-visuel" id="annonce" role="status"></p>
+
+
+<main id="contenu" class="fiche nuit">
+  <div class="grille">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="catalogue.html">Catalogue</a> / <span data-fil aria-current="page"></span></nav>
+
+    <div class="fiche-livre">
+      <div class="feuil" id="feuil-fiche" role="region" aria-roledescription="livre" aria-label="Le livre, à feuilleter">
+        <div class="feuil-scene"><div class="feuil-livre" data-pages-fiche></div></div>
+        <div class="feuil-nav">
+          <button class="feuil-fleche" type="button" data-prec aria-label="Page précédente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4 3 9l5 5"/></svg></button>
+          <p data-folio></p>
+          <button class="feuil-fleche" type="button" data-suiv aria-label="Page suivante"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="fiche-infos" aria-labelledby="fiche-titre">
+      <p class="surtitre" data-tete-fondu data-fiche-sur></p>
+      <h1 id="fiche-titre" data-tete-titre></h1>
+      <p class="fiche-auteur" data-tete-fondu data-fiche-auteur></p>
+      <p class="fiche-etat" data-tete-fondu><span class="voyant" aria-hidden="true"></span><span data-fiche-etat></span></p>
+      <div class="fiche-actions" data-tete-fondu>
+        <button class="btn btn-large" type="button" data-fiche-action aria-pressed="false"></button>
+        <a class="btn btn-ligne btn-large" href="catalogue.html">Retour au catalogue</a>
+      </div>
+      <dl class="fiche-faits" data-tete-fondu data-fiche-faits></dl>
+    </aside>
+  </div>
+
+  <section class="fiche-voisins" aria-labelledby="voisins-titre">
+    <div class="grille"><h2 id="voisins-titre" data-lines>Sur la même étagère</h2></div>
+    <div class="etagere-zone"><div class="etagere etagere-cat" id="voisins"></div></div>
+  </section>
+</main>
+
+<footer class="pied nuit">
+  <div class="grille">
+    <form class="lettre" id="form-lettre" novalidate>
+      <h2>La lettre du mardi</h2>
+      <p>Les nouveautés arrivées dans la semaine et l'agenda du mois, une fois par semaine, sans rien d'autre.</p>
+      <div class="lettre-ligne">
+        <div class="champ">
+          <label for="l-mail">Votre e-mail</label>
+          <input id="l-mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="l-mail-err" required>
+        </div>
+        <button class="btn" type="submit">S'abonner</button>
+      </div>
+      <p class="err" id="l-mail-err" hidden>Il manque une adresse e-mail complète.</p>
+      <p class="lettre-merci" id="lettre-merci" role="status" hidden></p>
+    </form>
+
+    <div class="colophon" aria-hidden="true">
+      <div class="colo-livre"><span class="colo-dos"></span><span class="colo-pages"></span><span class="colo-plat"><b>Fin</b></span></div>
+    </div>
+
+    <p class="pied-marque" aria-hidden="true">Marge</p>
+    <nav class="pied-liens" aria-label="Liens de pied de page">
+      <div><h3>Bibliothèque</h3><a href="catalogue.html">Catalogue</a><a href="index.html#espaces">Espaces</a><a href="index.html#collections">Collections</a><a href="agenda.html">Agenda</a></div>
+      <div><h3>Pratique</h3><a href="index.html#infos">Horaires et accès</a><a href="index.html#reserver">Réserver une place</a><a href="compte.html">Ma pile et mes prêts</a></div>
+      <div><h3>Contact</h3><a href="mailto:bonjour@marge-bibliotheque.fr">bonjour@marge-bibliotheque.fr</a><a href="tel:+33100000000">01 00 00 00 00</a></div>
+    </nav>
+    <p class="pied-credits meta">Photographies&nbsp;: <a href="https://unsplash.com/license">Unsplash, licence libre</a>. Couvertures dessinées en CSS. Site de démonstration, lieu imaginaire. © <span data-annee>2026</span> Marge.</p>
+  </div>
+</footer>
+
+</body>
+</html>

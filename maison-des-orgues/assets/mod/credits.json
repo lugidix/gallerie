@@ -1,0 +1,135 @@
+{
+ "sofa_03": {
+  "nom": "Sofa 03",
+  "auteurs": [
+   "Fran Calvente"
+  ]
+ },
+ "sofa_02": {
+  "nom": "Sofa 02",
+  "auteurs": [
+   "Kirill Sannikov"
+  ]
+ },
+ "modern_arm_chair_01": {
+  "nom": "Modern Arm Chair 01",
+  "auteurs": [
+   "Vibrant Nordic"
+  ]
+ },
+ "mid_century_lounge_chair": {
+  "nom": "Mid Century Lounge Chair",
+  "auteurs": [
+   "Kuutti Siitonen"
+  ]
+ },
+ "modern_coffee_table_01": {
+  "nom": "Modern Coffee Table 01",
+  "auteurs": [
+   "Amin"
+  ]
+ },
+ "dining_table": {
+  "nom": "Dining Table",
+  "auteurs": [
+   "Aron Łyczek"
+  ]
+ },
+ "dining_chair_02": {
+  "nom": "Dining Chair 02",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "side_table_01": {
+  "nom": "Side Table 01",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "modern_ceiling_lamp_01": {
+  "nom": "Modern Ceiling Lamp 01",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "desk_lamp_arm_01": {
+  "nom": "Desk Lamp Arm 01",
+  "auteurs": [
+   "Yann Kervran",
+   "Kuutti Siitonen"
+  ]
+ },
+ "potted_plant_02": {
+  "nom": "Potted Plant 02",
+  "auteurs": [
+   "Rico Cilliers"
+  ]
+ },
+ "potted_plant_04": {
+  "nom": "Potted Plant 04",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "calathea_orbifolia_01": {
+  "nom": "Calathea Orbifolia 01",
+  "auteurs": [
+   "Rob Tuytel",
+   "Rico Cilliers"
+  ]
+ },
+ "ceramic_vase_01": {
+  "nom": "Ceramic Vase 01",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "ceramic_vase_03": {
+  "nom": "Ceramic Vase 03",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "Ottoman_01": {
+  "nom": "Ottoman 01",
+  "auteurs": [
+   "Caspian Fortune"
+  ]
+ },
+ "moon_rock_01": {
+  "nom": "Moon Rock 01",
+  "auteurs": [
+   "Greg Zaal",
+   "Rico Cilliers",
+   "Jenelle van Heerden",
+   "Dario Barresi"
+  ]
+ },
+ "moon_rock_03": {
+  "nom": "Moon Rock 03",
+  "auteurs": [
+   "Greg Zaal",
+   "Rico Cilliers",
+   "Jenelle van Heerden"
+  ]
+ },
+ "outdoor_table_chair_set_01": {
+  "nom": "Outdoor Table Chair Set 01",
+  "auteurs": [
+   "James Ray Cock"
+  ]
+ },
+ "scandinavian_masonry_heater": {
+  "nom": "Scandinavian Masonry Heater",
+  "auteurs": [
+   "Kuutti Siitonen"
+  ]
+ },
+ "bar_chair_round_01": {
+  "nom": "Bar Chair Round 01",
+  "auteurs": [
+   "Dairon Sanchez"
+  ]
+ }
+}

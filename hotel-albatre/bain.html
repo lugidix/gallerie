@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le bain — Hôtel Albâtre</title>
+<meta name="claude:search" content="Page du spa d'un hôtel imaginaire sur une falaise : sauna en bois face au large, bassin d'eau de mer chauffée, bain froid dans la Manche et soins aux algues. On compose son rituel en cochant des étapes, la durée et le prix se calculent, puis on l'ajoute à son séjour.">
+<meta name="description" content="Le bain d'Albâtre : sauna face au large, bassin d'eau de mer à 31 °C, la Manche quarante marches plus bas.">
+<meta name="theme-color" content="#1d2747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/controles.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d2747'/%3E%3Cpath d='M4 20h8l2-7 6-3 2-5h6M4 24h24' fill='none' stroke='%23f1efe9' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='12' r='2.4' fill='%23ee5d45'/%3E%3C/svg%3E">
+
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="over">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="Hôtel Albâtre, accueil">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 21h9l2-8 7-3 2-6h10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 26h30M7 30h20" stroke="currentColor" stroke-width="1.4"/><circle cx="25" cy="12" r="2.4" fill="#ee5d45"/></svg>
+    <span>Albâtre</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="chambres.html">Chambres</a><a href="table.html">La table</a><a href="bain.html" aria-current="page">Le bain</a><a href="index.html#lieu">Venir</a>
+    <a class="btn" href="reserver.html">Réserver une chambre</a>
+  </nav>
+  <a class="btn" href="reserver.html">Réserver</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="bain-h">
+  <div class="bg"><img src="img/sauna-neige.webp" width="2000" height="1333" alt="Sauna sombre en bois, une porte vitrée ouverte sur un paysage blanc" fetchpriority="high"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d’Ariane" style="color:#e9e6df"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>Le bain</span></nav>
+    <h1 id="bain-h"><span class="ln"><span>Le <em>bain</em></span></span></h1>
+    <div class="hero-foot rv" style="--i:3">
+      <p>Un sauna de bois brûlé tourné vers le large, un bassin d’eau de mer à 31 °C, et la Manche quarante marches plus bas.</p>
+      <div class="tide" data-tide>
+        <svg viewBox="0 0 64 28" aria-hidden="true"><path class="w" d="M0 15 q6 -5 12 0 t12 0 t12 0 t12 0"/><line x1="60" y1="3" x2="60" y2="25" stroke="currentColor" stroke-width="1" opacity=".55"/><rect class="lvl" x="55" y="14" width="10" height="2.6"/></svg>
+        <div><b>La marée</b><small>Calcul en cours</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="rit-t">
+  <div class="wrap cols">
+    <div class="c-5">
+      <p class="label rv">Composer son rituel</p>
+      <h2 id="rit-t" class="rv" style="--i:1">Chaud, froid, puis rien</h2>
+      <p class="rv" style="--i:2;margin-top:22px">On commence par le sauna, on descend à la mer si on l’ose, on remonte au bassin. Les soins se prennent ensuite, dans une cabine ouverte sur la grève. Cochez ce qui vous tente : le rituel s’ajoute à votre séjour.</p>
+      <div class="ph rv" style="--i:3;aspect-ratio:4/5;margin-top:32px"><img src="img/pierres.webp" width="1000" height="1500" alt="Pierres de sauna et pied nu sur le bois" loading="lazy"></div>
+    </div>
+    <form class="c-6 s-7" id="rituel" style="align-self:start">
+      <fieldset style="border:0;padding:0;margin:0">
+        <legend class="label" style="padding:0">Les étapes</legend>
+        <ul class="ritual">
+          <li><label><input type="checkbox" name="s" value="sauna" checked data-min="45" data-eur="35"><div><b>Sauna face au large</b><span>45 min · bois brûlé, galets, eau de mer</span></div><span class="price">35 €</span></label></li>
+          <li><label><input type="checkbox" name="s" value="mer" data-min="20" data-eur="0"><div><b>Bain froid dans la Manche</b><span>20 min · accompagné, à chaque pleine mer de jour</span></div><span class="price">offert</span></label></li>
+          <li><label><input type="checkbox" name="s" value="bassin" checked data-min="60" data-eur="30"><div><b>Bassin d’eau de mer</b><span>60 min · 31 °C, sous la verrière</span></div><span class="price">30 €</span></label></li>
+          <li><label><input type="checkbox" name="s" value="algues" data-min="50" data-eur="95"><div><b>Enveloppement d’algues</b><span>50 min · dulse et laminaire de la côte</span></div><span class="price">95 €</span></label></li>
+          <li><label><input type="checkbox" name="s" value="galet" data-min="75" data-eur="140"><div><b>Massage aux galets chauds</b><span>75 min · galets de la grève, huile de colza</span></div><span class="price">140 €</span></label></li>
+        </ul>
+      </fieldset>
+      <div class="total" aria-live="polite"><span>Durée <b class="num" data-dur>1 h 45</b></span><span>Par personne <strong data-sum>65 €</strong></span></div>
+      <button class="btn" type="submit" style="width:100%">Ajouter ce rituel à mon séjour <span class="arr" aria-hidden="true">→</span></button>
+      <p class="muted" style="font-size:14px;margin-top:14px">Le sauna et le bassin sont offerts aux résidents de la Suite du Phare.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec deep" aria-labelledby="lieu-bain-t">
+  <div class="wrap overlap">
+    <div class="ph o1"><img src="img/sauna-mer.webp" width="1400" height="1050" alt="Banc de sauna et fenêtre basse ouverte sur l’eau" loading="lazy"></div>
+    <div class="ph o2" style="box-shadow:0 0 0 clamp(8px,1vw,14px) var(--deep)"><img src="img/vapeur.webp" width="1000" height="1500" alt="Vapeur au-dessus des pierres chaudes" loading="lazy"></div>
+    <div class="txt">
+      <p class="label rv">Le lieu</p>
+      <h2 id="lieu-bain-t" class="rv" style="--i:1">Creusé dans la craie</h2>
+      <p class="rv" style="--i:2;margin-top:18px">Le bain occupe l’ancienne citerne de la station, à mi-falaise. Ses murs gardent la fraîcheur l’été et la chaleur du poêle l’hiver.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" aria-labelledby="h-bain-t">
+  <div class="wrap">
+    <div class="head-row"><div><p class="label rv">Horaires</p><h2 id="h-bain-t" class="rv" style="--i:1">Tous les jours, tôt et tard</h2></div><p class="muted rv" style="--i:2;margin:0">De 10 h à 13 h, le bain est réservé aux adultes.</p></div>
+    <div class="hours rv" style="--i:3" data-hours>
+      <div><b>Lun.</b>7 h – 22 h</div><div><b>Mar.</b>7 h – 22 h</div><div><b>Mer.</b>7 h – 22 h</div><div><b>Jeu.</b>7 h – 22 h</div><div><b>Ven.</b>7 h – 23 h</div><div><b>Sam.</b>7 h – 23 h</div><div><b>Dim.</b>7 h – 21 h</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="La grève">
+  <div class="bg"><img src="img/galets.webp" width="1000" height="1500" alt="Galets lisses au bord d’une mer laiteuse" loading="lazy"></div>
+  <div class="wrap">
+    <blockquote class="rv">Quarante marches, puis les galets. L’eau fait 9 °C en mars, 18 °C en août.</blockquote>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Albâtre<i></i></p>
+    <div class="foot-grid">
+      <div>
+        <h2 class="h5">Nous trouver</h2>
+        <address><p>Hôtel Albâtre</p><p>Chemin de la Valleuse</p><p>Côte d’Albâtre, Normandie</p><p class="num">+33 2 00 00 00 00</p><p>bonjour@albatre.example</p></address>
+      </div>
+      <div>
+        <h2 class="h5">L’hôtel</h2>
+        <ul><li><a href="chambres.html">Chambres et suite</a></li><li><a href="table.html">Marée, la table</a></li><li><a href="bain.html">Le bain</a></li><li><a href="index.html#journee">Une journée ici</a></li><li><a href="reserver.html">Réserver</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">Arriver</h2>
+        <ul><li><a href="index.html#lieu">Train jusqu’à Bréauté, 2 h 05</a></li><li><a href="index.html#lieu">Navette de l’hôtel, 25 min</a></li><li><a href="index.html#lieu">Voiture depuis Paris, 2 h 40</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">La lettre des marées</h2>
+        <p style="font-size:15px">Une lettre par saison : grandes marées, menus, chambres libres.</p>
+        <form class="news cm" novalidate><label class="sr" for="news-mail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Adresse e-mail</label><input id="news-mail" type="email" required placeholder="Votre adresse e-mail" autocomplete="email"><button type="submit">S’inscrire →</button></form>
+        <p class="news-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Hôtel Albâtre. Hôtel imaginaire, site de démonstration : adresses, prix et disponibilités sont fictifs.</p>
+      <p>Photographies : <a href="https://unsplash.com/license">Unsplash</a>, licence libre. Dessins et plans : maison.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/controles.js"></script><script src="js/site.js"></script><script src="js/bain.js"></script>
+</body>
+</html>

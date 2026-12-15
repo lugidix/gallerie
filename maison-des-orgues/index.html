@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison des Orgues · maison de basalte et de verre sur la falaise</title>
+<meta name="description" content="Visite en 3D d'une maison contemporaine de basalte et de verre posée au bord d'une falaise d'orgues volcaniques, en Auvergne. Plans, coupe, quatre suites à réserver.">
+<meta name="theme-color" content="#141413">
+<meta property="og:title" content="Maison des Orgues">
+<meta property="og:description" content="Une maison de basalte qui s'allume comme une lanterne au-dessus de la vallée.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l11 6.5v13L16 29 5 22.5v-13z' fill='%23141413' stroke='%23ECE8E1' stroke-width='2'/%3E%3Cpath d='M16 10v12' stroke='%23E0623F' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/controles.css">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script defer src="js/controles.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body class="cm" data-etat="chargement">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-marque" viewBox="0 0 32 32"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 10v12" stroke="var(--lave)" stroke-width="2.2"/></symbol>
+    <symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-muet" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-lune" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-retour" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<img class="photo-arret" width="1600" height="1000" alt="" decoding="async" aria-hidden="true">
+<p class="photo-badge" aria-hidden="true">Photo · rendu Cycles</p>
+<div class="voile-coupe" aria-hidden="true"></div>
+
+<!-- ============ préchargeur puis seuil : le plan s'encre pendant le chargement ============ -->
+<section id="seuil" class="seuil" aria-labelledby="seuil-titre">
+  <img class="seuil-photo" src="assets/photo/arrivee.webp" width="1600" height="1000" alt="" aria-hidden="true" fetchpriority="high">
+  <div class="seuil-plan" aria-hidden="true"></div>
+  <div class="seuil-texte">
+    <p class="seuil-lieu nb">45°46′ N · 2°58′ E · 890 m · chaîne des Puys</p>
+    <h1 id="seuil-titre">Maison des Orgues</h1>
+    <p class="seuil-chapo">Une maison de basalte et de verre au bord d’une falaise d’orgues volcaniques. Fermée côté route, ouverte sur la vallée, elle s’allume la nuit comme une lanterne.</p>
+    <div class="seuil-charge" role="status" aria-live="polite"><span class="seuil-barre"><i></i></span><span class="seuil-pc nb">0 %</span><span class="seuil-quoi">Chargement des matières</span></div>
+    <div class="seuil-choix" hidden>
+      <button class="btn btn-plein" type="button" data-entrer="silence">Entrer dans la maison <svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+      <button class="btn btn-ligne" type="button" data-entrer="son">Entrer avec le son</button>
+      <a class="lien-discret" href="#/sans-3d">Voir sans 3D</a>
+    </div>
+    <p class="seuil-aide">Faites défiler pour avancer pièce par pièce. Le son reste coupé tant que vous ne l’activez pas.</p>
+  </div>
+</section>
+
+<!-- ============ barre du haut : toujours là, quelle que soit la page ============ -->
+<header class="barre" id="barre">
+  <a class="marque" href="#/visite" aria-label="Maison des Orgues, revenir au début de la visite"><svg aria-hidden="true"><use href="#i-marque"/></svg><span>Maison des Orgues</span></a>
+  <nav class="mode" aria-label="Mode de visite">
+    <a href="#/visite" data-mode="visite">Visite guidée</a>
+    <a href="#/libre" data-mode="libre">Visite libre</a>
+  </nav>
+  <div class="barre-actions">
+    <div class="heure">
+      <button class="btn-icone btn-heure" type="button" aria-expanded="false" aria-controls="heure-pop" title="Heure de la visite (H)"><svg aria-hidden="true"><use href="#i-lune"/></svg><span class="nb" data-heure>21 h 00</span></button>
+      <div class="heure-pop" id="heure-pop" hidden>
+        <label for="curseur-heure">Heure de la visite</label>
+        <input id="curseur-heure" type="range" min="18" max="30" step="0.25" value="21">
+        <output id="sortie-heure" class="nb" for="curseur-heure">21 h 00</output>
+        <div class="heure-presets">
+          <button type="button" data-heure-preset="19.75">Coucher · 19 h 45</button>
+          <button type="button" data-heure-preset="23">Pleine nuit · 23 h</button>
+          <button type="button" data-heure-preset="29.5">Avant l’aube · 5 h 30</button>
+        </div>
+        <button class="btn-photo" type="button" aria-pressed="true">Photo à chaque arrêt <span>rendu calculé, de 20 h 15 à minuit</span></button>
+      </div>
+    </div>
+    <button class="btn-icone btn-son" type="button" aria-pressed="false" title="Son (S)"><svg aria-hidden="true"><use href="#i-muet"/></svg><span class="vh">Son</span></button>
+    <a class="btn-texte btn-plans" href="#/plans">Plans</a>
+    <button class="btn-texte btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="btn btn-plein btn-reserver" href="#/reserver">Réserver</a>
+  </div>
+</header>
+
+<!-- ============ menu plein écran ============ -->
+<nav class="menu" id="menu" aria-label="Sommaire" hidden>
+  <ol class="menu-liste">
+    <li><a href="#/visite"><span class="nb">01</span>Visite guidée<small>Dix pièces, de la cour au toit</small></a></li>
+    <li><a href="#/libre"><span class="nb">02</span>Visite libre<small>Tourner autour, entrer où l’on veut</small></a></li>
+    <li><a href="#/plans"><span class="nb">03</span>Plans et coupe<small>Rez-de-chaussée, étage, toit</small></a></li>
+    <li><a href="#/maison"><span class="nb">04</span>La maison<small>Le site, la structure, les matières</small></a></li>
+    <li><a href="#/photos"><span class="nb">05</span>Les photos<small>Dix vues calculées, de la cour au toit</small></a></li>
+    <li><a href="#/suites"><span class="nb">06</span>Les suites<small>Quatre chambres, de 640 à 980 € la nuit</small></a></li>
+    <li><a href="#/reserver"><span class="nb">07</span>Réserver<small>Dates, suite, coordonnées</small></a></li>
+  </ol>
+  <div class="menu-pied">
+    <p>Raccourcis : <kbd>←</kbd> <kbd>→</kbd> pièce précédente ou suivante · <kbd>L</kbd> visite libre · <kbd>R</kbd> recentrer · <kbd>H</kbd> heure · <kbd>S</kbd> son · <kbd>Échap</kbd> fermer</p>
+    <a href="#/credits">Crédits et sources</a>
+    <a href="parcours.html">Plan du site et logique des clics</a>
+  </div>
+</nav>
+
+<main id="contenu">
+  <!-- ============ visite guidée : le défilement fait avancer la caméra ============ -->
+  <div id="parcours" class="parcours" aria-hidden="true"></div>
+
+  <article class="chapitre" id="chapitre" aria-live="polite">
+    <button class="chapitre-photo" type="button" data-photo-ouvrir="arrivee" aria-label="Agrandir la photo : Cour d’arrivée">
+      <img src="assets/photo/petit/arrivee.webp" width="640" height="400" alt="" decoding="async">
+      <span><b>Voir la photo</b><small data-photo-type>Rendu Cycles, matières affinées</small></span>
+    </button>
+    <div class="chapitre-tete">
+      <p class="chapitre-num nb"><span data-num>01</span><span class="sur"> / 10</span> · <span data-niveau>Dehors</span></p>
+      <div class="chapitre-pas">
+        <button type="button" data-chap-pas="-1" aria-label="Pièce précédente"><svg aria-hidden="true"><use href="#i-retour"/></svg></button>
+        <button type="button" data-chap-pas="1" aria-label="Pièce suivante"><svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+      </div>
+    </div>
+    <h2 data-titre>La cour</h2>
+    <p class="chapitre-texte" data-texte></p>
+    <p class="chapitre-donnees nb" data-donnees></p>
+    <div class="chapitre-actions">
+      <a class="btn btn-ligne" data-fiche href="#/piece/cour">Ouvrir la fiche</a>
+      <a class="btn btn-plein" data-reserver-suite href="#/reserver" hidden>Réserver cette suite</a>
+    </div>
+  </article>
+
+  <article class="fin" id="fin" hidden aria-labelledby="fin-titre">
+    <p class="nb">Fin de la visite</p>
+    <h2 id="fin-titre">La maison vous attend.</h2>
+    <p>Vous avez traversé dix pièces, de la cour de pouzzolane au belvédère. La suite : choisir ses dates, revenir dans une pièce, ou envoyer la visite à quelqu’un.</p>
+    <ul class="fin-photos" data-galerie-mini aria-label="Les dix photos de la visite"></ul>
+    <div class="fin-actions">
+      <a class="btn btn-plein" href="#/reserver">Réserver une suite</a>
+      <a class="btn btn-ligne" href="#/plans">Revoir une pièce sur le plan</a>
+      <button class="btn btn-ligne" type="button" data-partager>Copier le lien de la visite</button>
+      <button class="lien-discret" type="button" data-recommencer>Recommencer depuis la cour</button>
+    </div>
+    <p class="fin-statut nb" role="status" aria-live="polite"></p>
+  </article>
+
+  <nav class="rail" id="rail" aria-label="Pièces de la visite"><ol></ol></nav>
+
+  <!-- ============ visite libre ============ -->
+  <div class="reperes" id="reperes"></div>
+  <div class="libre-aide" id="libre-aide" hidden>
+    <p>Glisser pour tourner · molette ou pincer pour approcher · cliquer une pièce pour y entrer</p>
+    <button class="btn-texte" type="button" data-recentrer><svg aria-hidden="true"><use href="#i-cible"/></svg>Recentrer <kbd>R</kbd></button>
+  </div>
+
+  <!-- ============ mini-plan : où suis-je ============ -->
+  <aside class="miniplan" id="miniplan" aria-label="Plan de situation">
+    <div class="miniplan-onglets" role="tablist" aria-label="Niveau">
+      <button role="tab" type="button" data-niv="rdc" aria-selected="true">RDC</button>
+      <button role="tab" type="button" data-niv="etage" aria-selected="false">Étage</button>
+      <button role="tab" type="button" data-niv="toit" aria-selected="false">Toit</button>
+    </div>
+    <div class="miniplan-svg"></div>
+  </aside>
+
+  <!-- ============ fiche d'une pièce : panneau latéral par-dessus la 3D ============ -->
+  <aside class="fiche" id="fiche" hidden aria-labelledby="fiche-titre" tabindex="-1">
+    <button class="btn-icone fiche-fermer" type="button" data-fermer aria-label="Fermer la fiche"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
+    <button class="fiche-photo" type="button" data-f-photo hidden><img width="640" height="400" alt="" decoding="async"><span class="nb">Agrandir</span></button>
+    <p class="fiche-niveau nb" data-f-niveau></p>
+    <h2 id="fiche-titre" data-f-nom></h2>
+    <p class="fiche-mesures nb" data-f-mesures></p>
+    <div class="fiche-plan" data-f-plan></div>
+    <p class="fiche-texte" data-f-texte></p>
+    <dl class="fiche-dl">
+      <div><dt>Sol</dt><dd data-f-sol></dd></div>
+      <div><dt>Murs</dt><dd data-f-murs></dd></div>
+      <div><dt>Lumière</dt><dd data-f-lumiere></dd></div>
+    </dl>
+    <p class="fiche-prix nb" data-f-prix hidden></p>
+    <div class="fiche-actions">
+      <a class="btn btn-plein" data-f-reserver href="#/reserver" hidden>Réserver cette suite</a>
+      <button class="btn btn-ligne" type="button" data-f-aller>Voir la pièce en 3D</button>
+    </div>
+    <nav class="fiche-voisins" aria-label="Autres pièces">
+      <a data-f-prec href="#/piece/"><svg aria-hidden="true"><use href="#i-retour"/></svg><span></span></a>
+      <a data-f-suiv href="#/piece/"><span></span><svg aria-hidden="true"><use href="#i-fleche"/></svg></a>
+    </nav>
+  </aside>
+
+  <!-- ============ visionneuse : une photo en grand, précédente / suivante ============ -->
+  <dialog class="visionneuse" id="visionneuse" aria-labelledby="vision-titre">
+    <figure>
+      <img data-v-img width="1600" height="1000" alt="">
+      <figcaption>
+        <p class="nb"><span data-v-num>01</span> / 10 · <span data-v-type></span></p>
+        <h2 id="vision-titre" data-v-titre></h2>
+        <p data-v-sur></p>
+      </figcaption>
+    </figure>
+    <div class="visionneuse-actions">
+      <button class="btn-icone" type="button" data-v-prec aria-label="Photo précédente"><svg aria-hidden="true"><use href="#i-retour"/></svg></button>
+      <button class="btn-icone" type="button" data-v-suiv aria-label="Photo suivante"><svg aria-hidden="true"><use href="#i-fleche"/></svg></button>
+      <a class="btn btn-ligne" data-v-aller href="#/visite/arrivee">Y aller en 3D</a>
+      <button class="btn-icone visionneuse-fermer" type="button" data-v-fermer aria-label="Fermer la photo"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
+    </div>
+  </dialog>
+
+  <!-- ============ feuilles : pages qui glissent par-dessus la maison ============ -->
+  <section class="feuille feuille-papier" id="f-plans" data-route="plans" hidden aria-labelledby="t-plans" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-plans">Plans et coupe</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer les plans"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <div class="plans-onglets" role="tablist" aria-label="Choisir un plan">
+      <button role="tab" type="button" aria-controls="p-plan" data-plan="rdc">Rez-de-chaussée</button>
+      <button role="tab" type="button" aria-controls="p-plan" data-plan="etage">Étage</button>
+      <button role="tab" type="button" aria-controls="p-plan" data-plan="toit">Toit-terrasse</button>
+      <button role="tab" type="button" aria-controls="p-plan" data-plan="coupe">Coupe A-A</button>
+    </div>
+    <div class="plans-corps">
+      <div class="plans-dessin" id="p-plan" role="tabpanel"></div>
+      <aside class="plans-legende">
+        <p class="plans-consigne">Cliquez une pièce pour ouvrir sa fiche et la voir en 3D.</p>
+        <table class="surfaces">
+          <caption>Surfaces</caption>
+          <thead><tr><th scope="col">Pièce</th><th scope="col" class="nb">m²</th><th scope="col" class="nb">h</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th scope="row">Total du niveau</th><td class="nb" data-total></td><td></td></tr></tfoot>
+        </table>
+        <button class="btn btn-ligne" type="button" data-telecharger-plan>Télécharger ce plan (SVG)</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="feuille" id="f-maison" data-route="maison" hidden aria-labelledby="t-maison" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-maison">La maison</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <div class="recit">
+      <section class="recit-ouverture">
+        <p class="nb">Le parti</p>
+        <h3>Un mur de basalte vers la route, une baie de quarante-deux mètres vers la vallée.</h3>
+        <p>La maison tient sur un plateau de lave, au bord d’une falaise où la coulée s’est refroidie en colonnes. Elle reprend la pierre du lieu pour ses façades et ne s’ouvre qu’au sud, là où le sol tombe de douze mètres. On y entre par un vestibule bas, deux mètres quarante sous plafond, avant le hall de sept mètres quatre-vingts : la compression avant l’ouverture.</p>
+      </section>
+      <section class="recit-photos" aria-labelledby="t-recit-photos">
+        <h3 id="t-recit-photos">La nuit, de l’intérieur</h3>
+        <ul class="recit-photos-grille" data-photos-maison></ul>
+        <div class="recit-actions"><a class="btn btn-ligne" href="#/photos">Voir les dix photos</a></div>
+      </section>
+      <section class="chiffres" aria-label="La maison en chiffres">
+        <figure class="chiffre" data-anim="surface"><svg viewBox="0 0 160 80" aria-hidden="true"></svg><figcaption><strong class="nb" data-compte="1130">0</strong> m² habitables<span>697 au rez-de-chaussée, 432 à l’étage</span></figcaption></figure>
+        <figure class="chiffre" data-anim="facade"><svg viewBox="0 0 160 80" aria-hidden="true"></svg><figcaption><strong class="nb" data-compte="42">0</strong> m de baie au sud<span>Montants d’acier tous les 2,625 m</span></figcaption></figure>
+        <figure class="chiffre" data-anim="portafaux"><svg viewBox="0 0 160 80" aria-hidden="true"></svg><figcaption><strong class="nb" data-compte="6">0</strong> m de porte-à-faux<span>La suite parentale tenue par une poutre-mur</span></figcaption></figure>
+        <figure class="chiffre" data-anim="falaise"><svg viewBox="0 0 160 80" aria-hidden="true"></svg><figcaption><strong class="nb" data-compte="12">0</strong> m de falaise<span>Colonnes de basalte de 0,9 m, en prismes à six pans</span></figcaption></figure>
+        <figure class="chiffre" data-anim="marches"><svg viewBox="0 0 160 80" aria-hidden="true"></svg><figcaption><strong class="nb" data-compte="22">0</strong> marches en console<span>Hauteur 20,5 cm, giron 28 cm</span></figcaption></figure>
+        <figure class="chiffre" data-anim="hauteur"><svg viewBox="0 0 160 80" aria-hidden="true"></svg><figcaption><strong class="nb" data-compte="7.8" data-decimales="2">0</strong> m sous la verrière<span>Contre 2,40 m dans le vestibule</span></figcaption></figure>
+      </section>
+      <section class="matieres" aria-labelledby="t-matieres">
+        <h3 id="t-matieres">Cinq matières, pas une de plus</h3>
+        <ul>
+          <li><span class="echantillon" style="--tex:url(../assets/tex/volcanic_rock_tiles_diff.jpg)"></span><b>Basalte</b>Façades en moellons du plateau, posés à joints secs. Sols en chevrons adoucis.</li>
+          <li><span class="echantillon" style="--tex:url(../assets/tex/brushed_concrete_diff.jpg)"></span><b>Béton brossé</b>Refends et dalles, coulés en place, laissés bruts.</li>
+          <li><span class="echantillon" style="--tex:url(../assets/tex/black_oak_veneer_diff.jpg)"></span><b>Chêne fumé</b>Portes, rayonnages, têtes de lit : le bois de la main.</li>
+          <li><span class="echantillon" style="--tex:url(../assets/tex/rusty_metal_02_diff.jpg)"></span><b>Acier corten</b>Cadres des grandes baies, auvent, bornes de l’allée.</li>
+          <li><span class="echantillon echantillon-verre"></span><b>Verre extra-clair</b>Façade sud, garde-corps, verrière du hall.</li>
+        </ul>
+      </section>
+      <section class="recit-coupe" aria-labelledby="t-coupe">
+        <h3 id="t-coupe">Coupe dans l’axe du hall</h3>
+        <div class="coupe" data-coupe></div>
+        <p>De la cour au bord de la falaise : le vestibule bas, le hall sous la verrière, la terrasse, puis le bassin dont l’eau déborde dans le vide.</p>
+      </section>
+      <section class="recit-filiation">
+        <h3>Ce dont elle descend</h3>
+        <p>Des maisons qui tiennent un site difficile avec une seule matière : la pierre locale et l’eau tendue de Peter Zumthor, les grands volets d’acier d’Olson Kundig, les monolithes de Marcio Kogan, la retenue de John Pawson.</p>
+        <p class="note">La Maison des Orgues est un projet imaginaire : le site, la maison et ses suites n’existent pas. Les noms des suites viennent de vrais puys de la chaîne.</p>
+        <div class="recit-actions"><a class="btn btn-plein" href="#/visite">Reprendre la visite</a><a class="btn btn-ligne" href="#/plans">Voir les plans</a></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="feuille" id="f-photos" data-route="photos" hidden aria-labelledby="t-photos" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-photos">Les photos</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <p class="feuille-chapo">Dix vues de la maison à 21 h, calculées dans Blender avec le moteur Cycles au même cadrage que la visite. Six d’entre elles ont reçu des matières affinées, puis ont été recalées au pixel sur le rendu d’origine.</p>
+    <ol class="galerie" data-galerie></ol>
+  </section>
+
+  <section class="feuille" id="f-suites" data-route="suites" hidden aria-labelledby="t-suites" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-suites">Les suites</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <p class="feuille-chapo">Quatre chambres à l’étage, toutes tournées vers la vallée. Petit déjeuner, spa et toit-terrasse compris.</p>
+    <ul class="suites" data-suites></ul>
+  </section>
+
+  <section class="feuille" id="f-reserver" data-route="reserver" hidden aria-labelledby="t-reserver" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-reserver">Demande de réservation</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer la réservation"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <ol class="etapes" aria-label="Étapes">
+      <li data-etape-ind="dates"><span class="nb">1</span>Dates</li>
+      <li data-etape-ind="suite"><span class="nb">2</span>Suite</li>
+      <li data-etape-ind="coordonnees"><span class="nb">3</span>Coordonnées</li>
+      <li data-etape-ind="verification"><span class="nb">4</span>Vérification</li>
+    </ol>
+    <form class="resa" id="resa" novalidate>
+      <fieldset data-etape="dates">
+        <legend>Quand venez-vous ?</legend>
+        <p class="aide">Deux nuits minimum. Les nuits barrées sont prises dans les quatre suites.</p>
+        <div class="champs-2">
+          <div class="champ"><label for="arrivee">Arrivée</label><input id="arrivee" name="arrivee" data-calendrier aria-describedby="e-arrivee"><p class="erreur" id="e-arrivee"></p></div>
+          <div class="champ"><label for="depart">Départ</label><input id="depart" name="depart" data-calendrier data-apres="#arrivee" data-ecart="2" data-ecart-max="21" aria-describedby="e-depart"><p class="erreur" id="e-depart"></p></div>
+        </div>
+        <div class="champ champ-court"><label for="voyageurs">Voyageurs</label><input id="voyageurs" name="voyageurs" type="number" min="1" max="2" value="2"></div>
+        <p class="resa-nuits nb" data-nuits></p>
+      </fieldset>
+      <fieldset data-etape="suite" hidden>
+        <legend>Quelle suite ?</legend>
+        <p class="aide" data-aide-suite></p>
+        <div class="choix-suites" data-choix-suites></div>
+        <p class="erreur" id="e-suite"></p>
+      </fieldset>
+      <fieldset data-etape="coordonnees" hidden>
+        <legend>À qui répondre ?</legend>
+        <div class="champs-2">
+          <div class="champ"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" aria-describedby="e-prenom"><p class="erreur" id="e-prenom"></p></div>
+          <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" aria-describedby="e-nom"><p class="erreur" id="e-nom"></p></div>
+        </div>
+        <div class="champs-2">
+          <div class="champ"><label for="courriel">Adresse e-mail</label><input id="courriel" name="courriel" type="email" autocomplete="email" aria-describedby="e-courriel"><p class="erreur" id="e-courriel"></p></div>
+          <div class="champ"><label for="tel">Téléphone <small>facultatif</small></label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="champ"><label for="arrivee-heure">Heure d’arrivée prévue</label>
+          <select id="arrivee-heure" name="arrivee-heure"><option value="16">Entre 16 h et 18 h</option><option value="18" selected>Entre 18 h et 20 h</option><option value="20">Entre 20 h et 22 h</option><option value="22">Après 22 h (clé dans la boîte de basalte)</option></select>
+        </div>
+        <div class="champ"><label for="message">Un mot pour la maison <small>facultatif</small></label><textarea id="message" name="message" rows="3" placeholder="Allergie, anniversaire, arrivée à vélo…"></textarea></div>
+        <label class="cm-case"><input type="checkbox" name="rappel"> Être rappelé avant la confirmation</label>
+      </fieldset>
+      <fieldset data-etape="verification" hidden>
+        <legend>Tout est juste ?</legend>
+        <dl class="recap" data-recap></dl>
+        <label class="cm-case"><input type="checkbox" id="conditions" name="conditions" aria-describedby="e-conditions"> J’ai lu les conditions : annulation sans frais jusqu’à 14 jours avant l’arrivée.</label>
+        <p class="erreur" id="e-conditions"></p>
+      </fieldset>
+      <div class="resa-pied">
+        <button class="btn btn-ligne" type="button" data-resa-prec hidden><svg aria-hidden="true"><use href="#i-retour"/></svg>Retour</button>
+        <p class="resa-total nb" data-total-resa></p>
+        <button class="btn btn-plein" type="submit" data-resa-suiv>Continuer</button>
+      </div>
+    </form>
+    <div class="confirmation" data-confirmation hidden tabindex="-1">
+      <p class="nb">Demande enregistrée · <span data-numero></span></p>
+      <h3>Merci, <span data-prenom-conf></span>. La maison vous répond sous 24 heures.</h3>
+      <p data-conf-texte></p>
+      <div class="confirmation-actions">
+        <a class="btn btn-ligne" data-ics download="maison-des-orgues.ics" href="#">Ajouter à mon agenda (.ics)</a>
+        <a class="btn btn-ligne" data-revoir href="#/piece/suite-1">Revoir ma suite en 3D</a>
+        <a class="btn btn-plein" href="#/visite">Retour à la maison</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="feuille" id="f-credits" data-route="credits" hidden aria-labelledby="t-credits" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-credits">Crédits et sources</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <div class="credits">
+      <section><h3>Modèles 3D</h3><p>Poly Haven, licence CC0.</p><ul data-credits-modeles></ul></section>
+      <section><h3>Matières et ciel</h3><p>Textures et ciel de nuit Kloppenheim 02 : Poly Haven, licence CC0.</p></section>
+      <section><h3>Polices</h3><p>Archivo (Omnibus-Type) et IBM Plex Mono (IBM), licence SIL Open Font.</p></section>
+      <section><h3>Moteur</h3><p>Three.js r170, licence MIT. Son fabriqué en direct avec la Web Audio API.</p></section>
+      <section><h3>Projet</h3><p>Maison, plans, textes et suites imaginés pour ce site. Les puys cités existent ; la maison non.</p></section>
+    </div>
+  </section>
+
+  <section class="feuille" id="f-404" data-route="404" hidden aria-labelledby="t-404" tabindex="-1">
+    <header class="feuille-tete">
+      <h2 id="t-404">Cette porte ne mène nulle part</h2>
+      <a class="btn-icone" href="#/visite" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></a>
+    </header>
+    <p class="feuille-chapo">L’adresse <code data-adresse></code> ne correspond à aucune pièce de la maison. Les murs de basalte font quarante-cinq centimètres : mieux vaut passer par une baie.</p>
+    <div class="recit-actions"><a class="btn btn-plein" href="#/visite">Reprendre la visite</a><a class="btn btn-ligne" href="#/plans">Ouvrir les plans</a></div>
+  </section>
+
+  <!-- ============ sans 3D : la même visite en images ============ -->
+  <section class="sans3d" id="sans3d" hidden aria-labelledby="t-sans3d">
+    <h2 id="t-sans3d">Visite en images</h2>
+    <p class="sans3d-raison" data-raison></p>
+    <ol data-sans3d></ol>
+  </section>
+</main>
+</body>
+</html>

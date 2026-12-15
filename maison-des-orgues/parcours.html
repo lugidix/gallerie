@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison des Orgues · plan du site et logique des clics</title>
+<meta name="description" content="Comment le site de la Maison des Orgues est construit : adresses, entrées, sorties, ce que fait chaque clic et où il mène.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,200..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nuit: #141413; --basalte: #22211f; --ardoise: #45474a; --papier: #ece8e1; --papier-2: #d9d3c8; --brume: #615c55;
+    --lave: #e0623f; --lave-fonce: #b2401f; --verre: #3d6a7a; --trait: rgba(34, 33, 31, .16); --trait-fort: rgba(34, 33, 31, .4);
+    --texte: 'Archivo', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--papier); color: var(--basalte); }
+  body { margin: 0; font: 400 17px/1.55 var(--texte); font-stretch: 96%; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--lave-fonce); }
+  :focus-visible { outline: 2px solid var(--lave-fonce); outline-offset: 3px; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 32px clamp(18px, 4vw, 48px) 96px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--trait); }
+  header a { font: 500 15px var(--texte); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .nb { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  h1 { font: 250 clamp(44px, 7vw, 96px)/.95 var(--texte); font-stretch: 64%; margin: 56px 0 20px; letter-spacing: -.01em; }
+  h2 { font: 300 clamp(30px, 4vw, 46px)/1.05 var(--texte); font-stretch: 70%; margin: 72px 0 16px; }
+  h3 { font: 500 19px/1.3 var(--texte); margin: 28px 0 8px; }
+  h1, h2, h3 { text-wrap: balance; }
+  .chapo { font-size: 20px; max-width: 60ch; color: var(--ardoise); text-wrap: pretty; }
+  p { max-width: 68ch; text-wrap: pretty; }
+  .etiquette { font: 500 12px var(--mono); color: var(--lave-fonce); letter-spacing: .02em; }
+  code { font: 400 .88em var(--mono); background: rgba(34, 33, 31, .06); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .sommaire { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0; margin: 28px 0 0; list-style: none; font-size: 15px; }
+  .sommaire a { display: inline-flex; min-height: 44px; align-items: center; }
+
+  .defile { overflow-x: auto; border: 1px solid var(--trait); border-radius: 3px; background: #f6f3ee; }
+  .defile:focus-visible { outline-offset: -2px; }
+  .schema { display: block; min-width: 980px; width: 100%; height: auto; }
+  .schema text { font-family: var(--texte); fill: var(--basalte); }
+  .schema .t { font-size: 15px; font-weight: 500; }
+  .schema .s { font-size: 12px; fill: var(--ardoise); font-family: var(--mono); }
+  .schema .z { font-size: 12px; font-family: var(--mono); fill: var(--lave-fonce); letter-spacing: .04em; }
+  .schema .boite { fill: #fff; stroke: var(--basalte); stroke-width: 1.2; }
+  .schema .boite.cle { fill: var(--basalte); }
+  .schema .boite.cle + text, .schema .cle-t { fill: var(--papier); }
+  .schema .boite.douce { fill: none; stroke-dasharray: 4 3; stroke: var(--brume); }
+  .schema .zone { fill: none; stroke: var(--trait-fort); stroke-dasharray: 2 4; }
+  .schema .f { fill: none; stroke: var(--basalte); stroke-width: 1.2; marker-end: url(#pointe); }
+  .schema .f.retour { stroke: var(--verre); stroke-dasharray: 5 4; marker-end: url(#pointe-v); }
+  .schema .f.lave { stroke: var(--lave-fonce); marker-end: url(#pointe-l); }
+  .legende { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--ardoise); margin-top: 12px; }
+  .legende span { display: inline-flex; align-items: center; gap: 8px; }
+  .legende i { display: inline-block; width: 28px; height: 0; border-top: 1.5px solid var(--basalte); }
+  .legende i.r { border-top: 1.5px dashed var(--verre); }
+  .legende i.l { border-top-color: var(--lave-fonce); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  caption { text-align: left; font: 500 13px var(--mono); color: var(--brume); padding-bottom: 8px; }
+  th, td { text-align: left; vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--trait); }
+  th { font: 500 12px var(--mono); color: var(--brume); border-bottom-color: var(--trait-fort); white-space: nowrap; }
+  td:first-child { font-weight: 500; min-width: 15ch; }
+  td.ou { color: var(--ardoise); font-size: 14px; }
+  .table { overflow-x: auto; }
+  .table table { min-width: 860px; }
+  kbd { font: 500 13px var(--mono); border: 1px solid var(--trait-fort); border-bottom-width: 2px; border-radius: 3px; padding: 1px 6px; background: #fff; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+  .carte { border: 1px solid var(--trait); border-radius: 3px; padding: 18px 20px; background: #f6f3ee; }
+  .carte h3 { margin-top: 0; }
+  .carte p { font-size: 15px; margin: 0; color: var(--ardoise); }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  footer { margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--trait); font-size: 14px; color: var(--brume); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a href="./#/visite"><span aria-hidden="true">←&nbsp;</span>Retour à la maison</a>
+    <span class="nb" style="font-size:13px;color:var(--brume)">Plan du site</span>
+  </header>
+
+  <main>
+    <p class="etiquette" style="margin-top:56px">Comment le site est construit</p>
+    <h1 style="margin-top:8px">Entrées, sorties, et ce que fait chaque clic</h1>
+    <p class="chapo">Le site tient sur une seule page. Chaque état a son adresse : on peut le partager, le mettre en favori, revenir en arrière avec le navigateur. Ce document suit le visiteur depuis le lien qu’il reçoit jusqu’à la demande de réservation, et dit pour chaque bouton où il mène et ce qui vient après.</p>
+    <ul class="sommaire">
+      <li><a href="#schema">1. Le schéma</a></li>
+      <li><a href="#adresses">2. Les adresses</a></li>
+      <li><a href="#clics">3. Chaque clic</a></li>
+      <li><a href="#reservation">4. La réservation</a></li>
+      <li><a href="#clavier">5. Clavier</a></li>
+      <li><a href="#limites">6. Cas limites</a></li>
+    </ul>
+
+    <h2 id="schema">1. Le schéma des entrées et des sorties</h2>
+    <p>Trois façons d’arriver, une porte commune (le seuil), puis deux manières de voir la maison qui communiquent sans cesse. Les feuilles (plans, récit, suites, réservation) s’ouvrent par-dessus la 3D et se referment là où on était.</p>
+    <div class="defile" tabindex="0" role="region" aria-label="Schéma des parcours, défilable horizontalement">
+      <svg class="schema" viewBox="0 0 1000 640" role="img" aria-labelledby="schema-titre schema-desc">
+        <title id="schema-titre">Parcours du visiteur</title>
+        <desc id="schema-desc">Les liens d’entrée mènent au seuil ; le seuil mène à la visite guidée, à la visite libre ou à la visite sans 3D. La visite guidée et la visite libre ouvrent les fiches et les feuilles ; la fin de visite mène à la réservation, qui se termine par une confirmation.</desc>
+        <defs>
+          <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22211f"/></marker>
+          <marker id="pointe-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d6a7a"/></marker>
+          <marker id="pointe-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b2401f"/></marker>
+        </defs>
+
+        <!-- colonne 1 : entrées -->
+        <text class="z" x="20" y="30">ENTRÉES</text>
+        <rect class="boite douce" x="20" y="48" width="190" height="58" rx="3"/>
+        <text class="t" x="34" y="72">Lien du site</text><text class="s" x="34" y="92">/  ou  #/visite</text>
+        <rect class="boite douce" x="20" y="122" width="190" height="58" rx="3"/>
+        <text class="t" x="34" y="146">Lien partagé</text><text class="s" x="34" y="166">#/visite/passerelle…</text>
+        <rect class="boite douce" x="20" y="196" width="190" height="58" rx="3"/>
+        <text class="t" x="34" y="220">Lien profond</text><text class="s" x="34" y="240">#/piece/… #/reserver</text>
+        <rect class="boite douce" x="20" y="270" width="190" height="58" rx="3"/>
+        <text class="t" x="34" y="294">Adresse inconnue</text><text class="s" x="34" y="314">#/nimporte/quoi</text>
+
+        <!-- seuil -->
+        <rect class="boite cle" x="262" y="120" width="176" height="78" rx="3"/>
+        <text class="t cle-t" x="278" y="148">Seuil</text>
+        <text class="s" x="278" y="170" style="fill:#d9d3c8">le plan s’encre</text>
+        <text class="s" x="278" y="186" style="fill:#d9d3c8">puis trois choix</text>
+        <path class="f" d="M210 77 C236 77 240 140 260 146"/>
+        <path class="f" d="M210 151 L260 155"/>
+        <path class="f" d="M210 225 C236 225 240 176 260 170"/>
+
+        <!-- 404 -->
+        <rect class="boite" x="262" y="270" width="170" height="58" rx="3"/>
+        <text class="t" x="278" y="294">Page 404</text><text class="s" x="278" y="314">→ visite ou plans</text>
+        <path class="f" d="M210 299 L260 299"/>
+
+        <!-- colonne 3 : deux façons de voir -->
+        <text class="z" x="480" y="30">VOIR LA MAISON</text>
+        <rect class="boite cle" x="480" y="48" width="200" height="86" rx="3"/>
+        <text class="t cle-t" x="496" y="74">Visite guidée</text>
+        <text class="s" x="496" y="96" style="fill:#d9d3c8">défilement = caméra</text>
+        <text class="s" x="496" y="114" style="fill:#d9d3c8">10 chapitres, rail</text>
+        <rect class="boite cle" x="480" y="176" width="200" height="86" rx="3"/>
+        <text class="t cle-t" x="496" y="202">Visite libre</text>
+        <text class="s" x="496" y="224" style="fill:#d9d3c8">tourner, approcher,</text>
+        <text class="s" x="496" y="242" style="fill:#d9d3c8">entrer dans une pièce</text>
+        <rect class="boite" x="480" y="300" width="200" height="58" rx="3"/>
+        <text class="t" x="496" y="324">Visite sans 3D</text><text class="s" x="496" y="344">10 images + fiches</text>
+
+        <path class="f lave" d="M438 140 C458 130 462 100 478 96"/>
+        <path class="f" d="M438 180 C458 190 462 214 478 218"/>
+        <path class="f" d="M438 192 C456 240 460 316 478 326"/>
+        <path class="f retour" d="M432 300 C452 280 456 150 478 116"/>
+        <path class="f" d="M575 136 L575 174"/>
+        <path class="f retour" d="M600 174 L600 136"/>
+        <text class="s" x="610" y="160">L</text>
+
+        <!-- fiche -->
+        <rect class="boite" x="480" y="410" width="200" height="74" rx="3"/>
+        <text class="t" x="496" y="434">Fiche d’une pièce</text>
+        <text class="s" x="496" y="454">mesures, matières, plan</text>
+        <text class="s" x="496" y="470">précédente / suivante</text>
+        <path class="f" d="M480 120 C430 230 440 400 478 432"/>
+        <path class="f" d="M560 262 L560 408"/>
+        <path class="f retour" d="M640 408 L640 264"/>
+        <text class="s" x="652" y="340">Voir en 3D</text>
+
+        <!-- colonne 4 : feuilles -->
+        <text class="z" x="740" y="30">FEUILLES PAR-DESSUS</text>
+        <rect class="boite" x="740" y="48" width="230" height="48" rx="3"/>
+        <text class="t" x="756" y="77">Plans et coupe</text>
+        <rect class="boite" x="740" y="106" width="230" height="48" rx="3"/>
+        <text class="t" x="756" y="135">La maison (récit, chiffres)</text>
+        <rect class="boite" x="740" y="164" width="230" height="48" rx="3"/>
+        <text class="t" x="756" y="193">Les suites</text>
+        <rect class="boite" x="740" y="222" width="230" height="48" rx="3"/>
+        <text class="t" x="756" y="251">Crédits et sources</text>
+        <path class="f" d="M680 70 L738 70"/>
+        <path class="f retour" d="M738 86 C712 86 706 210 682 214"/>
+        <text class="s" x="740" y="296">× ou Échap : retour</text>
+        <text class="s" x="740" y="312">là où l’on était</text>
+
+        <!-- fin de visite et réservation -->
+        <text class="z" x="20" y="430">FIN ET RÉSERVATION</text>
+        <rect class="boite" x="20" y="448" width="210" height="74" rx="3"/>
+        <text class="t" x="36" y="472">Fin de visite</text>
+        <text class="s" x="36" y="492">réserver, plans,</text><text class="s" x="36" y="508">partager, recommencer</text>
+        <path class="f" d="M478 130 C450 360 300 470 232 480"/>
+
+        <rect class="boite cle" x="270" y="540" width="120" height="58" rx="3"/>
+        <text class="t cle-t" x="284" y="564">1 Dates</text><text class="s" x="284" y="584" style="fill:#d9d3c8">calendrier</text>
+        <rect class="boite cle" x="410" y="540" width="120" height="58" rx="3"/>
+        <text class="t cle-t" x="424" y="564">2 Suite</text><text class="s" x="424" y="584" style="fill:#d9d3c8">libres seules</text>
+        <rect class="boite cle" x="550" y="540" width="130" height="58" rx="3"/>
+        <text class="t cle-t" x="564" y="564">3 Coordonnées</text><text class="s" x="564" y="584" style="fill:#d9d3c8">validées</text>
+        <rect class="boite cle" x="700" y="540" width="130" height="58" rx="3"/>
+        <text class="t cle-t" x="714" y="564">4 Vérification</text><text class="s" x="714" y="584" style="fill:#d9d3c8">récap, total</text>
+        <rect class="boite" x="850" y="540" width="130" height="58" rx="3" style="stroke:#b2401f;stroke-width:2"/>
+        <text class="t" x="864" y="564">Confirmation</text><text class="s" x="864" y="584">ORG-…, .ics</text>
+        <path class="f lave" d="M230 500 C252 520 250 560 268 566"/>
+        <path class="f" d="M390 569 L408 569"/><path class="f" d="M530 569 L548 569"/><path class="f" d="M680 569 L698 569"/><path class="f lave" d="M830 569 L848 569"/>
+        <path class="f retour" d="M915 540 C915 470 760 470 682 455"/>
+        <text class="s" x="760" y="468">Revoir ma suite</text>
+        <text class="s" x="270" y="624">« Réserver » (barre, suites, fiches, fin) mène à l’étape 1 ; ?suite= présélectionne.</text>
+      </svg>
+    </div>
+    <div class="legende" aria-hidden="true">
+      <span><i></i>aller</span><span><i class="l"></i>chemin principal</span><span><i class="r"></i>retour</span>
+    </div>
+
+    <h2 id="adresses">2. Les adresses : un état du site chacune</h2>
+    <p>L’adresse suit ce que l’on voit. En visite guidée, elle change en silence avec le chapitre, sans remplir l’historique ; une fiche ou une feuille ajoute une entrée, pour que le bouton retour du navigateur la referme.</p>
+    <div class="table">
+      <table>
+        <caption>Arborescence</caption>
+        <thead><tr><th scope="col">Adresse</th><th scope="col">Ce qu’on voit</th><th scope="col">Si on l’ouvre directement</th><th scope="col">Sortie naturelle</th></tr></thead>
+        <tbody>
+          <tr><td><code>#/</code> ou <code>#/visite</code></td><td>Visite guidée, au début ou là où l’on s’était arrêté</td><td>Seuil, puis l’intro : la maison sort du plan et la caméra descend dans la cour</td><td>Défiler jusqu’à la fin de visite</td></tr>
+          <tr><td><code>#/visite/&lt;chapitre&gt;</code></td><td>Visite guidée calée sur un chapitre (arrivee, seuil, hall, sejour, bibliotheque, table, spa, passerelle, porte-a-faux, toit)</td><td>Seuil, puis coupe directe au chapitre, sans intro</td><td>Continuer à défiler</td></tr>
+          <tr><td><code>#/libre</code></td><td>Visite libre, vue d’ensemble ; la caméra tourne seule après 8 s sans geste</td><td>Seuil, puis vol vers la vue d’ensemble</td><td>Cliquer une étiquette de pièce</td></tr>
+          <tr><td><code>#/libre/&lt;pièce&gt;</code></td><td>On se tient au milieu de la pièce et on regarde autour de soi</td><td>Seuil, puis fondu dans la pièce</td><td>« Recentrer » ou <kbd>R</kbd></td></tr>
+          <tr><td><code>#/piece/&lt;pièce&gt;</code></td><td>Fiche de la pièce ; la caméra s’y rend (sauf si l’on y est déjà en visite guidée)</td><td>Seuil, puis fiche ouverte sur la pièce</td><td>× ou <kbd>Échap</kbd></td></tr>
+          <tr><td><code>#/plans/&lt;niveau&gt;</code></td><td>Plans d’architecte : rdc, etage, toit, coupe</td><td>Seuil, puis la feuille</td><td>Cliquer une pièce du plan</td></tr>
+          <tr><td><code>#/maison</code></td><td>Le récit : parti, six chiffres animés, coupe, matières</td><td>Seuil, puis la feuille</td><td>« Reprendre la visite » ou « Voir les plans »</td></tr>
+          <tr><td><code>#/photos</code></td><td>Les dix photos calculées, en grand au clic</td><td>Seuil, puis la feuille</td><td>Visionneuse : ← → pour changer, « Y aller en 3D », Échap pour fermer</td></tr>
+          <tr><td><code>#/suites</code></td><td>Les quatre suites, plan, prix</td><td>Seuil, puis la feuille</td><td>« Voir en 3D » ou « Réserver »</td></tr>
+          <tr><td><code>#/reserver/&lt;étape&gt;</code></td><td>Demande de réservation : dates, suite, coordonnees, verification, confirmation</td><td>Ramené à la première étape non remplie</td><td>Étape suivante</td></tr>
+          <tr><td><code>#/fin</code></td><td>Dernière image et les quatre suites possibles</td><td>Seuil, puis la fin</td><td>Réserver</td></tr>
+          <tr><td><code>#/sans-3d</code></td><td>Même visite en dix images, pour un appareil sans 3D ou par choix</td><td>Directement, sans passer par le seuil</td><td>« Revenir à la visite en 3D »</td></tr>
+          <tr><td><code>#/credits</code></td><td>Modèles, textures, ciel, polices et leurs auteurs</td><td>Seuil, puis la feuille</td><td>× ou <kbd>Échap</kbd></td></tr>
+          <tr><td>toute autre</td><td>Page 404 qui cite l’adresse reçue</td><td>Seuil, puis la 404</td><td>« Reprendre la visite » ou « Ouvrir les plans »</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="clics">3. Chaque clic : effet, destination, et ensuite</h2>
+    <div class="table">
+      <table>
+        <caption>Éléments cliquables, dans l’ordre où on les rencontre</caption>
+        <thead><tr><th scope="col">Élément</th><th scope="col">Où</th><th scope="col">Effet immédiat</th><th scope="col">Aboutit à</th><th scope="col">Et après</th></tr></thead>
+        <tbody>
+          <tr><td>Entrer dans la maison</td><td class="ou">Seuil</td><td>Son coupé ; la maison s’extrude depuis le plan (5 s, un geste l’abrège)</td><td>La destination du lien, sinon la cour</td><td>Défiler fait avancer la caméra</td></tr>
+          <tr><td>Entrer avec le son</td><td class="ou">Seuil</td><td>Même chose, plus le vent, l’eau, le feu et les grillons fabriqués en direct</td><td>Idem</td><td>Le son se dose selon l’endroit où l’on est</td></tr>
+          <tr><td>Voir sans 3D</td><td class="ou">Seuil</td><td>Aucun chargement 3D supplémentaire</td><td><code>#/sans-3d</code></td><td>Fiches accessibles depuis chaque image</td></tr>
+          <tr><td>Marque « Maison des Orgues »</td><td class="ou">Barre</td><td>Retour à la visite guidée</td><td><code>#/visite</code></td><td>Reprend là où l’on était</td></tr>
+          <tr><td>Visite / Libre</td><td class="ou">Barre</td><td>Vol de caméra dehors, fondu au noir si l’on est dedans</td><td><code>#/visite</code> · <code>#/libre</code></td><td>La page défile ou se fige selon le mode</td></tr>
+          <tr><td>Heure (lune)</td><td class="ou">Barre</td><td>Ouvre un curseur de 18 h à 6 h et trois moments : coucher (19 h 45), pleine nuit (23 h), avant l’aube (5 h 30)</td><td>Reste sur place</td><td>Ciel, lune, exposition et lanterne changent en 1,4 s</td></tr>
+          <tr><td>Photo à chaque arrêt</td><td class="ou">Réglage de l’heure</td><td>Active ou coupe la photo calculée (Cycles, matières affinées sur six vues) qui remplace la 3D à l’arrêt ; le choix est retenu</td><td>Reste sur place</td><td>Visible de 20 h 15 à minuit, quand la lumière de la photo est celle de la 3D</td></tr>
+          <tr><td>Son</td><td class="ou">Barre</td><td>Active ou coupe l’ambiance ; l’icône change</td><td>Reste sur place</td><td>—</td></tr>
+          <tr><td>Plans</td><td class="ou">Barre</td><td>Ouvre la feuille papier</td><td><code>#/plans/rdc</code></td><td>Onglets étage, toit, coupe ; télécharger le SVG</td></tr>
+          <tr><td>Menu</td><td class="ou">Barre</td><td>Ouvre six entrées numérotées et les raccourcis</td><td>Le lien choisi</td><td>Le menu se ferme seul</td></tr>
+          <tr><td>Réserver</td><td class="ou">Barre</td><td>Ouvre la demande, étape 1</td><td><code>#/reserver/dates</code></td><td>Étapes 2 à 4, puis confirmation</td></tr>
+          <tr><td>Pastille du rail</td><td class="ou">Côté droit (haut sur mobile)</td><td>Défilement doux si le chapitre est proche, fondu au noir s’il est loin</td><td><code>#/visite/&lt;chapitre&gt;</code></td><td>La carte du chapitre change</td></tr>
+          <tr><td>Ouvrir la fiche</td><td class="ou">Carte du chapitre</td><td>La fiche glisse depuis la droite ; la caméra ne bouge pas</td><td><code>#/piece/&lt;pièce&gt;</code></td><td>Précédente / suivante, ou voir en 3D</td></tr>
+          <tr><td>Réserver cette suite</td><td class="ou">Carte du chapitre, fiche d’une suite</td><td>Ouvre la demande, suite cochée</td><td><code>#/reserver/dates?suite=…</code></td><td>Si la suite est prise sur les dates, elle est grisée et il faut en choisir une autre</td></tr>
+          <tr><td>Pièce sur un plan</td><td class="ou">Feuille des plans, mini-plan, fiche</td><td>Depuis les plans : ouvre la fiche. Depuis le mini-plan : y va en 3D</td><td><code>#/piece/…</code> · <code>#/libre/…</code></td><td>La pièce est surlignée sur le mini-plan</td></tr>
+          <tr><td>Étiquette de pièce</td><td class="ou">Visite libre</td><td>Fondu dans la pièce, regard libre</td><td><code>#/libre/&lt;pièce&gt;</code></td><td>« Recentrer » ramène à la vue d’ensemble</td></tr>
+          <tr><td>Voir la pièce en 3D</td><td class="ou">Fiche</td><td>Ferme la fiche, entre dans la pièce</td><td><code>#/libre/&lt;pièce&gt;</code></td><td>—</td></tr>
+          <tr><td>Pièce précédente / suivante</td><td class="ou">Fiche</td><td>Remplace la fiche et déplace la caméra</td><td><code>#/piece/…</code></td><td>L’ordre suit la visite, de la cour aux orgues</td></tr>
+          <tr><td>Voir en 3D</td><td class="ou">Carte d’une suite</td><td>Ferme la feuille, entre dans la suite</td><td><code>#/libre/&lt;suite&gt;</code></td><td>—</td></tr>
+          <tr><td>Réserver une suite</td><td class="ou">Fin de visite</td><td>Ouvre la demande</td><td><code>#/reserver/dates</code></td><td>—</td></tr>
+          <tr><td>Revoir une pièce sur le plan</td><td class="ou">Fin de visite</td><td>Ouvre les plans</td><td><code>#/plans/rdc</code></td><td>—</td></tr>
+          <tr><td>Copier le lien de la visite</td><td class="ou">Fin de visite</td><td>Copie l’adresse de la visite ; un message le confirme</td><td>Reste sur place</td><td>Le destinataire passera par le seuil</td></tr>
+          <tr><td>Recommencer depuis la cour</td><td class="ou">Fin de visite</td><td>Fondu au noir, retour au premier chapitre</td><td><code>#/visite/arrivee</code></td><td>—</td></tr>
+          <tr><td>× (fermer)</td><td class="ou">Fiche, feuilles</td><td>Retour d’un cran dans l’historique, ou à la visite si l’on est arrivé par un lien direct</td><td>L’état d’avant</td><td>Le focus revient dans la page</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="reservation">4. La réservation, étape par étape</h2>
+    <p>Rien n’est envoyé sur le réseau : la maison est imaginaire, la demande s’arrête à une confirmation simulée. Chaque étape a son adresse ; on ne peut pas sauter une étape non remplie, même en tapant l’adresse.</p>
+    <div class="grille">
+      <div class="carte"><h3>1 · Dates</h3><p>Calendrier dessiné pour le site. Les nuits complètes dans les quatre suites sont barrées. Le départ suit l’arrivée, deux nuits minimum, vingt et une au plus. Le nombre de suites libres s’affiche aussitôt.</p></div>
+      <div class="carte"><h3>2 · Suite</h3><p>Les quatre suites, celles prises sur ces nuits grisées. Une suite choisie depuis une fiche reste cochée si elle est libre. Le total apparaît dans le pied : nuits × prix + taxe de séjour (2,50 € par personne et par nuit).</p></div>
+      <div class="carte"><h3>3 · Coordonnées</h3><p>Prénom, nom, adresse e-mail obligatoires, avec un message clair sous chaque champ. Téléphone, heure d’arrivée (liste dessinée pour le site) et un mot libre en option.</p></div>
+      <div class="carte"><h3>4 · Vérification</h3><p>Le récapitulatif complet et le total. Une case confirme la lecture des conditions. À l’envoi, toutes les étapes sont revérifiées : une étape modifiée entre-temps ramène à elle.</p></div>
+      <div class="carte"><h3>Confirmation</h3><p>Un numéro ORG-…, le résumé, un fichier calendrier (.ics) à ajouter à son agenda, et « Revoir ma suite », qui ramène dans la chambre en 3D.</p></div>
+    </div>
+
+    <h2 id="clavier">5. Au clavier</h2>
+    <div class="table">
+      <table>
+        <caption>Raccourcis (inactifs pendant la saisie d’un champ)</caption>
+        <thead><tr><th scope="col">Touche</th><th scope="col">Effet</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Chapitre précédent ou suivant en visite guidée</td></tr>
+          <tr><td><kbd>L</kbd></td><td>Basculer entre visite guidée et visite libre</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Recentrer la visite libre</td></tr>
+          <tr><td><kbd>H</kbd></td><td>Ouvrir ou fermer le réglage de l’heure</td></tr>
+          <tr><td><kbd>S</kbd></td><td>Couper ou rendre le son</td></tr>
+          <tr><td><kbd>M</kbd></td><td>Ouvrir ou fermer le menu</td></tr>
+          <tr><td><kbd>Échap</kbd></td><td>Ferme, dans l’ordre : le calendrier ou la liste ouverte, le réglage de l’heure, le menu, puis la fiche ou la feuille</td></tr>
+          <tr><td><kbd>Tab</kbd></td><td>Parcourt barre, carte, rail, mini-plan ; dans les plans, chaque pièce se sélectionne avec <kbd>Entrée</kbd></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="limites">6. Cas limites prévus</h2>
+    <div class="grille">
+      <div class="carte"><h3>Pas de 3D sur l’appareil</h3><p>La page passe d’elle-même en visite en images, avec les mêmes fiches, plans et réservation.</p></div>
+      <div class="carte"><h3>Lien profond reçu</h3><p>Le seuil s’affiche d’abord, le temps de charger ; « Entrer » mène ensuite droit à la destination, sans l’intro.</p></div>
+      <div class="carte"><h3>Mouvement réduit</h3><p>Si le système le demande, pas d’intro ni de vol : des coupes franches, des chiffres affichés d’un coup.</p></div>
+      <div class="carte"><h3>Chargement bloqué</h3><p>Au bout de 30 s, la porte s’ouvre quand même avec ce qui est arrivé.</p></div>
+      <div class="carte"><h3>Appareil lent</h3><p>La définition baisse d’elle-même quand l’image ralentit, et remonte quand elle a de la marge. Derrière une feuille, la 3D ne se redessine qu’une image sur quatre.</p></div>
+      <div class="carte"><h3>Arrêt sur un chapitre</h3><p>Après un tiers de seconde d’immobilité, la photo du même cadrage se fond sur la 3D ; un arrêt presque juste glisse d’abord jusqu’au cadrage exact. Le moindre défilement rend la main à la 3D. Un badge précise s’il s’agit du rendu brut ou d’une vue aux matières affinées, recalée au pixel sur le même cadrage.</p></div>
+      <div class="carte"><h3>Adresse tapée à la main</h3><p>Une pièce ou une étape inconnue mène à la 404 ou à la première étape valable, jamais à une page vide.</p></div>
+    </div>
+  </main>
+
+  <footer>
+    <span>Maison des Orgues · projet imaginaire</span>
+    <a href="./#/visite">Entrer dans la maison</a>
+  </footer>
+</div>
+</body>
+</html>

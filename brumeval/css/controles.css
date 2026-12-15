@@ -1,0 +1,306 @@
+/* controles-maison : contrôles de formulaire redessinés à la charte du site.
+   Portée : class="cm" sur <form> ou <body>. Les jetons --cm-* lisent ceux du site
+   (--ink, --ink-2, --paper, --surface, --line, --accent, --on-accent, --radius, --ease) :
+   renseigner ceux-là suffit. Spécificité basse (:where) : le CSS du site garde la main. */
+
+:where(.cm) {
+  --cm-ink: var(--ink, #1b2140);
+  --cm-ink-2: var(--ink-2, #565d78);
+  --cm-surface: var(--surface, var(--paper, #f6f4ef));
+  --cm-line: var(--line, #cdc9bd);
+  --cm-accent: var(--accent, #cf3e29);
+  --cm-on-accent: var(--on-accent, #fff);
+  --cm-error: var(--error, var(--cm-accent));
+  --cm-radius: var(--radius, 6px);
+  --cm-h: 48px;
+  --cm-pad: 14px;
+  --cm-ease: var(--ease, cubic-bezier(.32, .72, 0, 1));
+  --cm-t: .22s;
+  --cm-tint: color-mix(in oklab, var(--cm-accent) 10%, var(--cm-surface));
+  --cm-shadow: 0 18px 40px -18px rgb(10 14 34 / .35), 0 2px 6px -2px rgb(10 14 34 / .12);
+  --cm-i-chevron: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --cm-i-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --cm-i-tiret: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8h8' stroke='black' stroke-width='2.2' stroke-linecap='round'/></svg>");
+  --cm-i-cal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><g fill='none' stroke='black' stroke-width='1.5'><rect x='3' y='4.5' width='14' height='12.5' rx='1.5'/><path d='M3 8.5h14M7 2.5v4M13 2.5v4'/></g></svg>");
+  accent-color: var(--cm-accent);
+}
+
+/* ---------- Champs texte, zone de texte, liste ---------- */
+:where(.cm) :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden], [type=submit], [type=button], [type=reset], [type=image]), textarea, select, .cm-liste-btn) {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--cm-h);
+  margin: 0;
+  padding: 0 var(--cm-pad);
+  font: inherit;
+  font-size: max(16px, 1em); /* sous 16 px, iOS zoome sur le champ */
+  color: var(--cm-ink);
+  background: var(--cm-surface);
+  border: 1px solid var(--cm-line);
+  border-radius: var(--cm-radius);
+  caret-color: var(--cm-accent);
+  transition: border-color var(--cm-t) var(--cm-ease), box-shadow var(--cm-t) var(--cm-ease), background-color var(--cm-t) var(--cm-ease);
+}
+:where(.cm) textarea { padding-block: 12px; min-block-size: calc(var(--cm-h) * 2.6); line-height: 1.55; resize: vertical; field-sizing: content; max-block-size: 22lh; }
+:where(.cm) ::placeholder { color: var(--cm-ink-2); opacity: 1; }
+:where(.cm) :is(input, textarea, select, .cm-liste-btn):hover:not(:disabled, :focus, [aria-disabled=true]) { border-color: var(--cm-ink-2); }
+:where(.cm) :is(input, textarea, select, button, summary, .cm-liste-btn, [tabindex]):focus-visible { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
+:where(.cm) :is(input, textarea, select):focus-visible { border-color: var(--cm-accent); }
+:where(.cm) :is(input, textarea, select, .cm-liste-btn):is([aria-invalid=true], :user-invalid) { border-color: var(--cm-error); box-shadow: 0 0 0 1px var(--cm-error); }
+:where(.cm) :is(input, textarea, select, button, .cm-liste-btn):disabled { opacity: .5; cursor: not-allowed; }
+/* remplissage automatique : sans ceci, fond bleu ou jaune du navigateur */
+:where(.cm) input:is(:autofill, :-webkit-autofill) { -webkit-text-fill-color: var(--cm-ink); box-shadow: inset 0 0 0 100vmax var(--cm-surface); transition: background-color 600000s 0s; }
+:where(.cm) input[type=number] { appearance: textfield; }
+:where(.cm) input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+:where(.cm) input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+:where(.cm) input::-webkit-search-cancel-button { -webkit-appearance: none; }
+:where(.cm) input::-webkit-search-decoration { -webkit-appearance: none; }
+:where(.cm) input::-webkit-calendar-picker-indicator { display: none; }
+
+/* ---------- Liste : <select> stylable (Chrome 135+, Safari 27+) ---------- */
+@supports (appearance: base-select) {
+  :where(.cm) select:not(.cm-cache), :where(.cm) select:not(.cm-cache)::picker(select) { appearance: base-select; }
+  :where(.cm) select:not(.cm-cache) { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  :where(.cm) select:not(.cm-cache):has(option[value=""]:checked) { color: var(--cm-ink-2); }
+  :where(.cm) select::picker-icon {
+    content: ""; display: block; inline-size: 16px; block-size: 16px; margin-inline-start: auto;
+    background: var(--cm-ink-2); mask: var(--cm-i-chevron) center / contain no-repeat;
+    transition: rotate var(--cm-t) var(--cm-ease);
+  }
+  :where(.cm) select:open::picker-icon { rotate: 180deg; }
+  :where(.cm) select::picker(select) {
+    box-sizing: border-box; margin-block: 6px; padding: 4px;
+    max-block-size: min(320px, 50vh); overflow-y: auto;
+    color: var(--cm-ink); background: var(--cm-surface);
+    border: 1px solid var(--cm-line); border-radius: var(--cm-radius); box-shadow: var(--cm-shadow);
+    opacity: 0; translate: 0 -4px;
+    transition: opacity .18s var(--cm-ease), translate .18s var(--cm-ease), overlay .18s allow-discrete, display .18s allow-discrete;
+  }
+  :where(.cm) select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { :where(.cm) select:open::picker(select) { opacity: 0; translate: 0 -4px; } }
+  :where(.cm) select option {
+    display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 0 12px;
+    font: inherit; border-radius: max(0px, calc(var(--cm-radius) - 2px)); cursor: pointer;
+  }
+  :where(.cm) select option:is(:hover, :focus-visible) { background: var(--cm-tint); outline: none; }
+  :where(.cm) select option:checked { font-weight: 500; }
+  :where(.cm) select option::checkmark {
+    order: 1; margin-inline-start: auto; content: ""; inline-size: 14px; block-size: 14px;
+    background: var(--cm-accent); mask: var(--cm-i-check) center / contain no-repeat;
+  }
+  :where(.cm) select option:disabled { opacity: .45; cursor: not-allowed; }
+  :where(.cm) select option[hidden] { display: none; }
+  :where(.cm) select optgroup { font-weight: 500; font-size: .8em; color: var(--cm-ink-2); padding: 8px 12px 2px; }
+  :where(.cm) select optgroup option { font-size: 1.25em; color: var(--cm-ink); }
+}
+
+/* ---------- Liste sur mesure (repli JS si base-select manque, ou data-cm-liste="js") ---------- */
+.cm-cache { position: absolute !important; inline-size: 1px !important; block-size: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
+:where(.cm) .cm-liste { position: relative; }
+:where(.cm) .cm-liste-btn { display: flex; align-items: center; gap: 10px; text-align: start; cursor: pointer; }
+:where(.cm) .cm-liste-btn[data-vide] .cm-liste-val { color: var(--cm-ink-2); }
+:where(.cm) .cm-liste-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where(.cm) .cm-liste-btn::after { content: ""; flex: none; inline-size: 16px; block-size: 16px; background: var(--cm-ink-2); mask: var(--cm-i-chevron) center / contain no-repeat; transition: rotate var(--cm-t) var(--cm-ease); }
+:where(.cm) .cm-liste-btn[aria-expanded=true]::after { rotate: 180deg; }
+:where(.cm) .cm-pop {
+  position: absolute; z-index: 50; inset-inline: 0; inset-block-start: calc(100% + 6px);
+  box-sizing: border-box; margin: 0; padding: 4px; list-style: none;
+  max-block-size: min(320px, 50vh); overflow-y: auto;
+  color: var(--cm-ink); background: var(--cm-surface);
+  border: 1px solid var(--cm-line); border-radius: var(--cm-radius); box-shadow: var(--cm-shadow);
+  transition: opacity .18s var(--cm-ease), translate .18s var(--cm-ease);
+}
+:where(.cm) .cm-pop.haut { inset-block: auto calc(100% + 6px); }
+:where(.cm) .cm-pop[hidden] { display: none; }
+@starting-style { :where(.cm) .cm-pop:not([hidden]) { opacity: 0; translate: 0 -4px; } }
+:where(.cm) .cm-opt { display: flex; align-items: center; gap: 10px; min-block-size: 44px; padding: 0 12px; border-radius: max(0px, calc(var(--cm-radius) - 2px)); cursor: pointer; }
+:where(.cm) .cm-opt.actif { background: var(--cm-tint); }
+:where(.cm) .cm-opt[aria-selected=true] { font-weight: 500; }
+:where(.cm) .cm-opt[aria-selected=true]::after { content: ""; margin-inline-start: auto; inline-size: 14px; block-size: 14px; background: var(--cm-accent); mask: var(--cm-i-check) center / contain no-repeat; }
+:where(.cm) .cm-opt[aria-disabled=true] { opacity: .45; cursor: not-allowed; }
+:where(.cm) .cm-opt[hidden] { display: none; }
+:where(.cm) .cm-groupe { padding: 8px 12px 2px; font-size: .8em; font-weight: 500; color: var(--cm-ink-2); }
+
+/* ---------- Cases, boutons radio ---------- */
+:where(.cm) :is(input[type=checkbox]:not([switch], .cm-inter), input[type=radio]) {
+  appearance: none; flex: none; display: inline-grid; place-content: center;
+  box-sizing: border-box; inline-size: 1.25em; block-size: 1.25em; margin: 0; vertical-align: -.22em;
+  background: var(--cm-surface); border: 1.5px solid var(--cm-ink-2); border-radius: min(var(--cm-radius), 6px);
+  cursor: pointer;
+  transition: background-color var(--cm-t) var(--cm-ease), border-color var(--cm-t) var(--cm-ease);
+}
+:where(.cm) input[type=radio][type=radio] { border-radius: 50%; }
+:where(.cm) :is(input[type=checkbox]:not([switch], .cm-inter), input[type=radio])::before { content: ""; scale: 0; transition: scale .2s var(--cm-ease); }
+:where(.cm) input[type=checkbox]:not([switch], .cm-inter)::before { inline-size: .8em; block-size: .8em; background: var(--cm-on-accent); mask: var(--cm-i-check) center / contain no-repeat; }
+:where(.cm) input[type=checkbox]:not([switch], .cm-inter):is(:checked, :indeterminate) { background: var(--cm-accent); border-color: var(--cm-accent); }
+:where(.cm) input[type=checkbox]:not([switch], .cm-inter):indeterminate::before { mask-image: var(--cm-i-tiret); }
+:where(.cm) input[type=radio]::before { inline-size: .55em; block-size: .55em; border-radius: 50%; background: var(--cm-accent); }
+:where(.cm) input[type=radio]:checked { border-color: var(--cm-accent); }
+:where(.cm) :is(input[type=checkbox], input[type=radio]):is(:checked, :indeterminate)::before { scale: 1; }
+:where(.cm) :is(input[type=checkbox], input[type=radio]):hover:not(:checked, :disabled) { border-color: var(--cm-ink); }
+:where(.cm) :is(input[type=checkbox], input[type=radio]):is([aria-invalid=true], :user-invalid) { border-color: var(--cm-error); }
+@media (forced-colors: active) { :where(.cm) :is(input[type=checkbox], input[type=radio])::before { background: CanvasText; } }
+/* libellé cliquable de 44 px au moins */
+:where(.cm) .cm-case { display: flex; align-items: center; gap: .7rem; min-block-size: 44px; cursor: pointer; }
+/* cartes de choix : la carte entière est la cible */
+:where(.cm) .cm-choix {
+  display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 4px 12px;
+  padding: 16px; border: 1px solid var(--cm-line); border-radius: var(--cm-radius); background: var(--cm-surface); cursor: pointer;
+  transition: border-color var(--cm-t) var(--cm-ease), background-color var(--cm-t) var(--cm-ease);
+}
+:where(.cm) .cm-choix > input { margin-block-start: .15em; }
+:where(.cm) .cm-choix > :not(input) { grid-column: 2; }
+:where(.cm) .cm-choix:hover { border-color: var(--cm-ink-2); }
+:where(.cm) .cm-choix:has(:checked) { border-color: var(--cm-accent); background: var(--cm-tint); }
+:where(.cm) .cm-choix:has(:focus-visible) { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
+:where(.cm) .cm-choix:has(:focus-visible) > input { outline: none; }
+:where(.cm) .cm-choix:has(:disabled) { opacity: .5; cursor: not-allowed; }
+
+/* ---------- Interrupteur : <input type=checkbox switch> ou .cm-inter ---------- */
+:where(.cm) :is(input[type=checkbox][switch], input[type=checkbox].cm-inter) {
+  appearance: none; flex: none; position: relative; box-sizing: border-box;
+  inline-size: 2.5em; block-size: 1.45em; margin: 0; border: 0; border-radius: 999px;
+  background: color-mix(in oklab, var(--cm-ink-2) 38%, var(--cm-surface)); cursor: pointer;
+  transition: background-color var(--cm-t) var(--cm-ease);
+}
+:where(.cm) :is(input[type=checkbox][switch], input[type=checkbox].cm-inter)::before {
+  content: ""; position: absolute; inset-block-start: .2em; inset-inline-start: .2em;
+  inline-size: 1.05em; block-size: 1.05em; border-radius: 50%;
+  background: var(--cm-surface); box-shadow: 0 1px 3px rgb(10 14 34 / .3);
+  transition: translate .28s var(--cm-ease);
+}
+:where(.cm) :is(input[type=checkbox][switch], input[type=checkbox].cm-inter):checked { background: var(--cm-accent); }
+:where(.cm) :is(input[type=checkbox][switch], input[type=checkbox].cm-inter):checked::before { translate: 1.05em 0; }
+:where(.cm) :is(input[type=checkbox][switch], input[type=checkbox].cm-inter):checked:dir(rtl)::before { translate: -1.05em 0; }
+
+/* ---------- Curseur (range) : --cm-val / --cm-min / --cm-max tenus par controles.js ---------- */
+:where(.cm) input[type=range] {
+  --cm-track: 6px; --cm-thumb: 22px; --cm-min: 0; --cm-max: 100; --cm-val: 50;
+  --cm-pct: calc((var(--cm-val) - var(--cm-min)) / (var(--cm-max) - var(--cm-min)) * 100%);
+  --cm-dir: to right;
+  appearance: none; inline-size: 100%; block-size: 44px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+:where(.cm) input[type=range]:dir(rtl) { --cm-dir: to left; }
+:where(.cm) input[type=range]::-webkit-slider-runnable-track {
+  block-size: var(--cm-track); border: 0; border-radius: 999px;
+  background: linear-gradient(var(--cm-dir), var(--cm-accent) var(--cm-pct), var(--cm-line) var(--cm-pct));
+}
+:where(.cm) input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  inline-size: var(--cm-thumb); block-size: var(--cm-thumb); margin-block-start: calc((var(--cm-track) - var(--cm-thumb)) / 2);
+  border: 2px solid var(--cm-accent); border-radius: 50%; background: var(--cm-surface);
+  box-shadow: 0 2px 6px rgb(10 14 34 / .22); transition: scale .2s var(--cm-ease);
+}
+:where(.cm) input[type=range]:active::-webkit-slider-thumb { scale: 1.12; }
+:where(.cm) input[type=range]::-moz-range-track { block-size: var(--cm-track); border: 0; border-radius: 999px; background: var(--cm-line); }
+:where(.cm) input[type=range]::-moz-range-progress { block-size: var(--cm-track); border-radius: 999px; background: var(--cm-accent); }
+:where(.cm) input[type=range]::-moz-range-thumb { box-sizing: border-box; inline-size: var(--cm-thumb); block-size: var(--cm-thumb); border: 2px solid var(--cm-accent); border-radius: 50%; background: var(--cm-surface); }
+:where(.cm) input[type=range]:focus-visible { outline-offset: 4px; }
+
+/* ---------- Compteur (number) : boutons − / + posés par controles.js ---------- */
+:where(.cm) .cm-pas {
+  display: inline-flex; align-items: stretch; box-sizing: border-box; min-block-size: var(--cm-h);
+  background: var(--cm-surface); border: 1px solid var(--cm-line); border-radius: var(--cm-radius);
+}
+:where(.cm) .cm-pas:hover { border-color: var(--cm-ink-2); }
+:where(.cm) .cm-pas:has(input:focus-visible) { outline: 2px solid var(--cm-accent); outline-offset: 2px; border-color: var(--cm-accent); }
+:where(.cm) .cm-pas input { inline-size: 4.5ch; min-block-size: 0; padding: 0; border: 0; text-align: center; font-variant-numeric: tabular-nums; background: transparent; }
+:where(.cm) .cm-pas input:focus-visible { outline: none; }
+:where(.cm) .cm-pas-btn {
+  flex: none; display: grid; place-items: center; inline-size: 44px; padding: 0; border: 0; background: none;
+  font: inherit; font-size: 1.15em; line-height: 1; color: var(--cm-ink); border-radius: var(--cm-radius); cursor: pointer;
+}
+:where(.cm) .cm-pas-btn:hover:not(:disabled) { background: var(--cm-tint); }
+:where(.cm) .cm-pas-btn:focus-visible { outline-offset: -2px; }
+:where(.cm) .cm-pas-btn:disabled { opacity: .3; cursor: not-allowed; }
+
+/* ---------- Fichier : libellé-bouton posé par controles.js ---------- */
+:where(.cm) .cm-fichier {
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-block-size: calc(var(--cm-h) + 16px); padding: 8px;
+  border: 1px dashed var(--cm-line); border-radius: var(--cm-radius); background: var(--cm-surface); cursor: pointer;
+  transition: border-color var(--cm-t) var(--cm-ease), background-color var(--cm-t) var(--cm-ease);
+}
+:where(.cm) .cm-fichier:hover, :where(.cm) .cm-fichier.survol { border-color: var(--cm-accent); background: var(--cm-tint); }
+:where(.cm) .cm-fichier:has(input:focus-visible) { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
+:where(.cm) .cm-fichier-btn { flex: none; display: inline-grid; place-items: center; min-block-size: 40px; padding: 0 16px; font-weight: 500; color: var(--cm-on-accent); background: var(--cm-accent); border-radius: max(0px, calc(var(--cm-radius) - 2px)); }
+:where(.cm) .cm-fichier-nom { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cm-ink-2); }
+:where(.cm) .cm-fichier.plein .cm-fichier-nom { color: var(--cm-ink); }
+/* sans JS : au moins le bouton natif à la charte */
+:where(.cm) input[type=file]::file-selector-button { appearance: none; margin-inline-end: 12px; min-block-size: 40px; padding: 0 16px; font: inherit; font-weight: 500; color: var(--cm-on-accent); background: var(--cm-accent); border: 0; border-radius: max(0px, calc(var(--cm-radius) - 2px)); cursor: pointer; }
+
+/* ---------- Progression, jauge ---------- */
+:where(.cm) :is(progress, meter) { appearance: none; display: block; inline-size: 100%; block-size: 8px; border: 0; border-radius: 999px; background: var(--cm-line); overflow: hidden; }
+:where(.cm) progress::-webkit-progress-bar { background: var(--cm-line); }
+:where(.cm) progress::-webkit-progress-value { background: var(--cm-accent); transition: inline-size .4s var(--cm-ease); }
+:where(.cm) progress::-moz-progress-bar { background: var(--cm-accent); }
+:where(.cm) meter::-webkit-meter-bar { block-size: 8px; background: var(--cm-line); border: 0; border-radius: 999px; }
+:where(.cm) meter::-webkit-meter-optimum-value { background: var(--cm-accent); }
+:where(.cm) meter::-webkit-meter-suboptimum-value { background: color-mix(in oklab, var(--cm-accent) 55%, var(--cm-line)); }
+:where(.cm) meter::-moz-meter-bar { background: var(--cm-accent); }
+
+/* ---------- Détails (accordéon) ---------- */
+:where(.cm) summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-block-size: 44px; cursor: pointer; }
+:where(.cm) summary::-webkit-details-marker { display: none; }
+:where(.cm) summary::after { content: ""; flex: none; inline-size: 16px; block-size: 16px; background: var(--cm-ink-2); mask: var(--cm-i-chevron) center / contain no-repeat; transition: rotate var(--cm-t) var(--cm-ease); }
+:where(.cm) details[open] > summary::after { rotate: 180deg; }
+@supports (interpolate-size: allow-keywords) {
+  :where(.cm) details { interpolate-size: allow-keywords; }
+  :where(.cm) details::details-content { block-size: 0; overflow: clip; transition: block-size .32s var(--cm-ease), content-visibility .32s allow-discrete; }
+  :where(.cm) details[open]::details-content { block-size: auto; }
+}
+
+/* ---------- Calendrier maison (input[data-calendrier]) ---------- */
+:where(.cm) .cm-date { position: relative; }
+:where(.cm) .cm-date > input { padding-inline-end: 48px; cursor: pointer; }
+:where(.cm) :is(.cm-date-btn, .cm-cal-nav, .cm-liste-btn, .cm-jour, .cm-cal-lien, .cm-pas-btn) { font: inherit; }
+:where(.cm) .cm-date-btn { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 48px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+:where(.cm) .cm-date-btn::before { content: ""; inline-size: 20px; block-size: 20px; background: var(--cm-ink-2); mask: var(--cm-i-cal) center / contain no-repeat; }
+:where(.cm) .cm-cal {
+  position: absolute; z-index: 60; inset-block-start: calc(100% + 6px); inset-inline-start: 0;
+  box-sizing: border-box; inline-size: min(328px, calc(100vw - 16px)); padding: 12px 14px 10px;
+  color: var(--cm-ink); background: var(--cm-surface);
+  border: 1px solid var(--cm-line); border-radius: var(--cm-radius); box-shadow: var(--cm-shadow);
+  transition: opacity .18s var(--cm-ease), translate .18s var(--cm-ease);
+}
+:where(.cm) .cm-cal:focus-visible { outline: none; }
+:where(.cm) .cm-cal.haut { inset-block: auto calc(100% + 6px); }
+:where(.cm) .cm-cal.droite { inset-inline: auto 0; }
+:where(.cm) .cm-cal[hidden] { display: none; }
+@starting-style { :where(.cm) .cm-cal:not([hidden]) { opacity: 0; translate: 0 -4px; } }
+:where(.cm) .cm-cal-tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 4px; }
+:where(.cm) .cm-cal-mois { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+:where(.cm) .cm-cal-mois::first-letter { text-transform: uppercase; }
+:where(.cm) .cm-cal-nav { inline-size: 44px; block-size: 44px; display: grid; place-items: center; padding: 0; border: 0; background: none; border-radius: var(--cm-radius); cursor: pointer; }
+:where(.cm) .cm-cal-nav::before { content: ""; inline-size: 16px; block-size: 16px; background: var(--cm-ink); mask: var(--cm-i-chevron) center / contain no-repeat; rotate: 90deg; }
+:where(.cm) .cm-cal-nav.suiv::before { rotate: -90deg; }
+:where(.cm) .cm-cal-nav:hover:not([aria-disabled=true]) { background: var(--cm-tint); }
+:where(.cm) .cm-cal-nav[aria-disabled=true] { opacity: .3; cursor: not-allowed; }
+:where(.cm) .cm-cal table { inline-size: 100%; border-collapse: collapse; table-layout: fixed; }
+:where(.cm) .cm-cal th { padding-block: 6px; font-size: .78em; font-weight: 500; color: var(--cm-ink-2); text-align: center; }
+:where(.cm) .cm-cal td { block-size: 42px; padding: 1px 0; text-align: center; } /* 6 rangs de même hauteur : le calendrier ne change pas de taille */
+:where(.cm) .cm-jour {
+  display: block; inline-size: 100%; block-size: 40px; padding: 0; border: 0; background: none;
+  font: inherit; font-variant-numeric: tabular-nums; color: var(--cm-ink); border-radius: var(--cm-radius); cursor: pointer;
+}
+:where(.cm) .cm-jour:hover:not([aria-disabled=true], [aria-pressed=true]) { background: var(--cm-tint); }
+:where(.cm) .cm-jour[aria-current=date] { box-shadow: inset 0 0 0 1px var(--cm-ink-2); }
+:where(.cm) .cm-jour.entre { background: var(--cm-tint); border-radius: 0; }
+:where(.cm) .cm-jour.bout { background: color-mix(in oklab, var(--cm-accent) 22%, var(--cm-surface)); }
+:where(.cm) .cm-jour[aria-pressed=true] { background: var(--cm-accent); color: var(--cm-on-accent); font-weight: 500; }
+:where(.cm) .cm-jour[aria-disabled=true] { color: color-mix(in oklab, var(--cm-ink-2) 55%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--cm-ink-2) 40%, transparent); cursor: not-allowed; }
+:where(.cm) .cm-jour:focus-visible { outline: 2px solid var(--cm-accent); outline-offset: -2px; }
+:where(.cm) .cm-cal-pied { display: flex; justify-content: space-between; margin-block-start: 6px; padding-block-start: 6px; border-block-start: 1px solid var(--cm-line); }
+:where(.cm) .cm-cal-lien { min-block-size: 44px; padding: 0 10px; border: 0; background: none; font: inherit; font-size: .9em; color: var(--cm-ink-2); border-radius: var(--cm-radius); cursor: pointer; }
+:where(.cm) .cm-cal-lien:hover { color: var(--cm-ink); background: var(--cm-tint); }
+@media (max-width: 520px) {
+  :where(.cm) .cm-cal, :where(.cm) .cm-cal.haut, :where(.cm) .cm-cal.droite { position: fixed; inset: auto 8px 8px 8px; inline-size: auto; }
+  :where(.cm) .cm-jour { block-size: 44px; }
+  :where(.cm) .cm-cal td { block-size: 46px; }
+}
+
+/* ---------- Réduction des animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :where(.cm) *, :where(.cm) *::before, :where(.cm) *::after { transition-duration: .01ms !important; }
+  :where(.cm) select::picker(select) { transition-duration: .01ms !important; }
+}

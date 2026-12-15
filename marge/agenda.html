@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda · Marge, bibliothèque publique</title>
+<meta name="description" content="Rencontres, ateliers, heures du conte et écoutes de disques à Marge. Tout est gratuit ; les ateliers demandent une inscription.">
+<meta name="theme-color" content="#0F1B1C">
+<link rel="icon" href="/gallerie/marge/favicon.svg" type="image/svg+xml">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+  <script type="module" crossorigin src="/gallerie/marge/assets/agenda-BP4-4vjo.js"></script>
+  <link rel="modulepreload" crossorigin href="/gallerie/marge/assets/mouvement-XjkIsUbi.js">
+  <link rel="modulepreload" crossorigin href="/gallerie/marge/assets/rdv-bp6bP2xW.js">
+  <link rel="stylesheet" crossorigin href="/gallerie/marge/assets/mouvement-q7oMqiXx.css">
+</head>
+<body class="cm">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete" data-hero="nav">
+  <a class="logo" href="index.html" data-nav="index" aria-label="Marge, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v20M13 6h10v20H13"/></svg>
+    <span>Marge</span>
+  </a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="catalogue.html" data-nav="catalogue">Catalogue</a><a href="index.html#espaces">Espaces</a><a href="agenda.html" data-nav="agenda" aria-current="page">Agenda</a><a href="index.html#infos">Infos pratiques</a>
+  </nav>
+  <p class="statut" data-statut aria-live="polite"><span class="voyant" aria-hidden="true"></span><span data-statut-texte>Horaires du jour</span></p>
+  <a class="pile-lien" href="compte.html" data-nav="compte" data-pile>
+    <span class="pile-icone" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="pile-texte">Ma pile</span>
+    <span class="pile-nombre" data-pile-nombre aria-hidden="true">0</span>
+    <span class="cache-visuel" data-pile-lecteur>, aucun document</span>
+  </a>
+  <a class="btn btn-petit entete-cta" href="index.html#reserver">Réserver une place</a>
+  <button class="menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  <span class="entete-filet" data-hero="line" aria-hidden="true"></span>
+  <span class="signet" aria-hidden="true"><span></span></span>
+</header>
+
+<dialog class="menu nuit" id="menu" aria-label="Menu">
+  <div class="menu-tete">
+    <span class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 6v20M13 6h10v20H13"/></svg><span>Marge</span></span>
+    <button class="menu-fermer" type="button" aria-label="Fermer le menu" autofocus><span></span><span></span></button>
+  </div>
+  <nav aria-label="Navigation du menu">
+    <a href="index.html" data-nav="index"><i>01</i>Accueil</a><a href="catalogue.html" data-nav="catalogue"><i>02</i>Catalogue</a><a href="index.html#espaces"><i>03</i>Espaces</a><a href="agenda.html" data-nav="agenda" aria-current="page"><i>04</i>Agenda</a><a href="compte.html" data-nav="compte"><i>05</i>Ma pile et mes prêts</a><a href="index.html#reserver"><i>06</i>Réserver une place</a><a href="index.html#infos"><i>07</i>Infos pratiques</a>
+  </nav>
+  <p class="menu-pied" data-statut-copie>Horaires du jour</p>
+</dialog>
+
+<div class="toast" id="toast" popover="manual" role="status"></div>
+<p class="cache-visuel" id="annonce" role="status"></p>
+
+
+<main id="contenu">
+  <section class="tete-page nuit tete-agenda" aria-labelledby="agenda-titre">
+    <div class="grille">
+      <div class="agenda-intro">
+        <p class="surtitre" data-tete-fondu>Agenda</p>
+        <h1 id="agenda-titre" data-tete-titre>Ce qui se passe à Marge</h1>
+        <p class="section-chapo" data-tete-fondu>Tout est gratuit. Les ateliers demandent une inscription, car les places sont comptées. Vos inscriptions se retrouvent dans votre compte.</p>
+      </div>
+      <div class="ephemeride-zone" data-tete-fondu>
+        <div class="ephemeride" id="ephemeride" aria-hidden="true"></div>
+        <p class="eph-legende" id="eph-legende" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="agenda" aria-label="Rendez-vous">
+    <div class="grille">
+      <fieldset class="filtres">
+        <legend class="cache-visuel">Filtrer les rendez-vous</legend>
+        <label class="puce"><input class="cm-cache" type="radio" name="cat" value="" checked>Tout</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="jeunesse">Jeunesse</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="rencontre">Rencontres</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="atelier">Ateliers</label><label class="puce"><input class="cm-cache" type="radio" name="cat" value="musique">Musique</label>
+      </fieldset>
+      <div id="mois"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied nuit">
+  <div class="grille">
+    <form class="lettre" id="form-lettre" novalidate>
+      <h2>La lettre du mardi</h2>
+      <p>Les nouveautés arrivées dans la semaine et l'agenda du mois, une fois par semaine, sans rien d'autre.</p>
+      <div class="lettre-ligne">
+        <div class="champ">
+          <label for="l-mail">Votre e-mail</label>
+          <input id="l-mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="l-mail-err" required>
+        </div>
+        <button class="btn" type="submit">S'abonner</button>
+      </div>
+      <p class="err" id="l-mail-err" hidden>Il manque une adresse e-mail complète.</p>
+      <p class="lettre-merci" id="lettre-merci" role="status" hidden></p>
+    </form>
+
+    <div class="colophon" aria-hidden="true">
+      <div class="colo-livre"><span class="colo-dos"></span><span class="colo-pages"></span><span class="colo-plat"><b>Fin</b></span></div>
+    </div>
+
+    <p class="pied-marque" aria-hidden="true">Marge</p>
+    <nav class="pied-liens" aria-label="Liens de pied de page">
+      <div><h3>Bibliothèque</h3><a href="catalogue.html">Catalogue</a><a href="index.html#espaces">Espaces</a><a href="index.html#collections">Collections</a><a href="agenda.html">Agenda</a></div>
+      <div><h3>Pratique</h3><a href="index.html#infos">Horaires et accès</a><a href="index.html#reserver">Réserver une place</a><a href="compte.html">Ma pile et mes prêts</a></div>
+      <div><h3>Contact</h3><a href="mailto:bonjour@marge-bibliotheque.fr">bonjour@marge-bibliotheque.fr</a><a href="tel:+33100000000">01 00 00 00 00</a></div>
+    </nav>
+    <p class="pied-credits meta">Photographies&nbsp;: <a href="https://unsplash.com/license">Unsplash, licence libre</a>. Couvertures dessinées en CSS. Site de démonstration, lieu imaginaire. © <span data-annee>2026</span> Marge.</p>
+  </div>
+</footer>
+
+</body>
+</html>

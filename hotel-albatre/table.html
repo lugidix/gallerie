@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marée, la table — Hôtel Albâtre</title>
+<meta name="claude:search" content="Page du restaurant d'un hôtel imaginaire face à la Manche : un menu en sept temps qui change selon la marée, avec un onglet vives-eaux et mortes-eaux, les horaires de la semaine, le petit-déjeuner et le bar. Photos d'huîtres, de plats blancs et de la salle.">
+<meta name="description" content="Marée, la table d'Albâtre : un menu en sept temps écrit chaque matin d'après la criée et le coefficient du jour.">
+<meta name="theme-color" content="#1d2747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/controles.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d2747'/%3E%3Cpath d='M4 20h8l2-7 6-3 2-5h6M4 24h24' fill='none' stroke='%23f1efe9' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='12' r='2.4' fill='%23ee5d45'/%3E%3C/svg%3E">
+
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <a class="mark" href="index.html" aria-label="Hôtel Albâtre, accueil">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M2 21h9l2-8 7-3 2-6h10" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 26h30M7 30h20" stroke="currentColor" stroke-width="1.4"/><circle cx="25" cy="12" r="2.4" fill="#ee5d45"/></svg>
+    <span>Albâtre</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Navigation principale">
+    <a href="chambres.html">Chambres</a><a href="table.html" aria-current="page">La table</a><a href="bain.html">Le bain</a><a href="index.html#lieu">Venir</a>
+    <a class="btn" href="reserver.html">Réserver une chambre</a>
+  </nav>
+  <a class="btn" href="reserver.html">Réserver</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="nav"><i></i><span>Menu</span></button>
+</header>
+
+<main id="main">
+<section class="page-head wrap">
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span>La table</span></nav>
+  <div class="row">
+    <h1 data-rv><span class="ln"><span><em>Marée</em></span></span></h1>
+    <p class="lede rv" style="--i:2">La table d’Albâtre. Un menu en sept temps qui s’écrit chaque matin, d’après la criée de Fécamp et le coefficient du jour.</p>
+  </div>
+</section>
+
+<div class="wrap gal">
+  <div class="ph g1"><img src="img/huitre.webp" width="1200" height="1800" alt="Une huître ouverte sur fond noir" fetchpriority="high"></div>
+  <div class="ph g2"><img src="img/plat-blanc.webp" width="1200" height="900" alt="Assiette blanche, une bouchée et un trait de sauce sombre"></div>
+  <div class="ph g3"><img src="img/plat-sauce.webp" width="1400" height="1400" alt="Le beurre blanc versé sur un filet de poisson" loading="lazy"></div>
+  <div class="ph g4"><img src="img/salle.webp" width="844" height="1500" alt="Salle à manger, chaises de bois clair et mur blanc" loading="lazy"></div>
+</div>
+
+<section class="sec" aria-labelledby="menu-t">
+  <div class="wrap cols">
+    <div class="c-5">
+      <p class="label rv">Le menu de la marée</p>
+      <h2 id="menu-t" class="rv" style="--i:1">Sept temps, selon la lune</h2>
+      <p class="rv" style="--i:2;margin-top:22px">Par vives-eaux, la mer descend loin : les pêcheurs à pied rapportent coques, couteaux et ormeaux. Par mortes-eaux, ce sont les bateaux de Fécamp qui décident. Le menu suit, et change d’un soir à l’autre.</p>
+      <ul class="specs rv" style="--i:3">
+        <li><span>Menu en sept temps</span><span class="price">95 €</span></li>
+        <li><span>Accord cidres, poirés et vins</span><span class="price">55 €</span></li>
+        <li><span>Menu des enfants</span><span class="price">32 €</span></li>
+        <li><span>Ce soir</span><span data-coef>coefficient —</span></li>
+      </ul>
+      <a class="btn rv" style="--i:4" href="reserver.html#table">Réserver une table avec la chambre <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="c-6 s-7">
+      <div class="tabs" role="tablist" aria-label="Menus selon la marée">
+        <button role="tab" id="tab-vives" aria-controls="menu-vives" aria-selected="true">Vives-eaux</button><button role="tab" id="tab-mortes" aria-controls="menu-mortes" aria-selected="false" tabindex="-1">Mortes-eaux</button>
+      </div>
+      <ol class="menu" id="menu-vives" role="tabpanel" aria-labelledby="tab-vives">
+        <li><div><b>Huître de la grève, eau de concombre</b><span>Pêche à pied du matin, au pied des marches</span></div><small>cru</small></li>
+        <li><div><b>Couteaux, beurre noisette et livèche</b><span>Plage de Saint-Pierre-en-Port</span></div><small>chaud</small></li>
+        <li><div><b>Coques, pain de seigle grillé, algues</b><span>Dulse et laitue de mer séchées au grenier</span></div><small>chaud</small></li>
+        <li><div><b>Bar de ligne, beurre blanc au cidre</b><span>Pêché à la ligne au large de Fécamp</span></div><small>plat</small></li>
+        <li><div><b>Neufchâtel affiné, poire tapée</b><span>Fromagerie du pays de Bray</span></div><small>fromage</small></li>
+        <li><div><b>Pomme au four, crème crue, sarrasin</b><span>Verger de la valleuse</span></div><small>dessert</small></li>
+        <li><div><b>Le septième temps</b><span>Il dépend du dernier bateau rentré</span></div><small>surprise</small></li>
+      </ol>
+      <ol class="menu" id="menu-mortes" role="tabpanel" aria-labelledby="tab-mortes" hidden>
+        <li><div><b>Bulot de Granville, mayonnaise fumée</b><span>Casier relevé à l’aube</span></div><small>froid</small></li>
+        <li><div><b>Maquereau mi-cuit, rhubarbe et raifort</b><span>Petit bateau de Fécamp</span></div><small>cru</small></li>
+        <li><div><b>Bouillon de crabe vert, fenouil marin</b><span>Récolté sur la falaise</span></div><small>chaud</small></li>
+        <li><div><b>Barbue au four à bois, pommes de terre de Caux</b><span>Ligneur de la côte d’Albâtre</span></div><small>plat</small></li>
+        <li><div><b>Camembert au lait cru, cidre réduit</b><span>Ferme voisine</span></div><small>fromage</small></li>
+        <li><div><b>Teurgoule, cannelle et sel de Guérande</b><span>Riz au lait cuit six heures</span></div><small>dessert</small></li>
+        <li><div><b>Le septième temps</b><span>Il dépend du dernier bateau rentré</span></div><small>surprise</small></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec deep" aria-labelledby="matin-t">
+  <div class="wrap cols" style="align-items:center">
+    <div class="ph c-5" style="aspect-ratio:4/5"><img src="img/matin.webp" width="1200" height="1800" alt="Tasse de café au soleil, près de la fenêtre" loading="lazy"></div>
+    <div class="c-6 s-7">
+      <p class="label rv">Le matin et le soir</p>
+      <h2 id="matin-t" class="rv" style="--i:1">Petit-déjeuner, puis le bar de la Vigie</h2>
+      <p class="rv" style="--i:2;margin-top:22px">Le petit-déjeuner se prend face à la mer ou se monte en chambre : beurre de la ferme, pain au levain, œufs à la coque, fromage blanc et confiture de rhubarbe. Le soir, le bar sert des cidres de garde et trois cocktails à l’eau-de-vie de pomme.</p>
+      <ul class="specs rv" style="--i:3">
+        <li><span>Petit-déjeuner</span><span>7 h 30 – 10 h 30 · 28 €</span></li>
+        <li><span>Servi en chambre</span><span>+ 6 €</span></li>
+        <li><span>Bar de la Vigie</span><span>17 h – minuit</span></li>
+        <li><span>Pique-nique pour le sentier</span><span>24 €, la veille</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" aria-labelledby="hours-t">
+  <div class="wrap">
+    <div class="head-row"><div><p class="label rv">Horaires du dîner</p><h2 id="hours-t" class="rv" style="--i:1">Du jeudi au lundi</h2></div><p class="muted rv" style="--i:2;margin:0">Le mardi et le mercredi, la cuisine sert une soupe et du pain aux résidents.</p></div>
+    <div class="hours rv" style="--i:3" data-hours>
+      <div><b>Lun.</b>19 h 30 – 22 h</div><div><b>Mar.</b>Soupe</div><div><b>Mer.</b>Soupe</div><div><b>Jeu.</b>19 h 30 – 22 h</div><div><b>Ven.</b>19 h – 22 h 30</div><div><b>Sam.</b>19 h – 22 h 30</div><div><b>Dim.</b>12 h 30 – 14 h 30</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big" aria-hidden="true">Albâtre<i></i></p>
+    <div class="foot-grid">
+      <div>
+        <h2 class="h5">Nous trouver</h2>
+        <address><p>Hôtel Albâtre</p><p>Chemin de la Valleuse</p><p>Côte d’Albâtre, Normandie</p><p class="num">+33 2 00 00 00 00</p><p>bonjour@albatre.example</p></address>
+      </div>
+      <div>
+        <h2 class="h5">L’hôtel</h2>
+        <ul><li><a href="chambres.html">Chambres et suite</a></li><li><a href="table.html">Marée, la table</a></li><li><a href="bain.html">Le bain</a></li><li><a href="index.html#journee">Une journée ici</a></li><li><a href="reserver.html">Réserver</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">Arriver</h2>
+        <ul><li><a href="index.html#lieu">Train jusqu’à Bréauté, 2 h 05</a></li><li><a href="index.html#lieu">Navette de l’hôtel, 25 min</a></li><li><a href="index.html#lieu">Voiture depuis Paris, 2 h 40</a></li></ul>
+      </div>
+      <div>
+        <h2 class="h5">La lettre des marées</h2>
+        <p style="font-size:15px">Une lettre par saison : grandes marées, menus, chambres libres.</p>
+        <form class="news cm" novalidate><label class="sr" for="news-mail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Adresse e-mail</label><input id="news-mail" type="email" required placeholder="Votre adresse e-mail" autocomplete="email"><button type="submit">S’inscrire →</button></form>
+        <p class="news-msg" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Hôtel Albâtre. Hôtel imaginaire, site de démonstration : adresses, prix et disponibilités sont fictifs.</p>
+      <p>Photographies : <a href="https://unsplash.com/license">Unsplash</a>, licence libre. Dessins et plans : maison.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/controles.js"></script><script src="js/site.js"></script><script src="js/table.js"></script>
+</body>
+</html>
