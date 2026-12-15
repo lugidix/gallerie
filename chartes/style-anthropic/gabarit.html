@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Anthropic</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Mise en page seulement : les couleurs et composants viennent de tokens.css */
+    .wrap { max-width: var(--an-page-width); margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+    header.top { border-bottom: 1px solid var(--an-line); }
+    header.top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 16px; }
+    .brand { color: var(--an-dark); font: 600 18px/1 var(--an-font-display); letter-spacing: -0.01em; text-decoration: none; }
+    header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px clamp(14px, 2.4vw, 28px); font: 500 15px/1 var(--an-font-display); }
+    header nav .an-link { text-decoration-color: transparent; }
+    header nav .an-link:hover { text-decoration-color: var(--an-clay); }
+
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-block: clamp(48px, 9vh, 112px); }
+    .hero-text { display: grid; gap: 24px; justify-items: start; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .illus-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+
+    .principles { padding-block: clamp(56px, 9vh, 104px); border-top: 1px solid var(--an-line); }
+    .section-head { display: grid; gap: 12px; margin-bottom: clamp(28px, 4vw, 44px); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .cards h3 { margin-top: 8px; }
+
+    .editorial { background: var(--an-ivory); padding-block: clamp(64px, 11vh, 128px); }
+
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 32px; border-top: 1px solid var(--an-line); }
+
+    @media (max-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="an">
+
+  <!-- Filtres SVG partagés : trait tracé à la main (déplacement par un bruit fractal) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="an-wob" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+        <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="an-wob-sm" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5"/>
+        <feDisplacementMap in="SourceGraphic" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">VotreProduit</a>
+      <nav aria-label="Navigation principale">
+        <a class="an-link" href="#principes">Méthode</a>
+        <a class="an-link" href="#journal">Journal</a>
+        <a class="an-btn an-btn--small" href="#principes">Essayer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text an-fade">
+          <span class="an-tag an-tag--green">Méthode · édition 2026</span>
+          <h1>Des outils qui pensent <span class="an-clay-word">avec</span> vous.</h1>
+          <p>VotreProduit aide les équipes à écrire, chercher et décider avec soin. Fond ivoire, encre brune, une seule touche d'argile : la chaleur vient des neutres, pas de l'accent.</p>
+          <div class="actions">
+            <a class="an-btn" href="#principes">Commencer</a>
+            <a class="an-btn an-btn--ghost" href="#journal">Lire la méthode</a>
+          </div>
+        </div>
+
+        <figure class="an-illus an-fade" id="illus">
+          <svg viewBox="0 0 480 400" role="img" aria-labelledby="illus-titre">
+            <title id="illus-titre">Une colline verte, une page bleue et un soleil argile, reliés par des traits tracés à la main ; les couleurs débordent du trait.</title>
+            <!-- 1. Les aplats, décalés de quelques pixels (voir .an-illus__fill) -->
+            <g class="an-illus__fill">
+              <ellipse class="an-fill-manilla" cx="250" cy="348" rx="214" ry="20"/>
+              <path class="an-fill-green" d="M40 330 A110 110 0 0 1 260 330 Z"/>
+              <rect class="an-fill-blue" x="270" y="120" width="130" height="200" rx="20"/>
+              <circle class="an-fill-clay" cx="150" cy="118" r="42"/>
+              <rect class="an-fill-kraft" x="398" y="56" width="44" height="44" rx="8" transform="rotate(12 420 78)"/>
+            </g>
+            <!-- 2. Le trait noir, même géométrie, rendu tremblé par le filtre -->
+            <g class="an-illus__ink" filter="url(#an-wob)">
+              <path d="M40 330 A110 110 0 0 1 260 330 Z"/>
+              <path d="M96 304 l24 -24 M122 314 l34 -34 M160 316 l28 -28"/>
+              <rect x="270" y="120" width="130" height="200" rx="20"/>
+              <path d="M298 168 h74 M298 198 h74 M298 228 h46"/>
+              <circle cx="150" cy="118" r="42"/>
+              <rect x="398" y="56" width="44" height="44" rx="8" transform="rotate(12 420 78)"/>
+              <path d="M24 350 C 130 366, 330 364, 458 344"/>
+              <!-- liaisons entre les formes -->
+              <path d="M192 126 C 222 150, 250 112, 282 122"/>
+              <path d="M150 218 C 138 200, 162 184, 150 162"/>
+              <path d="M400 168 C 430 160, 436 132, 416 102"/>
+              <circle class="an-illus__dot" cx="192" cy="126" r="4.5"/>
+              <circle class="an-illus__dot" cx="282" cy="122" r="4.5"/>
+              <circle class="an-illus__dot" cx="150" cy="218" r="4.5"/>
+              <circle class="an-illus__dot" cx="150" cy="162" r="4.5"/>
+              <circle class="an-illus__dot" cx="400" cy="168" r="4.5"/>
+              <circle class="an-illus__dot" cx="416" cy="102" r="4.5"/>
+            </g>
+          </svg>
+          <figcaption class="illus-cap">
+            <span class="an-label">Les aplats sont posés 8 px à côté du trait.</span>
+            <button class="an-btn an-btn--ghost an-btn--small" type="button" id="recaler" aria-pressed="false" hidden>Recaler les aplats</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="principles" id="principes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="an-label">Trois principes</p>
+          <h2>Peu de couleur, beaucoup de soin.</h2>
+          <p class="an-text-2">Des cartes en aplat gris clair, sans ombre ni bordure. Les icônes suivent le même principe que la grande illustration.</p>
+        </div>
+        <div class="cards">
+          <article class="an-card">
+            <svg class="an-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <g class="an-illus__fill"><rect class="an-fill-blue" x="9" y="10" width="28" height="28" rx="4"/></g>
+              <g class="an-illus__ink" filter="url(#an-wob-sm)">
+                <rect x="9" y="10" width="28" height="28" rx="4"/>
+                <path d="M15 19h16 M15 25h16 M15 31h9"/>
+              </g>
+            </svg>
+            <h3>Écrire clair</h3>
+            <p>Des phrases courtes, un texte en Lora de 18 à 20 px, des colonnes étroites. La lecture passe avant la décoration.</p>
+            <a class="an-link" href="#journal">Voir les exemples</a>
+          </article>
+          <article class="an-card">
+            <svg class="an-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <g class="an-illus__fill">
+                <circle class="an-fill-green" cx="18" cy="24" r="10"/>
+                <circle class="an-fill-gray" cx="31" cy="24" r="10"/>
+              </g>
+              <g class="an-illus__ink" filter="url(#an-wob-sm)">
+                <circle cx="18" cy="24" r="10"/>
+                <circle cx="31" cy="24" r="10"/>
+              </g>
+            </svg>
+            <h3>Penser à deux</h3>
+            <p>Le bleu et le vert restent dans les illustrations et les pastilles. Le texte, lui, reste toujours à l'encre.</p>
+            <a class="an-link" href="#journal">Voir les exemples</a>
+          </article>
+          <article class="an-card">
+            <svg class="an-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <g class="an-illus__fill"><path class="an-fill-kraft" d="M8 38 A16 16 0 0 1 40 38 Z"/></g>
+              <g class="an-illus__ink" filter="url(#an-wob-sm)">
+                <path d="M8 38 A16 16 0 0 1 40 38 Z"/>
+                <path d="M24 8 v8 M12 13 l4 5 M36 13 l-4 5"/>
+              </g>
+            </svg>
+            <h3>Garder la main</h3>
+            <p>Aucun dégradé, aucune ombre : la profondeur vient des fonds qui changent, de l'ivoire au gris clair.</p>
+            <a class="an-link" href="#journal">Voir les exemples</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial" id="journal">
+      <div class="wrap">
+        <figure class="an-quote">
+          <blockquote>
+            <p>« Une bonne interface ressemble à une page bien imprimée : on oublie le papier, on retient l'idée. »</p>
+          </blockquote>
+          <figcaption>Camille Arnaud, responsable éditoriale — citation fictive</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="an-label">© 2026 VotreProduit</span>
+      <span class="an-label">Construit avec le skill style-anthropic</span>
+    </div>
+  </footer>
+
+  <script>
+    /* Interaction unique : recaler les aplats sur le trait pour voir ce que le décalage apporte. */
+    (function () {
+      'use strict';
+      var illus = document.getElementById('illus');
+      var bouton = document.getElementById('recaler');
+      if (!illus || !bouton) { return; }
+      bouton.hidden = false;
+      bouton.addEventListener('click', function () {
+        var recale = illus.classList.toggle('is-aligned');
+        bouton.setAttribute('aria-pressed', recale ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

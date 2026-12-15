@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratoire de chartes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@500;700;800&family=Unbounded:wght@400;700;900&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#F4F1EA; --page-ink:#1B1A17; --page-dim:#6B675E; --page-line:#D9D3C6;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121110;--page-ink:#EDE8DE;--page-dim:#A39E93;--page-line:#2E2C28}}
+:root[data-theme="dark"]{--page:#121110;--page-ink:#EDE8DE;--page-dim:#A39E93;--page-line:#2E2C28}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--page-ink);font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+
+/* ---------- en-tête ---------- */
+.top{padding:clamp(48px,8vw,110px) 0 32px;border-bottom:1px solid var(--page-line)}
+.top h1{font:400 clamp(44px,8vw,112px)/.92 "Fraunces",serif;letter-spacing:-.03em;margin:14px 0 18px}
+.top h1 em{font-style:italic;background:linear-gradient(100deg,#D97757,#C46BAE 45%,#5B7CE0 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.top p{max-width:62ch;color:var(--page-dim);font-size:17px;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.toc a{text-decoration:none;padding:7px 12px;border:1px solid var(--page-line);border-radius:99px;font-size:13px;display:flex;gap:8px;align-items:center}
+.toc a i{width:12px;height:12px;border-radius:50%;display:block;background:var(--dot)}
+.toc a:hover{border-color:var(--page-ink)}
+
+/* ---------- direction ---------- */
+.dir{--r:22px;position:relative;background:var(--bg);color:var(--ink);padding:clamp(40px,6vw,80px) 0;overflow:hidden;isolation:isolate}
+.dir::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:var(--grain-o,0);mix-blend-mode:multiply;pointer-events:none;z-index:5}
+.dir-head{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:end;margin-bottom:36px}
+.dir-head .num{font:400 clamp(60px,9vw,130px)/.8 var(--fd);color:var(--c1);letter-spacing:-.04em}
+.dir-head h2{font:var(--fd-w,700) clamp(32px,5vw,64px)/.95 var(--fd);margin:0;letter-spacing:var(--fd-ls,-.02em)}
+.dir-head p{grid-column:2;margin:6px 0 0;max-width:60ch;font:400 16px/1.5 var(--fb);color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.card{background:var(--surf);border-radius:var(--r);padding:22px;position:relative;overflow:hidden;min-width:0}
+.card h3{margin:0 0 14px;font:500 11px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.span-12{grid-column:span 12}.span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-8{grid-column:span 8}
+
+/* palette */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.sw div{border-radius:14px;min-height:118px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:500 11px/1.35 var(--fm);box-shadow:inset 0 0 0 1px rgb(0 0 0/.06)}
+.sw b{display:block;font:600 13px/1.2 var(--fb);letter-spacing:0;margin-bottom:2px}
+.mixes{display:grid;gap:10px;margin-top:16px}
+.mix{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;font:500 11px/1.3 var(--fm);color:var(--dim)}
+.mix .bar{height:34px;border-radius:10px;display:grid;grid-template-columns:repeat(9,1fr);overflow:hidden}
+.mix .bar span{display:block}
+.mix .smooth{height:34px;border-radius:10px}
+
+/* typo */
+.spec .big{font:var(--fd-w,700) clamp(46px,6.5vw,92px)/.9 var(--fd);letter-spacing:var(--fd-ls,-.02em);margin:0 0 12px}
+.spec .sub{font:400 clamp(20px,2.2vw,28px)/1.25 var(--fs,var(--fd));margin:0 0 14px;font-style:var(--fs-st,normal)}
+.spec .body{font:400 16px/1.6 var(--fb);max-width:56ch;margin:0 0 14px}
+.spec .code{font:400 13px/1.6 var(--fm);background:var(--bg);padding:10px 12px;border-radius:10px;display:inline-block}
+.spec .names{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font:500 11px/1.3 var(--fm);color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+
+/* effet */
+.fx{min-height:340px;display:grid;place-items:center}
+.fx-label{position:absolute;left:22px;bottom:18px;z-index:6;font:500 11px/1.3 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--fxl,var(--dim));max-width:80%}
+
+/* exemple d'usage */
+.use{display:grid;grid-template-rows:auto 1fr auto;min-height:340px;gap:14px}
+.use .tag{display:inline-flex;gap:8px;align-items:center;font:500 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:var(--c1);color:var(--on1);justify-self:start}
+.use h4{margin:0;font:var(--fd-w,700) clamp(28px,3vw,40px)/1 var(--fd);letter-spacing:var(--fd-ls,-.02em)}
+.use p{margin:8px 0 0;font:400 15px/1.55 var(--fb);color:var(--dim)}
+.use .btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 14px/1 var(--fb);padding:13px 18px;border-radius:var(--btn-r,99px);border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.acc{background:var(--c1);color:var(--on1)}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:400 14px/1.45 var(--fb)}
+.rules li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.rules li::before{content:"→";color:var(--c1);font-family:var(--fm)}
+.rules li.no::before{content:"×";color:var(--dim)}
+
+/* ===== 1 · Argile ===== */
+.fx-argile{position:absolute;inset:0}
+.fx-argile .b{position:absolute;display:block;border-radius:58% 42% 63% 37%/45% 55% 45% 55%;animation:morph 14s ease-in-out infinite alternate}
+.fx-argile .b1{width:46%;aspect-ratio:1;background:#D97757;left:8%;top:12%}
+.fx-argile .b2{width:34%;aspect-ratio:1;background:#E3B7A0;right:10%;top:8%;animation-delay:-5s;mix-blend-mode:multiply}
+.fx-argile .b3{width:40%;aspect-ratio:1;background:#7D8B5F;right:20%;bottom:-6%;animation-delay:-9s;mix-blend-mode:multiply;opacity:.85}
+.fx-argile svg{position:absolute;left:12%;bottom:24%;width:72%;z-index:3}
+@keyframes morph{0%{border-radius:58% 42% 63% 37%/45% 55% 45% 55%;transform:rotate(0)}50%{border-radius:40% 60% 35% 65%/60% 38% 62% 40%}100%{border-radius:64% 36% 48% 52%/38% 62% 38% 62%;transform:rotate(14deg)}}
+
+/* ===== 2 · Surimpression ===== */
+.fx-riso{position:absolute;inset:0;background:#F6F1E7}
+.fx-riso .c{position:absolute;display:block;width:52%;aspect-ratio:1;border-radius:50%;mix-blend-mode:multiply}
+.fx-riso .c1{background:#FF48B0;left:10%;top:10%}
+.fx-riso .c2{background:#0078BF;left:36%;top:22%;opacity:.92}
+.fx-riso .c3{background:#FFE800;left:22%;top:44%;width:38%}
+.fx-riso .ht{position:absolute;inset:0;display:block;background:radial-gradient(circle,#1B1A17 30%,transparent 32%) 0 0/8px 8px;-webkit-mask:linear-gradient(115deg,transparent 45%,#000 95%);mask:linear-gradient(115deg,transparent 45%,#000 95%);opacity:.35;mix-blend-mode:multiply}
+.misreg{font:800 clamp(40px,6vw,76px)/.9 "Syne",sans-serif;letter-spacing:-.03em;position:relative;z-index:3;color:#0078BF;text-shadow:3px 2px 0 #FF48B0;mix-blend-mode:multiply}
+
+/* ===== 3 · Aube ===== */
+.fx-aube{position:absolute;inset:0;background:
+ radial-gradient(40% 55% at 20% 25%,#FFB38A 0,transparent 70%),
+ radial-gradient(45% 50% at 80% 20%,#C9A7FF 0,transparent 70%),
+ radial-gradient(50% 60% at 70% 85%,#7FD6C8 0,transparent 70%),
+ radial-gradient(45% 50% at 15% 85%,#FF8FB1 0,transparent 70%),#FBEFE6;
+ background-size:140% 140%;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{0%{background-position:0 0,100% 0,100% 100%,0 100%}100%{background-position:30% 20%,60% 30%,50% 60%,30% 70%}}
+.glass{position:relative;z-index:3;width:min(78%,330px);padding:22px;border-radius:20px;background:rgb(255 255 255/.32);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgb(255 255 255/.7),0 20px 40px -20px rgb(80 40 90/.35);color:#2A1E3A}
+.glass b{font:800 28px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;display:block;margin-bottom:6px}
+.glass span{font:400 15px/1.45 "Newsreader",serif;font-style:italic}
+
+/* ===== 4 · Phosphore ===== */
+.fx-phos{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 40%,#1B1440 0,#07060F 70%)}
+.fx-phos::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgb(255 255 255/.05) 0 1px,transparent 1px 3px);z-index:2}
+.fx-phos .ring{position:absolute;display:block;width:62%;aspect-ratio:1;left:19%;top:6%;border-radius:50%;background:conic-gradient(from 0deg,#C6FF3D,#6E4BFF,#FF3DCB,#C6FF3D);filter:blur(28px);opacity:.55;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.glow{position:relative;z-index:3;font:900 clamp(38px,6vw,72px)/.9 "Unbounded",sans-serif;color:#E9FFC2;text-shadow:0 0 6px #C6FF3D,0 0 22px #C6FF3D,0 0 60px #6E4BFF;letter-spacing:-.02em;animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.6}94%{opacity:1}96%{opacity:.75}}
+
+/* ===== 5 · Pigments ===== */
+.fx-pig{position:absolute;inset:0;background:#F2EDE1}
+.fx-pig .p{position:absolute;display:block;border-radius:50%;filter:url(#aquarelle);mix-blend-mode:multiply;opacity:.82}
+.fx-pig .p1{width:50%;aspect-ratio:1;background:#2F4B7C;left:6%;top:10%}
+.fx-pig .p2{width:46%;aspect-ratio:1;background:#C8963E;left:34%;top:18%}
+.fx-pig .p3{width:44%;aspect-ratio:1;background:#A33B3B;left:22%;top:40%}
+.fx-pig .t{position:relative;z-index:3;font:italic 500 clamp(40px,6vw,74px)/.9 "Cormorant Garamond",serif;color:#1E1C18;mix-blend-mode:multiply}
+
+/* ===== 6 · Géométrie ===== */
+.fx-bau{position:absolute;inset:0;background:#EFE9DD}
+.fx-bau > i{position:absolute;mix-blend-mode:multiply;display:block}
+.fx-bau .sq{width:38%;aspect-ratio:1;background:#1F4FD8;left:14%;top:14%;animation:turn 20s linear infinite}
+.fx-bau .ci{width:40%;aspect-ratio:1;border-radius:50%;background:#F2C230;left:40%;top:10%}
+.fx-bau .tr{width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-bottom:190px solid #E8442E;left:34%;top:38%}
+@keyframes turn{to{transform:rotate(1turn)}}
+.fx-bau .w{position:absolute;right:8%;bottom:16%;z-index:3;font:400 clamp(34px,5vw,62px)/.85 "Archivo Black",sans-serif;color:#111;letter-spacing:-.04em;text-align:right}
+
+/* ===== mélangeur ===== */
+.lab{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--page-line)}
+.lab h2{font:400 clamp(36px,5vw,64px)/.95 "Fraunces",serif;letter-spacing:-.03em;margin:0 0 10px}
+.lab > .wrap > p{color:var(--page-dim);max-width:64ch;margin:0 0 28px}
+.lab-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px}
+.lab-ctl label{display:flex;gap:8px;align-items:center;font-size:14px}
+.lab-ctl input[type=color]{width:46px;height:36px;border:1px solid var(--page-line);border-radius:10px;padding:2px;background:transparent;cursor:pointer}
+.lab-ctl button{font:600 13px/1 "Instrument Sans";padding:10px 14px;border-radius:99px;border:1px solid var(--page-line);background:transparent;color:var(--page-ink);cursor:pointer}
+.lab-ctl button:hover{border-color:var(--page-ink)}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.row .lbl{font:500 11px/1.3 "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--page-dim)}
+.row .steps{display:grid;grid-template-columns:repeat(11,1fr);height:52px;border-radius:12px;overflow:hidden}
+.row .steps span{display:block}
+.blends{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.blend{border-radius:16px;background:#fff;aspect-ratio:1;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--page-line);isolation:isolate}
+.blend.dark{background:#141413}
+.blend i{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;top:14%;display:block}
+.blend i:first-child{left:10%}
+.blend i:nth-child(2){left:32%}
+.blend small{position:absolute;left:10px;bottom:8px;font:500 10px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:#6B675E}
+.blend.dark small{color:#A39E93}
+.foot{padding:40px 0 70px;color:var(--page-dim);font-size:13px;border-top:1px solid var(--page-line)}
+
+@media (max-width:900px){.span-7,.span-5,.span-4,.span-8{grid-column:span 12}.dir-head{grid-template-columns:1fr}.dir-head p{grid-column:1}.row{grid-template-columns:1fr}.mix{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="aquarelle" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="4" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="1.4"/>
+  </filter>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mono">Laboratoire · 17 novembre 2026 · six directions + un mélangeur · <a href="atlas.html">→ Atlas des mélanges (16 sites)</a></div>
+    <h1>Des couleurs qui<br><em>se mélangent</em> vraiment.</h1>
+    <p>Six chartes complètes à comparer : palette et ses mélanges (calculés en OKLCH, l'espace où un mélange reste lumineux au lieu de virer au gris), deux à trois polices libres, un effet signature, un exemple d'usage et les règles. Le mélangeur, en bas, sert à tester n'importe quel couple de couleurs.</p>
+    <nav class="toc" id="toc" aria-label="Directions"></nav>
+  </div>
+</header>
+
+<main id="dirs"></main>
+
+<section class="lab" id="melangeur">
+  <div class="wrap">
+    <div class="mono">07 · Outil</div>
+    <h2>Le mélangeur</h2>
+    <p>Deux couleurs, quatre façons de les mélanger. La ligne sRGB montre le mélange « naïf » des logiciels : il passe souvent par une zone terne. OKLab garde la luminosité ; le passage par la roue des teintes (OKLCH, chemin long) fait apparaître des couleurs intermédiaires inattendues. En dessous, les modes de fusion de calques, sur fond clair puis sur fond sombre.</p>
+    <div class="lab-ctl">
+      <label>Couleur A <input type="color" id="ca" value="#D97757"></label>
+      <label>Couleur B <input type="color" id="cb" value="#5B7CE0"></label>
+      <button type="button" id="swap">Inverser</button>
+      <button type="button" id="rand">Couple au hasard</button>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="blends" id="blends"></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">Polices : toutes sur Google Fonts, sous licence libre (OFL). Couleurs : valeurs de départ, à éprouver ensuite pour le contraste et le daltonisme.</div></footer>
+
+<script>
+const D = [
+ {id:"argile", n:"Argile & Ivoire", dot:"#D97757",
+  idea:"Chaleur éditoriale : un papier ivoire, une argile cuite, de l'olive et une encre presque noire. Des formes découpées à la main qui respirent lentement. Sérieux sans être froid.",
+  bg:"#F0EDE4", surf:"#FAF8F3", ink:"#1F1E1B", dim:"#6E695E", c1:"#D97757", on1:"#1F1E1B", grain:.22,
+  fd:'"Fraunces",serif', fdw:400, fdls:"-.035em", fs:'"Fraunces",serif', fsst:"italic", fb:'"Instrument Sans",sans-serif', fm:'"JetBrains Mono",monospace',
+  fonts:["Fraunces — titres","Instrument Sans — texte","JetBrains Mono — détails"],
+  colors:[["Ivoire","#F0EDE4","fond"],["Argile","#D97757","accent"],["Kraft","#D4A27F","soutien"],["Olive","#7D8B5F","calme"],["Ciel pâle","#B9C9D9","respiration"],["Encre","#1F1E1B","texte"]],
+  mixes:[[1,3],[1,4],[2,5]],
+  fx:`<div class="fx-argile"><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><svg viewBox="0 0 300 40" fill="none" aria-hidden="true"><path d="M4 26c40-14 80 8 120-4s80-18 120-2 40 8 52 2" stroke="#1F1E1B" stroke-width="3" stroke-linecap="round"/></svg></div>`,
+  fxl:"Formes organiques en fusion « produit » + grain papier",
+  rules:["L'argile ne couvre jamais plus de 10 % d'un écran","Les formes sont tracées à la main, jamais parfaites","Titres en Fraunces maigre, grands, serrés"],
+  no:["Pas de dégradé brillant, pas d'ombre portée dure"]},
+ {id:"riso", n:"Surimpression", dot:"#FF48B0",
+  idea:"L'esthétique de l'impression risographe : trois encres pures (rose fluo, bleu, jaune) qui se superposent et créent d'elles-mêmes leurs mélanges, avec un léger décalage de calage et une trame visible.",
+  bg:"#F6F1E7", surf:"#FFFDF8", ink:"#16151A", dim:"#5F5A66", c1:"#FF48B0", on1:"#16151A", grain:.3,
+  fd:'"Syne",sans-serif', fdw:800, fdls:"-.04em", fs:'"DM Serif Display",serif', fsst:"italic", fb:'"Space Grotesk",sans-serif', fm:'"IBM Plex Mono",monospace',
+  fonts:["Syne ExtraBold — titres","DM Serif Display — accroches","Space Grotesk — texte"],
+  colors:[["Papier","#F6F1E7","fond"],["Rose fluo","#FF48B0","encre 1"],["Bleu","#0078BF","encre 2"],["Jaune","#FFE800","encre 3"],["Violet (1+2)","#5A2E8C","mélange"],["Noir","#16151A","texte"]],
+  mixes:[[1,2],[2,3],[1,3]],
+  fx:`<div class="fx-riso"><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="ht"></i></div><div class="misreg">Hors<br>calage</div>`,
+  fxl:"Fusion « multiplier » : les encres font leurs propres mélanges",
+  rules:["Trois encres maximum par écran","Les mélanges naissent de la superposition, jamais d'une 4e couleur","Décalage de 2 à 3 px, pas plus"],
+  no:["Pas de noir pur en aplat large"]},
+ {id:"aube", n:"Aube chromatique", dot:"#C9A7FF",
+  idea:"Un ciel au lever du jour : des nappes de pêche, de lilas, de menthe et de rose qui dérivent lentement les unes dans les autres. Par-dessus, du verre dépoli et une typographie très douce.",
+  bg:"#FBEFE6", surf:"#FFF8F2", ink:"#2A1E3A", dim:"#6E5F78", c1:"#8B5CF6", on1:"#FFFFFF", grain:.12,
+  fd:'"Bricolage Grotesque",sans-serif', fdw:800, fdls:"-.04em", fs:'"Newsreader",serif', fsst:"italic", fb:'"Bricolage Grotesque",sans-serif', fm:'"JetBrains Mono",monospace',
+  fonts:["Bricolage Grotesque — titres et texte","Newsreader italique — voix","JetBrains Mono — détails"],
+  colors:[["Coquille","#FBEFE6","fond"],["Pêche","#FFB38A","nappe"],["Lilas","#C9A7FF","nappe"],["Menthe","#7FD6C8","nappe"],["Rose","#FF8FB1","nappe"],["Prune","#2A1E3A","texte"]],
+  mixes:[[1,2],[2,3],[3,4]],
+  fx:`<div class="fx-aube"></div><div class="glass"><b>Lumière lente</b><span>Les couleurs ne se touchent pas : elles se fondent.</span></div>`,
+  fxl:"Dégradé maillé animé + verre dépoli",
+  rules:["Le texte ne se pose jamais sur le dégradé nu : toujours sur verre","Mouvement de 12 à 20 s, presque imperceptible","Quatre nappes au plus"],
+  no:["Pas de violet électrique, pas de néon"]},
+ {id:"phos", n:"Phosphore", dot:"#C6FF3D",
+  idea:"La nuit d'un écran ancien réinventée : un indigo très profond, un vert phosphore qui brille, un ultraviolet et un magenta qui tournent en halo. Pour une entrée spectaculaire.",
+  bg:"#0B0A16", surf:"#14122A", ink:"#EDEBFF", dim:"#9A96C2", c1:"#C6FF3D", on1:"#0B0A16", grain:0,
+  fd:'"Unbounded",sans-serif', fdw:900, fdls:"-.03em", fs:'"Unbounded",sans-serif', fsst:"normal", fb:'"IBM Plex Mono",monospace', fm:'"IBM Plex Mono",monospace',
+  fonts:["Unbounded Black — titres","IBM Plex Mono — texte et détails"],
+  colors:[["Nuit","#0B0A16","fond"],["Phosphore","#C6FF3D","accent"],["Ultraviolet","#6E4BFF","halo"],["Magenta","#FF3DCB","halo"],["Brume","#9A96C2","secondaire"],["Lait","#EDEBFF","texte"]],
+  mixes:[[1,2],[2,3],[3,1]],
+  fx:`<div class="fx-phos"><i class="ring"></i></div><div class="glow">EN<br>LIGNE</div>`,
+  fxl:"Halo conique flouté + lignes de balayage + lueur",
+  rules:["Le phosphore est réservé à une seule chose par écran","La lueur sur les titres seulement","Texte courant en mono, jamais en lueur"],
+  no:["Pas de fond noir pur : toujours l'indigo"]},
+ {id:"pig", n:"Pigments", dot:"#C8963E",
+  idea:"Le carnet d'aquarelle : des pigments minéraux (indigo, ocre, garance) posés en lavis qui débordent et se superposent. Une serif classique en italique pour la voix.",
+  bg:"#F2EDE1", surf:"#FBF8F1", ink:"#1E1C18", dim:"#6A6457", c1:"#2F4B7C", on1:"#FBF8F1", grain:.28,
+  fd:'"Cormorant Garamond",serif', fdw:600, fdls:"-.02em", fs:'"Cormorant Garamond",serif', fsst:"italic", fb:'"Work Sans",sans-serif', fm:'"IBM Plex Mono",monospace',
+  fonts:["Cormorant Garamond — titres","Work Sans — texte","IBM Plex Mono — détails"],
+  colors:[["Vélin","#F2EDE1","fond"],["Indigo","#2F4B7C","pigment"],["Ocre","#C8963E","pigment"],["Garance","#A33B3B","pigment"],["Sauge","#9DAA8C","lavis"],["Sépia","#1E1C18","texte"]],
+  mixes:[[1,2],[2,3],[1,4]],
+  fx:`<div class="fx-pig"><i class="p p1"></i><i class="p p2"></i><i class="p p3"></i></div><div class="t">lavis</div>`,
+  fxl:"Bords déformés par bruit fractal (filtre SVG) + multiplier",
+  rules:["Les bords ne sont jamais nets","Les pigments se superposent, ne se juxtaposent pas","Italique pour la voix, romain pour l'information"],
+  no:["Pas de couleur saturée hors des trois pigments"]},
+ {id:"bau", n:"Géométrie primaire", dot:"#1F4FD8",
+  idea:"Trois formes, trois primaires, et leurs intersections qui inventent le vert, l'orange et le violet. Une affiche moderniste, nette et joueuse, pour un portfolio qui assume sa construction.",
+  bg:"#EFE9DD", surf:"#F8F4EC", ink:"#111111", dim:"#5E5A52", c1:"#E8442E", on1:"#FFFFFF", grain:.18,
+  fd:'"Archivo Black",sans-serif', fdw:400, fdls:"-.04em", fs:'"Syne",sans-serif', fsst:"normal", fb:'"Space Grotesk",sans-serif', fm:'"JetBrains Mono",monospace',
+  fonts:["Archivo Black — titres","Syne — accroches","Space Grotesk — texte"],
+  colors:[["Crème","#EFE9DD","fond"],["Bleu","#1F4FD8","primaire"],["Jaune","#F2C230","primaire"],["Rouge","#E8442E","primaire"],["Vert (B+J)","#2E7D4F","mélange"],["Noir","#111111","texte"]],
+  mixes:[[1,2],[2,3],[3,1]],
+  fx:`<div class="fx-bau"><i class="sq"></i><i class="ci"></i><i class="tr"></i></div><div class="w">Forme<br>suit<br>fonction</div>`,
+  fxl:"Formes primaires en « multiplier » : les intersections font les secondaires",
+  rules:["Carré, cercle, triangle : rien d'autre","Grille stricte, angles droits partout ailleurs","Les couleurs secondaires n'existent qu'en intersection"],
+  no:["Pas d'arrondis sur les boutons"]}
+];
+
+function lum(h){const n=parseInt(h.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;return .2126*r+.7152*g+.0722*b}
+const steps=(a,b,space,n=9)=>Array.from({length:n},(_,i)=>`color-mix(in ${space}, ${a} ${100-Math.round(i*100/(n-1))}%, ${b})`);
+const dirs=document.getElementById('dirs'), toc=document.getElementById('toc');
+
+D.forEach((d,k)=>{
+  toc.insertAdjacentHTML('beforeend',`<a href="#${d.id}" style="--dot:${d.dot}"><i></i>${d.n}</a>`);
+  const sw=d.colors.map(([n,h,r])=>`<div style="background:${h};color:${lum(h)<.45?'#fff':'#111'}"><b>${n}</b>${h}<br>${r}</div>`).join('');
+  const first=d.mixes[0];
+  const mx=d.mixes.map(([i,j])=>{const a=d.colors[i],b=d.colors[j];
+    return `<div class="mix"><span>${a[0]} → ${b[0]}<br>OKLCH</span><div class="bar">${steps(a[1],b[1],'oklch').map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>`}).join('')
+   +`<div class="mix"><span>même couple<br>en continu</span><div class="smooth" style="background:linear-gradient(90deg in oklch, ${d.colors[first[0]][1]}, ${d.colors[first[1]][1]})"></div></div>`;
+  dirs.insertAdjacentHTML('beforeend',`
+  <section class="dir" id="${d.id}" style="${`--bg:${d.bg};--surf:${d.surf};--ink:${d.ink};--dim:${d.dim};--c1:${d.c1};--on1:${d.on1};--grain-o:${d.grain};--fd:${d.fd};--fd-w:${d.fdw};--fd-ls:${d.fdls};--fs:${d.fs};--fs-st:${d.fsst};--fb:${d.fb};--fm:${d.fm};${d.id==='bau'?'--r:0px;--btn-r:0px;':''}${d.id==='phos'?'--fxl:#9A96C2;':''}`.replace(/"/g,"'")}">
+   <div class="wrap">
+    <div class="dir-head"><div class="num">0${k+1}</div><h2>${d.n}</h2><p>${d.idea}</p></div>
+    <div class="grid">
+     <div class="card span-7"><h3>Palette et mélanges</h3><div class="sw">${sw}</div><div class="mixes">${mx}</div></div>
+     <div class="card span-5 fx">${d.fx}<div class="fx-label">${d.fxl}</div></div>
+     <div class="card span-8 spec"><h3>Typographie</h3>
+       <p class="big">Je construis le logiciel</p>
+       <p class="sub">et je montre ici, pas à pas, comment il fonctionne.</p>
+       <p class="body">Chaque projet commence par un besoin réel. Voici les choix, les schémas, les essais ratés et ce qui marche aujourd'hui : « l'œuvre », « déjà vu », 2026 — 1 234 567 €.</p>
+       <span class="code">const projet = await construire(besoin);</span>
+       <div class="names">${d.fonts.map(f=>`<span>${f}</span>`).join('')}</div></div>
+     <div class="card span-4 use"><span class="tag">● Projet 03</span><div><h4>Gestion de stock</h4><p>Une application qui suit chaque article, de l'arrivée à la vente.</p></div><div class="btns"><button class="btn acc">Voir le projet</button><button class="btn ghost">Écrire</button></div></div>
+     <div class="card span-12"><h3>Règles</h3><ul class="rules">${d.rules.map(r=>`<li>${r}</li>`).join('')}${d.no.map(r=>`<li class="no">${r}</li>`).join('')}</ul></div>
+    </div>
+   </div>
+  </section>`);
+});
+toc.insertAdjacentHTML('beforeend',`<a href="#melangeur" style="--dot:conic-gradient(#D97757,#5B7CE0,#C6FF3D,#D97757)"><i></i>Mélangeur</a>`);
+
+/* mélangeur */
+const ca=document.getElementById('ca'), cb=document.getElementById('cb'), rows=document.getElementById('rows'), blends=document.getElementById('blends');
+function draw(){
+  const a=ca.value,b=cb.value;
+  const sp=[["sRGB (naïf)","srgb"],["OKLab","oklab"],["OKLCH (court)","oklch shorter hue"],["OKLCH (long)","oklch longer hue"]];
+  rows.innerHTML=sp.map(([l,s])=>`<div class="row"><span class="lbl">${l}</span><div class="steps">${steps(a,b,s,11).map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>`).join('');
+  const modes=["normal","multiply","screen","overlay","color-burn","difference","hue","luminosity"];
+  blends.innerHTML=["","dark"].map(t=>modes.map(m=>`<div class="blend ${t}"><i style="background:${a}"></i><i style="background:${b};mix-blend-mode:${m}"></i><small>${m}${t?' · sombre':''}</small></div>`).join('')).join('');
+}
+ca.oninput=cb.oninput=draw;
+document.getElementById('swap').onclick=()=>{[ca.value,cb.value]=[cb.value,ca.value];draw()};
+document.getElementById('rand').onclick=()=>{const all=D.flatMap(d=>d.colors.slice(1,5).map(c=>c[1].toLowerCase()));ca.value=all[Math.random()*all.length|0];do{cb.value=all[Math.random()*all.length|0]}while(cb.value===ca.value);draw()};
+draw();
+</script>
+</body>
+</html>

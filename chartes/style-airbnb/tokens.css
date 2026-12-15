@@ -1,0 +1,329 @@
+/* ============================================================
+   STYLE AIRBNB — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Blanc et gris partout ; un seul rouge, réservé à l'action principale.
+   Le bouton principal porte un dégradé radial qui suit la souris
+   (--mx et --my, position du pointeur en %, écrites par le JS).
+   ============================================================ */
+
+:root {
+  /* --- Rouge de marque et dégradé du bouton principal --- */
+  --ab-rausch: #ff385c;
+  --ab-grad-1: #ff385c;
+  --ab-grad-2: #e61e4d;
+  --ab-grad-3: #e31c5f;
+  --ab-grad-4: #d70466;
+  --ab-grad-5: #bd1e59;
+  --ab-cta-gradient: radial-gradient(circle at center,
+    var(--ab-grad-1) 0%, var(--ab-grad-2) 27.5%, var(--ab-grad-3) 40%,
+    var(--ab-grad-4) 57.5%, var(--ab-grad-5) 75%, var(--ab-grad-5) 100%);
+
+  /* --- Blancs et gris --- */
+  --ab-ink: #222222;
+  --ab-ink-2: #6a6a6a;        /* ≈ secondaire, 5,4:1 sur blanc */
+  --ab-line: #dddddd;
+  --ab-line-strong: #b0b0b0;  /* ≈ contour des champs */
+  --ab-bg: #ffffff;
+  --ab-bg-soft: #f7f7f7;
+  --ab-bg-hover: #ebebeb;     /* ≈ survol des segments */
+  --ab-black: #222222;        /* boutons secondaires */
+
+  /* --- Typographie (Airbnb Cereal payante → Nunito Sans) --- */
+  --ab-font: "Nunito Sans", "Airbnb Cereal VF", Circular, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --ab-h1: clamp(24px, 3vw, 32px);
+  --ab-h2: 22px;
+  --ab-body: 16px;
+  --ab-small: 14px;
+  --ab-tiny: 12px;
+
+  /* --- Formes et ombres douces --- */
+  --ab-radius-card: 12px;
+  --ab-radius-btn: 8px;
+  --ab-radius-pill: 999px;
+  --ab-shadow-search: 0 3px 12px rgba(0, 0, 0, 0.1);        /* ≈ */
+  --ab-shadow-search-hover: 0 6px 20px rgba(0, 0, 0, 0.16); /* ≈ */
+  --ab-shadow-card: 0 6px 16px rgba(0, 0, 0, 0.12);         /* ≈ carte de réservation */
+  --ab-shadow-menu: 0 2px 16px rgba(0, 0, 0, 0.12);
+
+  /* --- Mouvement --- */
+  --ab-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ab-dur: 0.2s;
+}
+
+/* --- Base (à poser sur <body>) --- */
+.ab {
+  margin: 0;
+  background: var(--ab-bg);
+  color: var(--ab-ink);
+  font-family: var(--ab-font);
+  font-size: var(--ab-body);
+  font-weight: 400;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.ab) :is(h1, h2, h3) { margin: 0; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+:where(.ab) a { color: inherit; }
+.ab :focus-visible { outline: 2px solid var(--ab-ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ab-bg); }
+
+/* --- Bouton principal : dégradé radial qui suit la souris --- */
+.ab-cta {
+  --mx: 50;
+  --my: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--ab-radius-btn);
+  background-color: var(--ab-rausch);
+  background-image: var(--ab-cta-gradient);
+  background-size: 200% 200%;
+  background-position: calc((100 - var(--mx)) * 1%) calc((100 - var(--my)) * 1%);
+  color: #ffffff;
+  font-family: var(--ab-font);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s var(--ab-ease);
+}
+.ab-cta:active { transform: scale(0.96); }
+.ab-cta--round { flex: none; width: 48px; height: 48px; padding: 0; border-radius: 50%; }
+.ab-cta--block { width: 100%; }
+
+/* --- Boutons secondaires : noir plein ou contour --- */
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid var(--ab-black);
+  border-radius: var(--ab-radius-btn);
+  background: var(--ab-black);
+  color: #ffffff;
+  font-family: var(--ab-font);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ab-dur) var(--ab-ease), transform 0.1s var(--ab-ease);
+}
+.ab-btn:hover { background: #000000; }
+.ab-btn:active { transform: scale(0.96); }
+.ab-btn--outline { background: var(--ab-bg); color: var(--ab-ink); }
+.ab-btn--outline:hover { background: var(--ab-bg-soft); }
+
+/* --- Barre de recherche pilule en segments --- */
+.ab-search {
+  display: flex;
+  align-items: center;
+  max-width: 850px;
+  margin-inline: auto;
+  padding: 8px 8px 8px 0;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius-pill);
+  background: var(--ab-bg);
+  box-shadow: var(--ab-shadow-search);
+  transition: box-shadow var(--ab-dur) var(--ab-ease), background-color var(--ab-dur) var(--ab-ease);
+}
+.ab-search:hover { box-shadow: var(--ab-shadow-search-hover); }
+.ab-search:has(.ab-search__seg:focus-within) { background: var(--ab-bg-hover); }
+.ab-search__seg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  padding: 10px 24px;
+  border-radius: var(--ab-radius-pill);
+  cursor: pointer;
+  transition: background-color var(--ab-dur) var(--ab-ease), box-shadow var(--ab-dur) var(--ab-ease);
+}
+.ab-search__seg:hover { background: var(--ab-bg-hover); }
+.ab-search__seg + .ab-search__seg::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 32px;
+  margin-top: -16px;
+  border-left: 1px solid var(--ab-line);
+  transition: opacity var(--ab-dur);
+}
+.ab-search__seg:hover::before,
+.ab-search__seg:hover + .ab-search__seg::before,
+.ab-search__seg:focus-within::before,
+.ab-search__seg:focus-within + .ab-search__seg::before { opacity: 0; }
+.ab-search__seg:focus-within { background: var(--ab-bg); box-shadow: var(--ab-shadow-card); }
+.ab-search__seg:has(:focus-visible) { outline: 2px solid var(--ab-ink); outline-offset: -2px; }
+.ab-search__label { font-size: var(--ab-tiny); font-weight: 800; }
+.ab-search__seg input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  font: inherit;
+  font-size: var(--ab-small);
+  text-overflow: ellipsis;
+}
+.ab-search__seg input::placeholder { color: var(--ab-ink-2); opacity: 1; }
+.ab .ab-search__seg input:focus { outline: none; box-shadow: none; }
+
+/* --- Menu du compte (details/summary, sans JS) --- */
+.ab-menu { position: relative; }
+.ab-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 5px 5px 12px;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius-pill);
+  list-style: none;
+  cursor: pointer;
+  transition: box-shadow var(--ab-dur) var(--ab-ease);
+}
+.ab-menu > summary::-webkit-details-marker { display: none; }
+.ab-menu > summary:hover,
+.ab-menu[open] > summary { box-shadow: var(--ab-shadow-search); }
+.ab-menu__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ab-ink-2); color: #ffffff; }
+.ab-menu__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  min-width: 220px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--ab-bg);
+  border-radius: var(--ab-radius-card);
+  box-shadow: var(--ab-shadow-menu);
+  animation: ab-fade-up var(--ab-dur) var(--ab-ease) both;
+}
+.ab-menu__panel a { display: block; padding: 12px 16px; font-size: 15px; text-decoration: none; }
+.ab-menu__panel a:hover { background: var(--ab-bg-soft); }
+
+/* --- Carte d'annonce : sans cadre, image arrondie, cœur en surimpression --- */
+.ab-card { position: relative; display: grid; gap: 12px; }
+.ab-card__media { position: relative; aspect-ratio: 20 / 19; overflow: hidden; border-radius: var(--ab-radius-card); background: var(--ab-bg-soft); }
+.ab-card__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ab-card__title { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+.ab-card__rating { flex: none; font-size: 15px; }
+.ab-card__meta { margin: 0; color: var(--ab-ink-2); font-size: 15px; line-height: 1.35; }
+.ab-card__price { margin: 6px 0 0; font-size: 15px; }
+.ab-card__price b { font-weight: 700; }
+.ab-card__link { text-decoration: none; }
+.ab-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--ab-radius-card); }
+.ab .ab-card__link:focus-visible { outline: none; box-shadow: none; }
+.ab-card__link:focus-visible::after { outline: 2px solid var(--ab-ink); outline-offset: 6px; }
+
+/* --- Pastille sur l'image --- */
+.ab-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  border-radius: var(--ab-radius-pill);
+  background: var(--ab-bg);
+  color: var(--ab-ink);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Cœur : gris translucide, rouge une fois enregistré --- */
+.ab-heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--ab-dur) var(--ab-ease);
+}
+.ab-heart:hover { transform: scale(1.08); }
+.ab-heart:active { transform: scale(0.92); }
+.ab-heart svg {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  fill: rgba(0, 0, 0, 0.5);
+  stroke: #ffffff;
+  stroke-width: 2;
+  transition: fill var(--ab-dur) var(--ab-ease);
+}
+.ab-heart[aria-pressed="true"] svg { fill: var(--ab-rausch); animation: ab-heart-pop 0.35s var(--ab-ease); }
+
+/* --- Carte de réservation ombrée et collante --- */
+.ab-booking {
+  padding: 24px;
+  border: 1px solid var(--ab-line);
+  border-radius: var(--ab-radius-card);
+  background: var(--ab-bg);
+  box-shadow: var(--ab-shadow-card);
+}
+.ab-booking--sticky { position: sticky; top: 24px; }
+
+/* --- Champs en grille bordée (Arrivée | Départ / Voyageurs) --- */
+.ab-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border: 1px solid var(--ab-line-strong);
+  border-radius: var(--ab-radius-btn);
+}
+.ab-field { position: relative; display: grid; gap: 2px; min-width: 0; padding: 10px 12px; border-radius: var(--ab-radius-btn); }
+.ab-field + .ab-field { border-left: 1px solid var(--ab-line-strong); }
+.ab-field--full { grid-column: 1 / -1; border-top: 1px solid var(--ab-line-strong); }
+.ab-field + .ab-field--full { border-left: 0; }
+.ab-field__label { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.ab-field input,
+.ab-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ab-ink);
+  font: inherit;
+  font-size: var(--ab-small);
+}
+.ab .ab-field input:focus-visible,
+.ab .ab-field select:focus-visible { outline: none; box-shadow: none; }
+.ab-field:focus-within { outline: 2px solid var(--ab-ink); outline-offset: -1px; z-index: 1; }
+
+/* --- Keyframes --- */
+@keyframes ab-heart-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes ab-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Mouvement réduit --- */
+@media (prefers-reduced-motion: reduce) {
+  .ab *, .ab *::before, .ab *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,244 @@
+/* ============================================================
+   STYLE LINEAR — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Fond presque noir, une seule lumière indigo (halo, bordures d'un pixel
+   qui s'allument, projecteur qui suit la souris), titres en dégradé
+   blanc → gris, Inter serré. Préfixe : ln. Classe de base : .ln sur <body>.
+   ============================================================ */
+
+:root {
+  /* --- Couleurs : du noir, des gris, une seule lumière --- */
+  --ln-bg: #08090a;                       /* fond ≈ */
+  --ln-bg-2: #0f1011;                     /* surfaces : cartes, fenêtres ≈ */
+  --ln-bg-3: #141516;                     /* surfaces au survol, champs ≈ */
+  --ln-line: rgba(255, 255, 255, 0.08);   /* filets */
+  --ln-line-2: rgba(255, 255, 255, 0.14); /* filets appuyés */
+  --ln-text: #f7f8f8;                     /* titres, texte fort ≈ */
+  --ln-text-2: #8a8f98;                   /* texte courant et d'interface ≈ (6:1) */
+  --ln-text-3: #62666d;                   /* icônes, détails : jamais pour lire (3,4:1) ≈ */
+  --ln-accent: #5e6ad2;                   /* LA lumière indigo */
+  --ln-accent-2: #7170ff;                 /* indigo vif, liserés ≈ */
+  --ln-glow: rgba(94, 106, 210, 0.28);    /* halo : jamais plus de 30 % */
+  --ln-spot: rgba(124, 134, 230, 0.9);    /* bordure allumée sous le curseur ≈ */
+  --ln-spot-halo: rgba(94, 106, 210, 0.16); /* second halo, sous le pointeur */
+
+  /* Pastilles d'état : seules couleurs permises en plus de l'indigo */
+  --ln-todo: #8a8f98;      /* à faire : contour gris */
+  --ln-progress: #f2c94c;  /* en cours */
+  --ln-review: #4cb782;    /* en revue */
+  --ln-done: #5e6ad2;      /* terminé */
+
+  /* --- Typographie --- */
+  --ln-font: "Inter", "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ln-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+  --ln-h1: clamp(40px, 6.6vw, 76px);
+  --ln-h2: clamp(30px, 4.4vw, 52px);
+  --ln-track: -0.03em;     /* ≈ */
+  --ln-weight-title: 550;  /* entre 500 et 600 */
+  --ln-ui: 14px;           /* texte d'interface : 13 à 15 px */
+
+  /* --- Formes --- */
+  --ln-radius: 8px;
+  --ln-radius-card: 12px;
+  --ln-radius-window: 12px;
+  --ln-page: 1200px;
+  --ln-tilt: 20deg;        /* inclinaison de la capture ≈ */
+
+  /* --- Mouvement --- */
+  --ln-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ln-dur: 0.16s;         /* survols */
+  --ln-dur-2: 0.25s;       /* halos, panneaux */
+  --ln-dur-reveal: 0.7s;   /* apparitions : fondu + 8 px */
+}
+
+/* --- Base --- */
+.ln {
+  margin: 0;
+  background: var(--ln-bg);
+  color: var(--ln-text-2);
+  font: 400 16px/1.6 var(--ln-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.ln *, .ln *::before, .ln *::after { box-sizing: border-box; }
+.ln :where(h1, h2, h3) { margin: 0; color: var(--ln-text); font-weight: 600; letter-spacing: var(--ln-track); line-height: 1.1; }
+.ln :where(p) { margin: 0; }
+.ln :where(a) { color: inherit; text-decoration: none; }
+.ln ::selection { background: rgba(94, 106, 210, 0.45); color: #fff; }
+.ln-link { color: var(--ln-text-2); transition: color var(--ln-dur) var(--ln-ease); }
+.ln-link:hover { color: var(--ln-text); }
+
+/* --- Titre éclairé d'en haut : blanc → blanc 45 % --- */
+.ln-title {
+  font-weight: var(--ln-weight-title);
+  letter-spacing: var(--ln-track);
+  line-height: 1.06;
+  background: linear-gradient(180deg, var(--ln-text) 30%, rgba(247, 248, 248, 0.45));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;  /* garde les jambages (g, p) dans la zone peinte */
+}
+
+/* --- Halo indigo en haut de page ---
+   À poser comme premier enfant d'une section en position:relative + isolation:isolate. */
+.ln-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(900px, 120vh);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 0%, var(--ln-glow), transparent 70%),
+    radial-gradient(ellipse 28% 34% at 50% 0%, rgba(113, 112, 255, 0.12), transparent 70%);
+}
+
+/* --- Carte à projecteur ---
+   Le JS pose --x / --y (position du pointeur dans la carte, en px).
+   ::before = bordure d'un pixel qui s'allume, ::after = halo sous le pointeur. */
+.ln-card {
+  --x: -999px;
+  --y: -999px;
+  position: relative;
+  isolation: isolate;
+  padding: 24px;
+  border-radius: var(--ln-radius-card);
+  background: var(--ln-bg-2);
+  transition: background-color var(--ln-dur-2) var(--ln-ease);
+}
+.ln-card:hover { background: var(--ln-bg-3); }
+.ln-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--x) var(--y), var(--ln-spot), var(--ln-line) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.ln-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--x) var(--y), var(--ln-spot-halo), transparent 70%);
+}
+
+/* --- Boutons --- */
+.ln-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--ln-radius);
+  background: var(--ln-text);
+  color: var(--ln-bg);
+  font: 500 var(--ln-ui)/1 var(--ln-font);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ln-dur) var(--ln-ease), box-shadow var(--ln-dur) var(--ln-ease);
+}
+.ln-btn:hover { background: #fff; box-shadow: 0 0 24px -4px rgba(255, 255, 255, 0.35); }
+.ln-btn--accent { background: var(--ln-accent); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.ln-btn--accent:hover {
+  background: var(--ln-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px var(--ln-accent-2), 0 8px 28px -6px var(--ln-glow);
+}
+.ln-btn--ghost { background: var(--ln-bg-3); color: var(--ln-text); box-shadow: inset 0 0 0 1px var(--ln-line-2); }
+.ln-btn--ghost:hover { background: #1c1d1f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.ln-btn--sm { height: 32px; padding: 0 12px; font-size: 13px; }
+
+/* --- Pastille d'annonce et touche clavier --- */
+.ln-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--ln-line-2);
+  color: var(--ln-text-2);
+  font-size: 13px;
+  transition: color var(--ln-dur) var(--ln-ease), box-shadow var(--ln-dur) var(--ln-ease);
+}
+.ln-badge:hover { color: var(--ln-text); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.ln-kbd {
+  display: inline-block;
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--ln-bg-3);
+  box-shadow: inset 0 0 0 1px var(--ln-line-2);
+  color: var(--ln-text);
+  font: 500 12px/1.4 var(--ln-mono);
+  text-align: center;
+}
+
+/* --- Capture d'interface en perspective : reflet en haut, fondu vers le noir en bas --- */
+.ln-window { position: relative; perspective: 2000px; }
+.ln-window::before {   /* lueur indigo derrière la fenêtre */
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: -6%;
+  height: 70%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--ln-glow), transparent);
+  filter: blur(24px);
+}
+.ln-window__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--ln-line-2);
+  border-radius: var(--ln-radius-window);
+  background: var(--ln-bg-2);
+  transform: rotateX(var(--ln-tilt));
+  transform-origin: 50% 100%;   /* le bas reste à sa largeur : aucun débordement */
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 94%);
+  mask-image: linear-gradient(#000 40%, transparent 94%);
+}
+.ln-window__frame::before {     /* reflet en haut */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 35%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.06), transparent);
+}
+
+/* --- Apparitions : fondu + 8 px ---
+   .ln-fade-up : au chargement, sans JS. .ln-reveal : au défilement, seulement si html.js. */
+@keyframes ln-fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ln-fade-up { animation: ln-fade-up var(--ln-dur-reveal) var(--ln-ease) both; animation-delay: var(--ln-delay, 0s); }
+html.js .ln-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--ln-dur-reveal) var(--ln-ease), transform var(--ln-dur-reveal) var(--ln-ease);
+  transition-delay: var(--ln-delay, 0s);
+}
+html.js .ln-reveal.is-in { opacity: 1; transform: none; }
+
+/* --- Focus clavier --- */
+.ln :focus-visible { outline: 2px solid var(--ln-accent-2); outline-offset: 2px; }
+
+/* --- Mouvement réduit --- */
+@media (prefers-reduced-motion: reduce) {
+  .ln *, .ln *::before, .ln *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js .ln-reveal { opacity: 1; transform: none; }
+}

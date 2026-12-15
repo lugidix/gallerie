@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas des mélanges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Serif+Display&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Geist:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital@0;1&family=Nunito:wght@700;800;900&family=Poppins:wght@500;600&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&family=Unbounded:wght@700;900&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --page:#F4F1EA;--ink:#1B1A17;--dim:#6B675E;--line:#D9D3C6;--card:#FBF9F4;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#121110;--ink:#EDE8DE;--dim:#A39E93;--line:#2E2C28;--card:#1A1917}}
+:root[data-theme="dark"]{--page:#121110;--ink:#EDE8DE;--dim:#A39E93;--line:#2E2C28;--card:#1A1917}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.mono{font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #D97757;outline-offset:3px}
+
+/* en-tête */
+.top{padding:clamp(48px,8vw,110px) 0 36px;border-bottom:1px solid var(--line)}
+.top .back{display:inline-block;margin-bottom:18px;text-decoration:none;color:var(--dim)}
+.top .back:hover{color:var(--ink)}
+.top h1{font:400 clamp(48px,9vw,128px)/.9 "Fraunces",serif;letter-spacing:-.04em;margin:12px 0 22px}
+.top h1 em{font-style:italic;background:linear-gradient(90deg in oklch longer hue,#D97757,#5B7CE0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:66ch;color:var(--dim);font-size:17px;margin:0 0 14px}
+.warn{max-width:66ch;font-size:13px;color:var(--dim);border-left:2px solid #D97757;padding-left:12px;margin:0}
+.fam-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:30px}
+.fam-nav a{text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px;transition:border-color .2s}
+.fam-nav a:hover{border-color:var(--ink)}
+.fam-nav b{font:600 14px/1.2 "Instrument Sans"}
+.fam-nav span{font-size:12px;color:var(--dim)}
+
+/* familles */
+.fam{padding:clamp(48px,7vw,96px) 0;border-bottom:1px solid var(--line)}
+.fam-head{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:end;margin-bottom:34px}
+.fam-head .n{font:400 clamp(64px,9vw,128px)/.78 "Fraunces",serif;letter-spacing:-.05em;color:var(--dim)}
+.fam-head h2{margin:0;font:400 clamp(32px,4.6vw,58px)/1 "Fraunces",serif;letter-spacing:-.03em}
+.fam-head p{grid-column:2;margin:8px 0 0;max-width:64ch;color:var(--dim);font-size:16px}
+.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.site{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.demo{position:relative;min-height:320px;overflow:hidden;isolation:isolate;display:grid;place-items:center}
+.body{padding:22px 24px 24px;display:grid;gap:14px}
+.body h3{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font:600 22px/1.15 "Instrument Sans";letter-spacing:-.01em}
+.body h3 small{font:500 11px/1.3 "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.body p{margin:0;color:var(--dim)}
+.recette{margin:0;padding:0;list-style:none;counter-reset:r;display:grid;gap:6px;font-size:14px}
+.recette li{counter-increment:r;position:relative;padding-left:30px}
+.recette li::before{content:counter(r);position:absolute;left:0;top:1px;font:500 11px/20px "JetBrains Mono";width:20px;height:20px;border-radius:50%;border:1px solid var(--line);text-align:center}
+code{font:400 .88em "JetBrains Mono",monospace;background:color-mix(in oklch,var(--line) 55%,transparent);padding:1px 5px;border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 11px/1 "JetBrains Mono";border:1px solid var(--line);border-radius:99px;padding:4px 9px 4px 4px}
+.chip i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+.take{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13.5px}
+.take div{border-radius:12px;padding:10px 12px;background:color-mix(in oklch,var(--page) 60%,var(--card))}
+.take b{display:block;font:500 10.5px/1.3 "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.take .yes b{color:#5E8C4A}.take .no b{color:#C0533A}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font:500 11px/1.4 "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+pre{margin:10px 0 0;overflow:auto;background:#141413;color:#E8E4DA;border-radius:12px;padding:14px;font:400 12px/1.6 "JetBrains Mono"}
+.ctl{position:absolute;right:12px;top:12px;z-index:9;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ctl button,.ctl label{font:500 11px/1 "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:99px;border:1px solid rgb(0 0 0/.15);background:rgb(255 255 255/.8);color:#1B1A17;backdrop-filter:blur(6px);display:flex;align-items:center;gap:6px}
+.ctl button[aria-pressed="true"]{background:#1B1A17;color:#fff}
+.hint{position:absolute;left:12px;bottom:10px;z-index:9;font:500 10.5px/1.3 "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+
+/* ===== 1 Stripe ===== */
+.d-stripe{background:#fff;color:#0A2540}
+.d-stripe .band{position:absolute;left:-10%;right:-10%;top:-30%;height:95%;transform:skewY(-12deg);transform-origin:0 0;overflow:hidden}
+.d-stripe canvas{position:absolute;inset:0;width:100%;height:100%;transform:skewY(12deg) scale(1.3);display:block}
+.d-stripe .t{position:absolute;left:26px;bottom:44px;z-index:3;font:700 clamp(26px,3.4vw,40px)/1 Inter,sans-serif;letter-spacing:-.04em;max-width:15ch}
+.d-stripe .t span{display:block;font:500 14px/1.4 Inter;letter-spacing:0;color:#425466;margin-top:8px}
+.nogl canvas{display:none}.nogl .band{background:linear-gradient(120deg,#ef008f,#7038ff,#6ec3f4,#ffba27)}
+
+/* ===== 2 Arc ===== */
+.d-arc{display:grid;grid-template-columns:1fr 1fr;place-items:stretch}
+.d-arc > div:not(.ctl){position:relative;background:linear-gradient(160deg,var(--g1),var(--g2))}
+.d-arc .grain::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.45;mix-blend-mode:overlay}
+.d-arc .lbl{position:absolute;left:12px;top:12px;font:500 10.5px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255/.85)}
+.d-arc .ctl{top:auto;bottom:12px;right:50%;transform:translateX(50%)}
+.d-arc input[type=range]{width:120px;accent-color:#1B1A17}
+
+/* ===== 3 Telegram ===== */
+.d-tg canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+.d-tg .bub{position:relative;z-index:2;display:grid;gap:8px;justify-items:end;width:min(80%,320px)}
+.d-tg .bub span{background:#EFFDDE;color:#1B1A17;border-radius:16px 16px 4px 16px;padding:8px 12px;font:400 14px/1.35 Inter;box-shadow:0 1px 2px rgb(0 0 0/.15);animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+.d-tg .bub span.in{justify-self:start;background:#fff;border-radius:16px 16px 16px 4px}
+@keyframes pop{from{transform:scale(.6) translateY(10px);opacity:0}}
+
+/* ===== 4 Linear ===== */
+.d-lin{background:#08090A;color:#F7F8F8;padding:26px;place-items:stretch;align-content:center;gap:16px}
+.d-lin::before{content:"";position:absolute;left:50%;top:-40%;width:120%;height:80%;transform:translateX(-50%);background:radial-gradient(closest-side,rgb(94 106 210/.28),transparent);pointer-events:none}
+.d-lin h4{margin:0;font:600 clamp(24px,3vw,34px)/1.05 Inter;letter-spacing:-.035em;background:linear-gradient(180deg,#F7F8F8 30%,rgb(247 248 248/.45));-webkit-background-clip:text;background-clip:text;color:transparent;position:relative}
+.lin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative}
+.lin-card{--x:-200px;--y:-200px;position:relative;background:#0F1011;border-radius:12px;padding:14px;min-height:96px;font:500 12.5px/1.4 Inter;color:#8A8F98}
+.lin-card b{display:block;color:#F7F8F8;font-weight:600;margin-bottom:4px}
+.lin-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(180px circle at var(--x) var(--y),rgb(124 134 230/.95),rgb(255 255 255/.07) 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.lin-card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(220px circle at var(--x) var(--y),rgb(94 106 210/.18),transparent 70%);pointer-events:none}
+
+/* ===== 5 Apple ===== */
+.d-ai{background:#F5F5F7}
+.ai-wrap{position:relative;isolation:isolate}
+.ai{position:relative;width:min(150px,42vw);aspect-ratio:9/17;border-radius:34px;background:#000;color:#fff;display:grid;place-items:end center;padding:22px;font:500 13px/1.4 -apple-system,"Inter",sans-serif;text-align:center}
+.ai::before,.ai::after{content:"";position:absolute;inset:-4px;border-radius:38px;background:conic-gradient(from var(--a),#0894FF,#C959DD,#FF2E54,#FF9004,#0894FF);animation:spin 4s linear infinite;z-index:-1}
+.ai::after{filter:blur(26px);opacity:.75;inset:-8px}
+.ai i{display:block;width:60%;height:5px;border-radius:9px;background:#fff;opacity:.25;margin:0 auto 10px}
+@keyframes spin{to{--a:360deg}}
+
+/* ===== 6 Fluent ===== */
+.d-flu{background:#E9E4F5}
+.d-flu .blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.d-flu .b1{width:46%;aspect-ratio:1;background:#0F6CBD;left:4%;top:8%}
+.d-flu .b2{width:40%;aspect-ratio:1;background:#E3008C;right:6%;top:-6%}
+.d-flu .b3{width:44%;aspect-ratio:1;background:#FFB900;left:34%;bottom:-18%}
+.flu{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);width:min(88%,460px);height:62%;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgb(0 0 0/.18),inset 0 0 0 1px rgb(255 255 255/.4)}
+.flu div{position:relative;-webkit-backdrop-filter:blur(26px) saturate(1.25);backdrop-filter:blur(26px) saturate(1.25);display:flex;align-items:flex-end;padding:8px;font:600 11px/1.25 "Segoe UI",Inter,sans-serif;color:#1B1A17;border-right:1px dashed rgb(0 0 0/.15)}
+.flu .s2{background:color-mix(in srgb,#F3F3F3 55%,transparent)}
+.flu .s3{background:linear-gradient(rgb(255 255 255/.22),rgb(255 255 255/.22)),color-mix(in srgb,#F3F3F3 55%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.05);backdrop-filter:blur(26px) saturate(1.05)}
+.flu .s4{background:var(--grain),linear-gradient(rgb(255 255 255/.22),rgb(255 255 255/.22)),color-mix(in srgb,#F3F3F3 55%,transparent);background-size:120px,auto,auto;-webkit-backdrop-filter:blur(26px) saturate(1.05);backdrop-filter:blur(26px) saturate(1.05)}
+
+/* ===== 7 Vercel ===== */
+.d-ver{background:#000;color:#fff;background-image:linear-gradient(rgb(255 255 255/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.06) 1px,transparent 1px);background-size:40px 40px}
+.ver{font:700 clamp(34px,5vw,58px)/1 Geist,Inter,sans-serif;letter-spacing:-.05em;display:grid;text-align:center}
+.vw{position:relative;justify-self:center;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .05em}
+.vw::after{content:attr(data-t);position:absolute;inset:0;padding:0 .05em;color:#fff;animation:vwf 6s infinite both;animation-delay:var(--d)}
+@keyframes vwf{0%,12%{opacity:0}20%,92%{opacity:1}100%{opacity:0}}
+
+/* ===== 8 Instagram ===== */
+.d-ig{background:#fff}
+.ig{position:relative;width:min(340px,78%);aspect-ratio:16/10;border-radius:14px;background:radial-gradient(circle farthest-corner at 28% 100%,#FEDA75 0%,#FA7E1E 22%,#D62976 46%,#962FBF 70%,#4F5BD5 100%)}
+.ig .rings{position:absolute;inset:0;border-radius:inherit;background:repeating-radial-gradient(circle at 28% 100%,transparent 0 37px,rgb(255 255 255/.75) 37px 38px);opacity:0;transition:opacity .3s}
+.d-ig.show .rings{opacity:1}
+.ig .ctr{position:absolute;left:28%;top:100%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #1B1A17;opacity:0;transition:opacity .3s}
+.d-ig.show .ctr{opacity:1}
+
+/* ===== 9 Gemini ===== */
+.d-gem{background:#131314;color:#E3E3E3;align-content:center;gap:10px}
+.gem{font:500 clamp(38px,6vw,64px)/1.1 "Google Sans","Poppins",Inter,sans-serif;letter-spacing:-.02em;background:linear-gradient(74deg,#4285f4 0,#9b72cb 9%,#d96570 20%,#d96570 24%,#9b72cb 35%,#4285f4 44%,#9b72cb 50%,#d96570 56%,#131314 75%,#131314 100%);background-size:400% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gem 3.2s cubic-bezier(.2,.7,.2,1) .2s both}
+.d-gem p{margin:0;font:400 15px Inter;color:#8E918F}
+@keyframes gem{from{background-position:100% 0}to{background-position:0 0}}
+
+/* ===== 10 Spotify ===== */
+.d-sp{background:#191414;place-items:stretch}
+.d-sp svg{width:100%;height:100%;display:block}
+.d-sp .ttl{position:absolute;left:22px;bottom:40px;z-index:3;font:900 clamp(30px,4.6vw,50px)/.9 Inter,sans-serif;letter-spacing:-.05em;color:var(--hi,#1ED760);text-transform:none}
+
+/* ===== 11 Anthropic ===== */
+.d-ant{background:#F0EEE6;color:#141413}
+.d-ant svg{width:86%;height:auto;position:relative;z-index:2}
+.d-ant .t{position:absolute;left:24px;top:22px;z-index:3;font:500 15px/1.3 Poppins,sans-serif;letter-spacing:-.01em}
+.d-ant .t em{display:block;font:italic 400 13px/1.4 Lora,serif;color:#5E5D59}
+
+/* ===== 12 Mailchimp ===== */
+.d-mc{background:#FFE01B;color:#241C15;place-items:stretch;padding:26px;align-content:space-between}
+.d-mc h4{margin:0;font:400 clamp(40px,6vw,66px)/.92 "DM Serif Display",serif;letter-spacing:-.02em}
+.d-mc p{margin:0;font:500 14px/1.4 Inter;max-width:30ch}
+.d-mc svg{position:absolute;right:20px;bottom:18px;width:42%}
+.d-mc .btn{justify-self:start;background:#241C15;color:#FFE01B;border:0;border-radius:99px;padding:12px 18px;font:600 14px Inter}
+
+/* ===== 13 Figma ===== */
+.d-fig{background:#fff;grid-template-columns:repeat(5,1fr);place-items:stretch;gap:0}
+.d-fig div{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 10px;font:600 12px/1.25 Inter;color:#fff;position:relative}
+.d-fig div i{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:46%;aspect-ratio:1;background:#fff;opacity:.92}
+.d-fig div small{font:500 10px/1.3 "JetBrains Mono";opacity:.85;margin-top:3px}
+
+/* ===== 14 Duolingo ===== */
+.d-duo{background:#fff;align-content:center;gap:16px}
+.duo-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.duo{--s:color-mix(in oklch,var(--c),black 20%);background:var(--c);color:#fff;border:0;border-radius:16px;padding:15px 22px;font:800 14px/1 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 5px 0 var(--s);transition:transform .07s,box-shadow .07s}
+.duo:active{transform:translateY(5px);box-shadow:0 0 0 var(--s)}
+.duo.ghost{background:#fff;color:#AFAFAF;box-shadow:0 0 0 2px #E5E5E5,0 4px 0 2px #E5E5E5}
+.duo.ghost:active{box-shadow:0 0 0 2px #E5E5E5,0 0 0 2px #E5E5E5;transform:translateY(4px)}
+.duo-pairs{display:flex;gap:6px;justify-content:center}
+.duo-pairs span{width:34px;height:26px;border-radius:8px;background:var(--c);box-shadow:0 6px 0 color-mix(in oklch,var(--c),black 20%)}
+
+/* ===== 15 Gumroad ===== */
+.d-gum{background:#F4F4F0;gap:18px;grid-template-columns:repeat(2,minmax(0,170px));justify-content:center;align-content:center}
+.gum{background:var(--c);border:2px solid #000;border-radius:6px;padding:14px;color:#000;font:500 13px/1.35 "Space Grotesk",sans-serif;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s;cursor:pointer}
+.gum b{display:block;font:700 18px/1.1 "Space Grotesk";margin-bottom:6px}
+.gum:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 #000}
+.gum:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+
+/* ===== 16 Airbnb ===== */
+.d-air{background:#fff;align-content:center;gap:12px}
+.air{--mx:50;--my:50;border:0;border-radius:10px;padding:16px 46px;color:#fff;font:600 16px/1 Inter,sans-serif;background-image:radial-gradient(circle at center,#FF385C 0%,#E61E4D 27.5%,#E31C5F 40%,#D70466 57.5%,#BD1E59 75%,#BD1E59 100%);background-size:200% 200%;background-position:calc((100 - var(--mx)) * 1%) calc((100 - var(--my)) * 1%)}
+.d-air p{margin:0;font:400 13px Inter;color:#717171}
+
+/* ===== Atelier ===== */
+.atelier{padding:clamp(48px,7vw,96px) 0}
+.at-ui{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+.at-ui > *,.at-side > *{min-width:0}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pick button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:7px 12px;font:500 13px "Instrument Sans";display:flex;align-items:center;gap:7px}
+.pick button i{width:12px;height:12px;border-radius:50%;background:var(--d)}
+.pick button[aria-pressed="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+.pick-l{font:500 11px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:14px 0 8px}
+#prev{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;isolation:isolate;border:1px solid var(--line);transition:filter .3s}
+#atband{position:absolute;left:-10%;right:-10%;bottom:-38%;height:78%;transform:skewY(-9deg);overflow:hidden;display:none}
+#atband canvas{position:absolute;inset:0;width:100%;height:100%;transform:skewY(9deg) scale(1.25)}
+#atx{position:absolute;inset:0}
+.at-h{position:absolute;left:7%;top:12%;z-index:4;max-width:62%}
+.at-h small{display:block;font:500 11px/1.3 "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.at-h h3{margin:0 0 12px;font-size:clamp(28px,4.4vw,58px);line-height:.95;letter-spacing:-.03em}
+.at-h p{margin:0;font-size:clamp(14px,1.4vw,17px);line-height:1.45;max-width:36ch}
+.at-side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:16px;font-size:13.5px}
+.at-side h4{margin:0;font:500 11px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.ratio{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center}
+.ratio i{width:30px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 11px Inter;font-style:normal}
+.badge{font:600 10.5px "JetBrains Mono";padding:3px 7px;border-radius:99px;white-space:nowrap}
+.ok{background:#DCEBD3;color:#2C5A1C}.mid{background:#F6E7C3;color:#6B4B00}.ko{background:#F6D2C9;color:#8A2410}
+.vis{display:flex;flex-wrap:wrap;gap:5px}
+.vis button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 9px;font:500 12px "Instrument Sans"}
+.vis button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.dist{display:grid;gap:5px}
+.dist div{display:flex;justify-content:space-between;gap:8px}
+#tokens{max-height:230px}
+.foot{padding:40px 0 70px;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+
+@media (max-width:980px){.sites{grid-template-columns:1fr}.at-ui{grid-template-columns:1fr}}
+@media (max-width:640px){.fam-head{grid-template-columns:1fr}.fam-head p{grid-column:1}.take{grid-template-columns:1fr}.lin-grid{grid-template-columns:1fr 1fr}.lin-grid .lin-card:nth-child(3){display:none}.at-h{max-width:86%}#prev{aspect-ratio:4/5}.d-fig div{font-size:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="duo-sp" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 1"/><feFuncG type="table" tableValues="0 1"/><feFuncB type="table" tableValues="0 1"/></feComponentTransfer></filter>
+    <filter id="duo-at" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0 1"/><feFuncG type="table" tableValues="0 1"/><feFuncB type="table" tableValues="0 1"/></feComponentTransfer></filter>
+    <filter id="v-protan"><feColorMatrix type="matrix" values=".152286 1.052583 -.204868 0 0 .114503 .786281 .099216 0 0 -.003882 -.048116 1.051998 0 0 0 0 0 1 0"/></filter>
+    <filter id="v-deutan"><feColorMatrix type="matrix" values=".367322 .860646 -.227968 0 0 .280085 .672501 .047413 0 0 -.01182 .04294 .968881 0 0 0 0 0 1 0"/></filter>
+    <filter id="v-tritan"><feColorMatrix type="matrix" values="1.255528 -.076749 -.178779 0 0 -.078411 .930809 .147602 0 0 .004733 .691367 .3039 0 0 0 0 0 1 0"/></filter>
+    <filter id="v-achro"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/></filter>
+    <!-- scène en niveaux de gris, réutilisée par les deux bichromies -->
+    <symbol id="scene" viewBox="0 0 400 260">
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".75" stop-color="#d8d8d8"/></linearGradient>
+      <rect width="400" height="260" fill="url(#sky)"/>
+      <circle cx="270" cy="118" r="44" fill="#fff"/>
+      <circle cx="270" cy="118" r="70" fill="#fff" opacity=".18"/>
+      <path d="M0 175 L60 128 L110 160 L170 100 L240 168 L300 132 L400 182 V260 H0Z" fill="#6a6a6a"/>
+      <path d="M0 205 L80 170 L150 198 L220 160 L300 205 L400 178 V260 H0Z" fill="#3a3a3a"/>
+      <path d="M0 236 Q100 212 200 232 T400 226 V260 H0Z" fill="#141414"/>
+      <g fill="#0c0c0c"><rect x="96" y="196" width="5" height="40"/><path d="M98 160 l-16 40 h32z"/><rect x="128" y="206" width="4" height="30"/><path d="M130 178 l-12 32 h24z"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back mono" href="laboratoire.html">← Laboratoire de chartes</a>
+    <div class="mono">Atlas · 17 novembre 2026 · 8 familles · 16 sites · 1 atelier</div>
+    <h1>Comment ils <em>mélangent</em><br>leurs couleurs.</h1>
+    <p class="lede">Seize sites connus pour leur manière de faire vivre la couleur, rangés en huit familles de mélange. Pour chacun : la recette, une reconstruction vivante de la <b>technique</b> (jamais le logo ni les textes), les couleurs, ce qu'on peut emprunter et ce qu'il ne faut pas copier. En bas, l'atelier applique chaque technique à tes six palettes et vérifie la lisibilité.</p>
+    <p class="warn">Fait de mémoire, comme demandé, et non mesuré en direct comme tes skills <code>style-*</code>. Les valeurs marquées ≈ sont des approximations ; un site change, toutes sont à revérifier sur le site actuel avant d'en faire un skill.</p>
+    <nav class="fam-nav" aria-label="Familles">
+      <a href="#f1"><b>01 · Champs de couleur</b><span>Stripe, Arc, Telegram</span></a>
+      <a href="#f2"><b>02 · Lumière sur le noir</b><span>Linear, Apple</span></a>
+      <a href="#f3"><b>03 · Matière</b><span>Fluent</span></a>
+      <a href="#f4"><b>04 · Dégradés dans la forme</b><span>Vercel, Instagram, Gemini</span></a>
+      <a href="#f5"><b>05 · Bichromie</b><span>Spotify</span></a>
+      <a href="#f6"><b>06 · Aplats et retenue</b><span>Anthropic, Mailchimp, Figma</span></a>
+      <a href="#f7"><b>07 · Épaisseur sans dégradé</b><span>Duolingo, Gumroad</span></a>
+      <a href="#f8"><b>08 · Couleur qui réagit</b><span>Airbnb</span></a>
+      <a href="#atelier"><b>→ Atelier</b><span>palette × technique</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ 01 ============ -->
+<section class="fam" id="f1"><div class="wrap">
+  <div class="fam-head"><div class="n">01</div><h2>Champs de couleur</h2><p>Le mélange se fait partout à la fois : pas de frontière, pas de direction. Un calcul (bruit, distance à des points) décide en chaque pixel quelle couleur domine. On ne voit jamais deux fois la même image.</p></div>
+  <div class="sites">
+
+    <article class="site">
+      <div class="demo d-stripe" id="demo-stripe">
+        <div class="band"><canvas id="cv-stripe" aria-hidden="true"></canvas></div>
+        <div class="t">Un champ, pas un dégradé<span>Quatre couleurs pilotées par du bruit, dans une bande inclinée.</span></div>
+        <div class="ctl"><button type="button" data-ok="0" aria-pressed="false">Mélange sRGB</button><button type="button" data-ok="1" aria-pressed="true">Mélange OKLab</button></div>
+      </div>
+      <div class="body">
+        <h3>Stripe <small>dégradé maillé en WebGL</small></h3>
+        <p>La bannière d'accueil est un <i>canvas</i> WebGL. Plusieurs couches de bruit (simplex) déforment un maillage et décident du poids de chaque couleur. La bande est inclinée d'environ 12° et coupe la page en diagonale.</p>
+        <ol class="recette"><li>Quatre couleurs très éloignées : magenta, ciel, violet, ambre.</li><li>Trois couches de bruit lent, chacune pousse une couleur sur la précédente.</li><li>Le tout dans une bande en <code>skewY(-12deg)</code>, texte foncé posé en dessous.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#EF008F"></i>#EF008F</span><span class="chip"><i style="background:#6EC3F4"></i>#6EC3F4</span><span class="chip"><i style="background:#7038FF"></i>#7038FF</span><span class="chip"><i style="background:#FFBA27"></i>#FFBA27</span><span class="chip"><i style="background:#0A2540"></i>#0A2540 texte</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Un champ piloté par du bruit plutôt qu'un dégradé linéaire. Le bouton ci-dessus montre l'étape de plus : mélanger en OKLab garde les zones de passage lumineuses.</div><div class="no"><b>À ne pas copier</b>La diagonale inclinée et ces quatre couleurs précises : c'est sa signature.</div></div>
+        <details><summary>Cœur du shader</summary><pre>vec3 col = mix(c0, c1, smoothstep(-.3, .5, snoise(vec3(p*vec2(.6,1.2), t*.05))));
+col = mix(col, c2, smoothstep(-.1, .6, snoise(vec3(p+5., t*.04))) * .9);
+col = mix(col, c3, smoothstep(.05, .7, snoise(vec3(p-9., t*.06))) * .85);
+/* en OKLab : convertir c0..c3 avant, reconvertir col après */</pre></details>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-arc" id="demo-arc" style="--g1:oklch(.62 .16 300);--g2:oklch(.42 .14 340)">
+        <div><span class="lbl">sans grain</span></div>
+        <div class="grain"><span class="lbl">avec grain</span></div>
+        <div class="ctl"><label>Teinte <input type="range" id="arc-h" min="0" max="360" value="300"></label></div>
+      </div>
+      <div class="body">
+        <h3>Arc <small>dégradé + grain</small></h3>
+        <p>Dans le navigateur Arc, chacun choisit la couleur de son espace sur une roue : l'interface en tire un dégradé doux, auquel s'ajoute une texture de grain. Le site reprend ce dégradé granuleux et des couleurs franches.</p>
+        <ol class="recette"><li>Une teinte choisie → deux couleurs voisines (même famille, luminosité différente).</li><li>Dégradé large, en diagonale.</li><li>Grain par-dessus en mode « incrustation » : il casse les bandes visibles d'un dégradé.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:oklch(.62 .16 300)"></i>teinte choisie</span><span class="chip"><i style="background:oklch(.42 .14 340)"></i>teinte + 40°</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Le grain comme correcteur : un dégradé sombre sans grain fait des marches, avec grain il devient matière. Bouge la teinte et compare les deux moitiés.</div><div class="no"><b>À ne pas copier</b>Laisser le visiteur choisir la couleur du site n'a de sens que dans une application.</div></div>
+        <details><summary>CSS</summary><pre>.zone{ background: linear-gradient(160deg, oklch(.62 .16 var(--h)), oklch(.42 .14 calc(var(--h) + 40))); }
+.zone::after{ content:""; position:absolute; inset:0;
+  background: url(bruit.svg); opacity:.45; mix-blend-mode: overlay; }</pre></details>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-tg" id="demo-tg">
+        <canvas id="cv-tg" width="50" height="50" aria-hidden="true"></canvas>
+        <div class="bub" id="tg-bub"><span class="in">Le fond bouge à chaque message.</span><span>Clique sur « Envoyer ».</span></div>
+        <div class="ctl"><button type="button" id="tg-send">Envoyer</button></div>
+      </div>
+      <div class="body">
+        <h3>Telegram <small>fond à quatre points</small></h3>
+        <p>Les fonds de discussion de Telegram (application et version web) sont faits de quatre couleurs posées sur quatre points. Chaque pixel prend la moyenne des couleurs, pondérée par la distance aux points. À chaque message envoyé, les points tournent d'un cran.</p>
+        <ol class="recette"><li>Huit positions fixes autour du centre ; les quatre couleurs en occupent une sur deux.</li><li>Poids de chaque point : <code>max(0, 0,9 − distance)⁴</code>.</li><li>Calcul sur une image de 50 × 50 pixels, agrandie : le lissage de l'agrandissement fait le reste.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#DBDDBB"></i>#DBDDBB</span><span class="chip"><i style="background:#6BA587"></i>#6BA587</span><span class="chip"><i style="background:#D5D88D"></i>#D5D88D</span><span class="chip"><i style="background:#88B884"></i>#88B884 ≈</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Une couleur qui réagit à un geste précis (ici, envoyer). Coût quasi nul : 2 500 pixels calculés.</div><div class="no"><b>À ne pas copier</b>Le fond animé sous une lecture longue : il fatigue.</div></div>
+        <details><summary>Calcul d'un pixel</summary><pre>for (const p of points) {
+  const d = Math.max(0, .9 - Math.hypot(x - p.x, y - p.y)) ** 4;
+  r += p.r * d; g += p.g * d; b += p.b * d; total += d;
+}
+pixel = [r/total, g/total, b/total];</pre></details>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<!-- ============ 02 ============ -->
+<section class="fam" id="f2"><div class="wrap">
+  <div class="fam-head"><div class="n">02</div><h2>Lumière sur le noir</h2><p>Sur un fond presque noir, la couleur n'est plus une peinture : c'est une lumière. Elle s'additionne, elle diffuse, elle borde les objets. Une ou deux teintes suffisent, à très faible opacité.</p></div>
+  <div class="sites">
+
+    <article class="site">
+      <div class="demo d-lin" id="demo-lin">
+        <h4>La lumière suit la souris.</h4>
+        <div class="lin-grid">
+          <div class="lin-card"><b>Bordure</b>Un filet d'un pixel qui s'allume près du curseur.</div>
+          <div class="lin-card"><b>Halo</b>Une lumière indigo à 18 % sous le pointeur.</div>
+          <div class="lin-card"><b>Titre</b>Du blanc qui s'éteint vers le bas.</div>
+        </div>
+        <span class="hint">Passe la souris sur les cartes</span>
+      </div>
+      <div class="body">
+        <h3>Linear <small>une seule lumière froide</small></h3>
+        <p>Fond presque noir, une seule teinte indigo utilisée comme source de lumière : grand halo en haut de page, titres en dégradé du blanc vers le gris, bordures d'un pixel qui captent la lumière, et un projecteur qui suit la souris sur les cartes.</p>
+        <ol class="recette"><li>Fond <code>#08090A</code>, cartes un cran plus claires.</li><li>Lumière = dégradé radial indigo, opacité entre 15 et 30 %.</li><li>Bordure dégradée : un dégradé découpé par un masque pour ne garder que le contour.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#08090A"></i>#08090A ≈</span><span class="chip"><i style="background:#5E6AD2"></i>#5E6AD2</span><span class="chip"><i style="background:#F7F8F8"></i>#F7F8F8 ≈</span><span class="chip"><i style="background:#8A8F98"></i>#8A8F98 ≈</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>La couleur dosée comme une lampe : on ne la voit presque pas, mais elle donne la profondeur. Le projecteur au survol rend l'interface tactile.</div><div class="no"><b>À ne pas copier</b>Le noir + indigo + Inter est devenu le style par défaut des outils de développeurs : facile à confondre.</div></div>
+        <details><summary>Bordure qui s'allume</summary><pre>.carte::before{ content:""; position:absolute; inset:0; padding:1px; border-radius:inherit;
+  background: radial-gradient(180px circle at var(--x) var(--y), #7C86E6, #ffffff12 70%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude; }</pre></details>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-ai">
+        <div class="ai-wrap"><div class="ai"><div><i></i>Une lumière qui fait le tour de l'objet.</div></div></div>
+      </div>
+      <div class="body">
+        <h3>Apple <small>liseré lumineux d'Apple Intelligence</small></h3>
+        <p>Quand l'assistant travaille, un liseré multicolore fait le tour de l'écran et diffuse vers l'intérieur. Les pages produit reprennent cette lumière autour des objets. Les couleurs se suivent sur le cercle chromatique et tournent sans fin.</p>
+        <ol class="recette"><li>Un dégradé conique bleu → violet → rose → orange, qui revient au bleu.</li><li>L'angle de départ tourne (propriété CSS animée).</li><li>Deux copies : une nette pour le liseré, une floutée de 25 px pour le halo.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#0894FF"></i>#0894FF ≈</span><span class="chip"><i style="background:#C959DD"></i>#C959DD ≈</span><span class="chip"><i style="background:#FF2E54"></i>#FF2E54 ≈</span><span class="chip"><i style="background:#FF9004"></i>#FF9004 ≈</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Une lumière qui signifie un état (« ça réfléchit », « c'est actif ») plutôt qu'une décoration.</div><div class="no"><b>À ne pas copier</b>Le liseré arc-en-ciel autour d'un téléphone : c'est l'image d'Apple.</div></div>
+        <details><summary>CSS</summary><pre>@property --a { syntax:'&lt;angle&gt;'; inherits:false; initial-value:0deg; }
+.objet::before, .objet::after{ content:""; position:absolute; inset:-4px; z-index:-1;
+  border-radius:inherit; animation: tour 4s linear infinite;
+  background: conic-gradient(from var(--a), #0894FF, #C959DD, #FF2E54, #FF9004, #0894FF); }
+.objet::after{ filter: blur(26px); }
+@keyframes tour { to { --a: 360deg; } }</pre></details>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<!-- ============ 03 ============ -->
+<section class="fam" id="f3"><div class="wrap">
+  <div class="fam-head"><div class="n">03</div><h2>Matière</h2><p>La couleur passe à travers une surface : flou, teinte, voile de lumière, grain. Le fond se mélange à l'interface sans jamais gêner la lecture.</p></div>
+  <div class="sites">
+    <article class="site" style="grid-column:1/-1">
+      <div class="demo d-flu" style="min-height:360px">
+        <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+        <div class="flu"><div>1 · flou seul</div><div class="s2">2 · + teinte</div><div class="s3">3 · + voile de lumière</div><div class="s4">4 · + grain</div></div>
+      </div>
+      <div class="body">
+        <h3>Microsoft Fluent <small>la matière « acrylique »</small></h3>
+        <p>Le système de Microsoft (Windows 11, sites Fluent) décrit l'acrylique comme une pile de couches : le fond flouté, une teinte, une couche qui règle la luminosité, puis un bruit très léger. La démonstration montre la pile couche par couche, de gauche à droite ; c'est une approximation en CSS.</p>
+        <ol class="recette"><li>Flou d'environ 30 px sur ce qui est derrière, saturation un peu relevée.</li><li>Teinte neutre (gris très clair à environ 55 %) : elle garantit la lisibilité quelle que soit l'image derrière.</li><li>Voile de luminosité, puis grain à 2–4 % pour que la surface ait l'air d'une matière.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#F3F3F3"></i>#F3F3F3 teinte ≈</span><span class="chip"><i style="background:#0F6CBD"></i>#0F6CBD ≈</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>La teinte entre le fond et le texte : c'est elle qui rend le verre lisible. Un verre sans teinte (case 1) ne protège rien.</div><div class="no"><b>À ne pas copier</b>Du verre partout : réservé aux éléments qui flottent (menu, barre, fenêtre).</div></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ 04 ============ -->
+<section class="fam" id="f4"><div class="wrap">
+  <div class="fam-head"><div class="n">04</div><h2>Dégradés dans la forme</h2><p>Le mélange est enfermé dans un mot ou une forme. Tout le reste est neutre, et c'est ce contraste qui fait briller le dégradé.</p></div>
+  <div class="sites">
+
+    <article class="site">
+      <div class="demo d-ver">
+        <div class="ver"><span class="vw" data-t="Concevoir." style="--g1:#007CF0;--g2:#00DFD8;--d:0s">Concevoir.</span><span class="vw" data-t="Construire." style="--g1:#7928CA;--g2:#FF0080;--d:2s">Construire.</span><span class="vw" data-t="Livrer." style="--g1:#FF4D4D;--g2:#F9CB28;--d:4s">Livrer.</span></div>
+      </div>
+      <div class="body">
+        <h3>Vercel <small>trois mots, trois dégradés</small></h3>
+        <p>Noir, blanc, gris : rien d'autre. La couleur n'apparaît que dans trois mots du titre, chacun avec son dégradé à deux couleurs, et ils s'allument à tour de rôle. Ton skill <code>style-vercel</code> garde le premier dégradé ; voici les trois.</p>
+        <ol class="recette"><li>Chaque mot a deux couleurs voisines (bleu → cyan, violet → rose, rouge → jaune).</li><li>Une copie blanche du mot par-dessus, qui s'efface puis revient.</li><li>Cycle de 6 s, décalé de 2 s par mot.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:linear-gradient(90deg,#007CF0,#00DFD8)"></i>#007CF0 → #00DFD8</span><span class="chip"><i style="background:linear-gradient(90deg,#7928CA,#FF0080)"></i>#7928CA → #FF0080</span><span class="chip"><i style="background:linear-gradient(90deg,#FF4D4D,#F9CB28)"></i>#FF4D4D → #F9CB28</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>La couleur rare : plus le reste est neutre, plus un seul mot coloré porte loin. Un dégradé par idée.</div><div class="no"><b>À ne pas copier</b>Trois mots en relais avec ces trois paires : reconnaissable immédiatement.</div></div>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-ig" id="demo-ig">
+        <div class="ig"><span class="rings"></span><span class="ctr"></span></div>
+        <div class="ctl"><button type="button" id="ig-show" aria-pressed="false">Montrer le centre</button></div>
+      </div>
+      <div class="body">
+        <h3>Instagram <small>dégradé radial décentré</small></h3>
+        <p>Le dégradé de la marque est radial, mais son centre est posé en bas à gauche, presque hors de la forme. On croit voir une lumière qui monte d'un coin. Ici sur un simple rectangle, sans l'icône.</p>
+        <ol class="recette"><li>Cinq arrêts qui suivent le cercle chromatique : jaune, orange, rose, violet, bleu.</li><li>Centre à environ 28 % / 100 % : seuls les cercles extérieurs sont visibles.</li><li>Les cercles s'élargissent vers le coin opposé : le bleu n'occupe qu'un angle.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#FEDA75"></i>#FEDA75</span><span class="chip"><i style="background:#FA7E1E"></i>#FA7E1E</span><span class="chip"><i style="background:#D62976"></i>#D62976</span><span class="chip"><i style="background:#962FBF"></i>#962FBF</span><span class="chip"><i style="background:#4F5BD5"></i>#4F5BD5</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Déplacer le centre d'un dégradé radial hors de la forme : on obtient une direction de lumière sans aucun effet en plus.</div><div class="no"><b>À ne pas copier</b>Ces cinq arrêts dans cet ordre, sur un carré arrondi.</div></div>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-gem" id="demo-gem">
+        <div class="gem" id="gem">Bonjour.</div>
+        <p>Le dégradé glisse et révèle le mot.</p>
+        <div class="ctl"><button type="button" id="gem-replay">Rejouer</button></div>
+      </div>
+      <div class="body">
+        <h3>Gemini <small>teintes voisines qui glissent</small></h3>
+        <p>Le salut d'accueil de Gemini apparaît par un dégradé de teintes proches (bleu, violet, rose) quatre fois plus large que le mot, qui glisse vers la gauche. La fin du dégradé a la couleur du fond : le mot sort de l'obscurité.</p>
+        <ol class="recette"><li>Teintes voisines sur le cercle : le mélange ne passe jamais par le gris.</li><li>Dégradé à 400 % de la largeur, dernier quart = couleur du fond.</li><li>On anime la position du fond de 100 % à 0 %.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#4285F4"></i>#4285F4</span><span class="chip"><i style="background:#9B72CB"></i>#9B72CB</span><span class="chip"><i style="background:#D96570"></i>#D96570</span><span class="chip"><i style="background:#131314"></i>#131314</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Une apparition par la couleur : le dégradé sert de rideau. Très léger, sans JavaScript.</div><div class="no"><b>À ne pas copier</b>Le trio bleu-violet-rose sur fond anthracite : c'est l'image de Gemini.</div></div>
+        <details><summary>CSS</summary><pre>.salut{ background: linear-gradient(74deg, #4285f4 0, #9b72cb 9%, #d96570 20%, #d96570 24%,
+    #9b72cb 35%, #4285f4 44%, #9b72cb 50%, #d96570 56%, #131314 75%, #131314 100%);
+  background-size: 400% 100%; background-clip: text; color: transparent;
+  animation: revele 3s ease-out both; }
+@keyframes revele { from { background-position: 100% 0 } to { background-position: 0 0 } }</pre></details>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<!-- ============ 05 ============ -->
+<section class="fam" id="f5"><div class="wrap">
+  <div class="fam-head"><div class="n">05</div><h2>Bichromie</h2><p>Une image entière ramenée à deux couleurs : les ombres prennent l'une, les lumières l'autre, et tous les gris deviennent leurs mélanges. N'importe quelle photo entre alors dans la charte.</p></div>
+  <div class="sites">
+    <article class="site" style="grid-column:1/-1">
+      <div class="demo d-sp" id="demo-sp" style="min-height:380px">
+        <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g filter="url(#duo-sp)"><use href="#scene"/></g></svg>
+        <div class="ttl">Deux encres,<br>une image.</div>
+        <div class="ctl" id="sp-pairs"></div>
+      </div>
+      <div class="body">
+        <h3>Spotify <small>bichromie (duotone)</small></h3>
+        <p>Depuis sa refonte de 2015, Spotify passe ses photos d'artistes en deux couleurs vives, choisies pour se heurter. La photo d'origine n'a plus d'importance : seules restent ses valeurs, du sombre au clair. Ici, la même scène en gris change entièrement de caractère selon la paire.</p>
+        <ol class="recette"><li>Passer l'image en niveaux de gris (luminance).</li><li>Remplacer le noir par la couleur d'ombre et le blanc par la couleur de lumière (une « carte de dégradé »).</li><li>Choisir des paires très contrastées en luminosité, sinon l'image disparaît.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#1ED760"></i>#1ED760</span><span class="chip"><i style="background:#191414"></i>#191414</span><span class="chip">Les autres paires sont des paires de démonstration, pas les leurs.</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Uniformiser des captures d'écran ou des photos disparates : elles deviennent une même famille. Très utile pour un portfolio dont les projets n'ont pas les mêmes couleurs.</div><div class="no"><b>À ne pas copier</b>Le vert Spotify sur noir.</div></div>
+        <details><summary>Filtre SVG</summary><pre>&lt;filter id="duo" color-interpolation-filters="sRGB"&gt;
+  &lt;feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/&gt;
+  &lt;feComponentTransfer&gt;
+    &lt;feFuncR type="table" tableValues="0.10 0.94"/&gt; &lt;!-- rouge de l'ombre → rouge de la lumière --&gt;
+    &lt;feFuncG type="table" tableValues="0.08 0.22"/&gt;
+    &lt;feFuncB type="table" tableValues="0.39 0.65"/&gt;
+  &lt;/feComponentTransfer&gt;
+&lt;/filter&gt;</pre></details>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ 06 ============ -->
+<section class="fam" id="f6"><div class="wrap">
+  <div class="fam-head"><div class="n">06</div><h2>Aplats et retenue</h2><p>Aucun mélange calculé : les couleurs restent pures et se répondent par voisinage. Le travail est dans le choix des teintes (sourdes ou franches) et dans leur dosage.</p></div>
+  <div class="sites">
+
+    <article class="site">
+      <div class="demo d-ant">
+        <div class="t">Trait à la main, aplats décalés<em>Les couleurs débordent du trait.</em></div>
+        <svg viewBox="0 0 400 240" aria-hidden="true">
+          <g>
+            <circle cx="96" cy="140" r="46" fill="#D97757"/>
+            <rect x="178" y="70" width="86" height="86" rx="14" fill="#6A9BCC"/>
+            <path d="M300 180 l44 -74 l44 74z" fill="#788C5D"/>
+            <ellipse cx="216" cy="196" rx="54" ry="20" fill="#E8E6DC"/>
+          </g>
+          <g fill="none" stroke="#141413" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wob)">
+            <circle cx="104" cy="132" r="46"/>
+            <rect x="186" y="62" width="86" height="86" rx="14"/>
+            <path d="M308 172 l44 -74 l44 74z"/>
+            <path d="M148 124 C 170 110, 168 100, 186 100"/>
+            <path d="M272 112 C 300 116, 316 120, 334 128"/>
+            <path d="M120 180 C 150 214, 190 214, 230 196 S 300 176, 340 174"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>Anthropic <small>ivoire, argile, aplats sourds</small></h3>
+        <p>Fond ivoire chaud, encre presque noire, une argile en accent rare, et quelques teintes sourdes (bleu, vert, gris chaud) posées en aplats. Les illustrations sont tracées à la main, en noir, et les couleurs sont légèrement décalées du trait, comme une impression mal calée. Aucun dégradé.</p>
+        <ol class="recette"><li>Fond <code>#F0EEE6</code> ou <code>#FAF9F5</code>, encre <code>#141413</code> : jamais de blanc ni de noir purs.</li><li>Une seule couleur vive, l'argile, en petite quantité.</li><li>Trait irrégulier (ici un filtre de bruit léger), aplats décalés de quelques pixels.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#141413"></i>#141413</span><span class="chip"><i style="background:#FAF9F5"></i>#FAF9F5</span><span class="chip"><i style="background:#F0EEE6"></i>#F0EEE6</span><span class="chip"><i style="background:#D97757"></i>#D97757</span><span class="chip"><i style="background:#6A9BCC"></i>#6A9BCC</span><span class="chip"><i style="background:#788C5D"></i>#788C5D</span><span class="chip"><i style="background:#B0AEA5"></i>#B0AEA5</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>La chaleur par les neutres (ivoire, encre brune) plutôt que par l'accent, et le décalage trait/couleur qui donne un air fait main.</div><div class="no"><b>À ne pas copier</b>Leurs polices (Styrene, Tiempos : payantes ; Poppins et Lora en remplacement libre) et leur style d'illustration.</div></div>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-mc">
+        <h4>Une couleur.<br>Une voix.</h4>
+        <p>Une seule couleur forte occupe tout l'espace ; le noir chaud fait le reste.</p>
+        <button class="btn" type="button">Commencer</button>
+        <svg viewBox="0 0 200 120" fill="none" aria-hidden="true"><path d="M10 90 C 30 20, 60 20, 70 70 S 110 120, 120 60 S 160 0, 190 40" stroke="#241C15" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="96" r="12" stroke="#241C15" stroke-width="4"/></svg>
+      </div>
+      <div class="body">
+        <h3>Mailchimp <small>une couleur-signature</small></h3>
+        <p>Depuis 2018 : un jaune vif (« Cavendish ») et un noir brun (« Peppercorn »), le reste en blanc ou crème. Le jaune remplit des sections entières ; les illustrations sont au trait, avec de l'humour.</p>
+        <ol class="recette"><li>Une couleur très lumineuse, utilisée en grands aplats et jamais en texte.</li><li>Un noir chaud pour le texte et le trait.</li><li>Une serif expressive pour les titres.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#FFE01B"></i>#FFE01B</span><span class="chip"><i style="background:#241C15"></i>#241C15</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Une couleur qui couvre des écrans entiers devient une marque à elle seule. Elle doit être claire pour porter le texte noir.</div><div class="no"><b>À ne pas copier</b>Ce jaune avec ce noir brun.</div></div>
+      </div>
+    </article>
+
+    <article class="site" style="grid-column:1/-1">
+      <div class="demo d-fig" style="min-height:240px">
+        <div style="background:#F24E1E"><i style="border-radius:50%"></i>Sélection<small>#F24E1E</small></div>
+        <div style="background:#FF7262"><i style="border-radius:20%"></i>Commentaire<small>#FF7262</small></div>
+        <div style="background:#A259FF"><i style="clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)"></i>Composant<small>#A259FF</small></div>
+        <div style="background:#1ABCFE"><i style="border-radius:50% 50% 0 0"></i>Prototype<small>#1ABCFE</small></div>
+        <div style="background:#0ACF83"><i style="clip-path:polygon(50% 0,100% 100%,0 100%)"></i>Validé<small>#0ACF83</small></div>
+      </div>
+      <div class="body">
+        <h3>Figma <small>juxtaposition de couleurs pures</small></h3>
+        <p>Cinq couleurs saturées, posées côte à côte et jamais mélangées. Dans l'outil, une couleur correspond à une fonction (le violet signale par exemple les composants). Les rôles affichés ici sont des exemples, pas ceux de Figma.</p>
+        <ol class="recette"><li>Des couleurs de luminosité proche, de teintes très éloignées : aucune ne domine.</li><li>Chaque couleur reçoit un rôle fixe.</li><li>Fond blanc, texte noir : les couleurs ne portent jamais de texte long.</li></ol>
+        <div class="take"><div class="yes"><b>À emprunter</b>Une couleur = un rôle. Pour un portfolio : une couleur par type de projet, qui suit le projet partout (carte, page, transition).</div><div class="no"><b>À ne pas copier</b>Les cinq couleurs du logo, rangées en colonne.</div></div>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<!-- ============ 07 ============ -->
+<section class="fam" id="f7"><div class="wrap">
+  <div class="fam-head"><div class="n">07</div><h2>Épaisseur sans dégradé</h2><p>Pas de lumière, pas de flou : la profondeur vient d'un deuxième ton posé en dessous. Une couleur devient une paire (face et tranche), ou une ombre noire dure.</p></div>
+  <div class="sites">
+
+    <article class="site">
+      <div class="demo d-duo">
+        <div class="duo-row"><button class="duo" type="button" style="--c:#58CC02">Continuer</button><button class="duo" type="button" style="--c:#1CB0F6">Vérifier</button><button class="duo ghost" type="button">Passer</button></div>
+        <div class="duo-pairs"><span style="--c:#58CC02"></span><span style="--c:#1CB0F6"></span><span style="--c:#FF4B4B"></span><span style="--c:#FFC800"></span><span style="--c:#CE82FF"></span><span style="--c:#FF9600"></span></div>
+        <span class="hint" style="color:#777">Appuie sur un bouton</span>
+      </div>
+      <div class="body">
+        <h3>Duolingo <small>paires de tons</small></h3>
+        <p>Couleurs franches en aplats, et chaque bouton a une tranche plus sombre en dessous : il a une épaisseur. Quand on appuie, il s'enfonce et la tranche disparaît. Aucun dégradé, aucune ombre floue.</p>
+        <ol class="recette"><li>Une couleur vive par fonction (vert = continuer, bleu = information, rouge = erreur).</li><li>La tranche = la même couleur, plus sombre. Ici calculée : couleur + 20 % de noir en OKLCH.</li><li>Appui : le bouton descend de la hauteur de la tranche.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#58CC02"></i>#58CC02</span><span class="chip"><i style="background:#1CB0F6"></i>#1CB0F6</span><span class="chip"><i style="background:#FF4B4B"></i>#FF4B4B</span><span class="chip"><i style="background:#FFC800"></i>#FFC800</span><span class="chip"><i style="background:#CE82FF"></i>#CE82FF</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Calculer la tranche à partir de la couleur (<code>color-mix</code>) : une seule valeur à choisir par couleur, la profondeur suit.</div><div class="no"><b>À ne pas copier</b>Ce vert et l'air de jeu pour enfants, s'il ne correspond pas au projet.</div></div>
+        <details><summary>CSS</summary><pre>.btn{ --tranche: color-mix(in oklch, var(--c), black 20%);
+  background: var(--c); box-shadow: 0 5px 0 var(--tranche); }
+.btn:active{ transform: translateY(5px); box-shadow: 0 0 0 var(--tranche); }</pre></details>
+      </div>
+    </article>
+
+    <article class="site">
+      <div class="demo d-gum">
+        <div class="gum" style="--c:#FF90E8"><b>Rose</b>Bordure noire, ombre dure.</div>
+        <div class="gum" style="--c:#FFC900"><b>Jaune</b>Survole, puis clique.</div>
+        <div class="gum" style="--c:#90A8ED"><b>Bleu</b>L'ombre ne floute jamais.</div>
+        <div class="gum" style="--c:#fff"><b>Blanc</b>Même règle pour tous.</div>
+      </div>
+      <div class="body">
+        <h3>Gumroad <small>néo-brutalisme</small></h3>
+        <p>Couleurs bonbon en aplats, contours noirs épais et ombres noires décalées sans aucun flou. La carte se soulève au survol et s'écrase au clic. Les couleurs ne se mélangent jamais : le noir les sépare toutes.</p>
+        <ol class="recette"><li>Bordure noire de 2 px sur tout.</li><li>Ombre = rectangle noir décalé (4 px, 4 px), flou nul.</li><li>Survol : l'objet monte et l'ombre s'allonge ; clic : tout s'écrase.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#FF90E8"></i>#FF90E8</span><span class="chip"><i style="background:#FFC900"></i>#FFC900 ≈</span><span class="chip"><i style="background:#000"></i>#000000</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Le noir comme joint : des couleurs qui se heurteraient deviennent compatibles quand un trait noir les sépare.</div><div class="no"><b>À ne pas copier</b>Le rose bonbon avec cette police : très reconnaissable.</div></div>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<!-- ============ 08 ============ -->
+<section class="fam" id="f8"><div class="wrap">
+  <div class="fam-head"><div class="n">08</div><h2>Couleur qui réagit</h2><p>Le mélange dépend du visiteur : la position de la souris déplace le centre du dégradé. La couleur devient un retour tactile. (Linear et Telegram, plus haut, en font aussi partie.)</p></div>
+  <div class="sites">
+    <article class="site" style="grid-column:1/-1">
+      <div class="demo d-air" id="demo-air" style="min-height:260px">
+        <button class="air" type="button" id="air">Réserver</button>
+        <p>Déplace la souris sur le bouton : le cœur clair du dégradé suit le curseur.</p>
+      </div>
+      <div class="body">
+        <h3>Airbnb <small>dégradé qui suit le doigt</small></h3>
+        <p>Le bouton principal (« Réserver ») est un dégradé radial de six roses-rouges, deux fois plus grand que le bouton. Sa position suit la souris : la partie claire glisse sous le curseur.</p>
+        <ol class="recette"><li>Dégradé radial de la marque (#FF385C) vers un rouge framboise sombre.</li><li><code>background-size: 200% 200%</code> : on n'en voit qu'un quart.</li><li>Deux variables (x et y de la souris, en %) déplacent <code>background-position</code>.</li></ol>
+        <div class="chips"><span class="chip"><i style="background:#FF385C"></i>#FF385C</span><span class="chip"><i style="background:#E61E4D"></i>#E61E4D</span><span class="chip"><i style="background:#D70466"></i>#D70466</span><span class="chip"><i style="background:#BD1E59"></i>#BD1E59</span></div>
+        <div class="take"><div class="yes"><b>À emprunter</b>Réserver l'effet au seul bouton qui compte : la couleur dit « c'est ici ».</div><div class="no"><b>À ne pas copier</b>Le rose Airbnb sur un bouton « Réserver ».</div></div>
+        <details><summary>CSS + 3 lignes de JS</summary><pre>.cta{ background-image: radial-gradient(circle at center, #FF385C 0%, #E61E4D 27.5%,
+    #E31C5F 40%, #D70466 57.5%, #BD1E59 75%, #BD1E59 100%);
+  background-size: 200% 200%;
+  background-position: calc((100 - var(--mx)) * 1%) calc((100 - var(--my)) * 1%); }
+cta.onpointermove = e =&gt; { const r = cta.getBoundingClientRect();
+  cta.style.setProperty('--mx', (e.clientX - r.left) / r.width * 100);
+  cta.style.setProperty('--my', (e.clientY - r.top) / r.height * 100); };</pre></details>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<!-- ============ Atelier ============ -->
+<section class="atelier" id="atelier"><div class="wrap">
+  <div class="fam-head"><div class="n">→</div><h2>Atelier</h2><p>Choisis une de tes six palettes (celles du laboratoire) et une des huit techniques. L'aperçu se recompose ; à droite, le contrôle de lisibilité (contraste WCAG), une simulation des daltonismes, et les jetons CSS à copier.</p></div>
+  <div class="at-ui">
+    <div>
+      <div class="pick-l">Palette</div><div class="pick" id="pk-pal"></div>
+      <div class="pick-l">Technique</div><div class="pick" id="pk-tec"></div>
+      <div id="prev" aria-live="polite"><div id="atband"><canvas id="cv-at" aria-hidden="true"></canvas></div><div id="atx"></div></div>
+    </div>
+    <aside class="at-side">
+      <div><h4>Contraste du texte</h4><div class="ratio" id="ratios" style="margin-top:10px"></div></div>
+      <div><h4>Vision simulée</h4><div class="vis" id="vis" style="margin-top:10px"></div></div>
+      <div><h4>Les 4 couleurs restent-elles distinctes ?</h4><div class="dist" id="dist" style="margin-top:10px"></div><p style="margin:8px 0 0;font-size:12px;color:var(--dim)">Plus petit écart entre deux des quatre couleurs (distance OKLab). Sous 0,06 : risque de confusion ; sous 0,10 : proches. Seuils indicatifs.</p></div>
+      <div><h4>Jetons</h4><pre id="tokens"></pre><button type="button" id="copy" style="margin-top:8px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:7px 12px">Copier les jetons</button></div>
+    </aside>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">Reconstructions de techniques, faites de mémoire : aucun logo, aucun texte ni aucune image des sites cités. Les noms de sites servent à situer la technique. Polices : Google Fonts, sous licence libre ; les polices propriétaires des sites sont remplacées. <a href="laboratoire.html">Retour au laboratoire</a>.</div></footer>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const hex2rgb = h => { h=h.replace('#',''); if(h.length===3) h=[...h].map(c=>c+c).join(''); const n=parseInt(h,16); return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]; };
+
+/* ---------- champ WebGL (Stripe + atelier) ---------- */
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 u_r; uniform float u_t; uniform float u_ok;
+uniform vec3 u_c0; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3;
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1./6.,1./3.); const vec4 D=vec4(0.,.5,1.,2.);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+  float n_=.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.+1.; vec4 s1=floor(b1)*2.+1.; vec4 sh=-step(h,vec4(0.));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.); m=m*m;
+  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+vec3 toOk(vec3 c){ c=pow(c,vec3(2.2));
+  float l=.4122214708*c.r+.5363325363*c.g+.0514459929*c.b;
+  float m=.2119034982*c.r+.6806995451*c.g+.1073969566*c.b;
+  float s=.0883024619*c.r+.2817188376*c.g+.6299787005*c.b;
+  l=pow(max(l,0.),1./3.); m=pow(max(m,0.),1./3.); s=pow(max(s,0.),1./3.);
+  return vec3(.2104542553*l+.7936177850*m-.0040720468*s, 1.9779984951*l-2.4285922050*m+.4505937099*s, .0259040371*l+.7827717662*m-.8086757660*s); }
+vec3 fromOk(vec3 c){
+  float l=c.x+.3963377774*c.y+.2158037573*c.z; float m=c.x-.1055613458*c.y-.0638541728*c.z; float s=c.x-.0894841775*c.y-1.2914855480*c.z;
+  l=l*l*l; m=m*m*m; s=s*s*s;
+  vec3 r=vec3(4.0767416621*l-3.3077115913*m+.2309699292*s, -1.2684380046*l+2.6097574011*m-.3413193965*s, -.0041960863*l-.7034186147*m+1.7076147010*s);
+  return pow(clamp(r,0.,1.),vec3(1./2.2)); }
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_r; vec2 p=vec2(uv.x*u_r.x/u_r.y,uv.y)*1.1; float t=u_t;
+  float n1=snoise(vec3(p*vec2(.6,1.2),t*.05));
+  float n2=snoise(vec3(p*vec2(1.,.7)+5.,t*.04));
+  float n3=snoise(vec3(p*.8-9.,t*.06));
+  vec3 a=u_c0,b=u_c1,c=u_c2,d=u_c3;
+  if(u_ok>.5){a=toOk(a);b=toOk(b);c=toOk(c);d=toOk(d);}
+  vec3 col=mix(a,b,smoothstep(-.3,.5,n1));
+  col=mix(col,c,smoothstep(-.1,.6,n2)*.9);
+  col=mix(col,d,smoothstep(.05,.7,n3)*.85);
+  if(u_ok>.5) col=fromOk(col);
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+class Field{
+  constructor(cv){
+    this.cv=cv; this.ok=1; this.t0=performance.now()-Math.random()*60000; this.visible=false;
+    const gl=cv.getContext('webgl',{antialias:false}); if(!gl){cv.closest('.demo,#prev')?.classList.add('nogl');return}
+    this.gl=gl; const prog=gl.createProgram();
+    [[gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'],[gl.FRAGMENT_SHADER,FS]].forEach(([type,src])=>{
+      const sh=gl.createShader(type); gl.shaderSource(sh,src); gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) console.error('Shader :',gl.getShaderInfoLog(sh));
+      gl.attachShader(prog,sh); });
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const loc=gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    this.u={}; ['r','t','ok','c0','c1','c2','c3'].forEach(n=>this.u[n]=gl.getUniformLocation(prog,'u_'+n));
+    new IntersectionObserver(e=>{this.visible=e[0].isIntersecting; if(this.visible) this.loop()}).observe(cv);
+  }
+  setColors(arr){this.cols=arr.map(hex2rgb); this.draw()}
+  draw(){
+    const gl=this.gl; if(!gl||!this.cols) return;
+    const d=Math.min(devicePixelRatio||1,1.5), w=Math.max(1,this.cv.clientWidth*d|0), h=Math.max(1,this.cv.clientHeight*d|0);
+    if(this.cv.width!==w||this.cv.height!==h){this.cv.width=w;this.cv.height=h}
+    gl.viewport(0,0,w,h); gl.uniform2f(this.u.r,w,h);
+    gl.uniform1f(this.u.t,RM?30:(performance.now()-this.t0)/1000); gl.uniform1f(this.u.ok,this.ok);
+    this.cols.forEach((c,i)=>gl.uniform3fv(this.u['c'+i],c));
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  loop(){ if(this.raf) return; const f=()=>{this.raf=0; if(!this.visible) return; this.draw(); if(!RM) this.raf=requestAnimationFrame(f)}; f(); }
+}
+const fStripe=new Field($('#cv-stripe')); fStripe.setColors(['#EF008F','#6EC3F4','#7038FF','#FFBA27']);
+document.querySelectorAll('#demo-stripe [data-ok]').forEach(b=>b.onclick=()=>{
+  fStripe.ok=+b.dataset.ok; fStripe.draw();
+  document.querySelectorAll('#demo-stripe [data-ok]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+});
+
+/* ---------- Arc ---------- */
+$('#arc-h').oninput=e=>{const h=+e.target.value; const d=$('#demo-arc'); d.style.setProperty('--g1',`oklch(.62 .16 ${h})`); d.style.setProperty('--g2',`oklch(.42 .14 ${h+40})`)};
+
+/* ---------- Telegram ---------- */
+(()=>{
+  const cv=$('#cv-tg'), ctx=cv.getContext('2d'), W=50, H=50, img=ctx.createImageData(W,H);
+  const P=[[.8,.1],[.6,.2],[.35,.25],[.25,.6],[.2,.9],[.4,.8],[.65,.75],[.75,.4]];
+  const C=['#DBDDBB','#6BA587','#D5D88D','#88B884'].map(hex2rgb);
+  let phase=0, from=null, start=0;
+  const at=ph=>C.map((_,i)=>P[(ph+i*2)%8]);
+  function paint(pts){
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      let r=0,g=0,b=0,t=0; const u=x/W, v=y/H;
+      for(let i=0;i<4;i++){const d=Math.max(0,.9-Math.hypot(u-pts[i][0],v-pts[i][1]))**4; r+=C[i][0]*d; g+=C[i][1]*d; b+=C[i][2]*d; t+=d}
+      const k=(y*W+x)*4; img.data[k]=r/t*255; img.data[k+1]=g/t*255; img.data[k+2]=b/t*255; img.data[k+3]=255;
+    }
+    ctx.putImageData(img,0,0);
+  }
+  paint(at(0));
+  const ease=t=>1-Math.pow(1-t,3);
+  function step(now){
+    const k=Math.min(1,(now-start)/600), e=ease(k), a=from, b=at(phase);
+    paint(a.map((p,i)=>[p[0]+(b[i][0]-p[0])*e,p[1]+(b[i][1]-p[1])*e]));
+    if(k<1) requestAnimationFrame(step);
+  }
+  const msgs=['Il tourne d’un cran.','Encore un.','Les couleurs changent de place.','Toujours quatre points.','Huit positions possibles.'];
+  let mi=0;
+  $('#tg-send').onclick=()=>{
+    from=at(phase); phase=(phase+1)%8; start=performance.now();
+    if(RM) paint(at(phase)); else requestAnimationFrame(step);
+    const bub=$('#tg-bub'), s=document.createElement('span'); s.textContent=msgs[mi++%msgs.length]; bub.appendChild(s);
+    while(bub.children.length>4) bub.firstElementChild.remove();
+  };
+})();
+
+/* ---------- Linear : projecteur ---------- */
+$('#demo-lin').addEventListener('pointermove',e=>{
+  document.querySelectorAll('#demo-lin .lin-card').forEach(c=>{const r=c.getBoundingClientRect(); c.style.setProperty('--x',(e.clientX-r.left)+'px'); c.style.setProperty('--y',(e.clientY-r.top)+'px')});
+});
+
+/* ---------- Instagram / Gemini ---------- */
+$('#ig-show').onclick=e=>{const on=$('#demo-ig').classList.toggle('show'); e.target.setAttribute('aria-pressed',on)};
+$('#gem-replay').onclick=()=>{const g=$('#gem'); g.style.animation='none'; g.offsetWidth; g.style.animation=''};
+
+/* ---------- Bichromie ---------- */
+function setDuo(id,dark,light){
+  const a=hex2rgb(dark), b=hex2rgb(light), f=document.getElementById(id);
+  ['R','G','B'].forEach((ch,i)=>f.querySelector('feFunc'+ch).setAttribute('tableValues',`${a[i].toFixed(3)} ${b[i].toFixed(3)}`));
+}
+const PAIRS=[['#191414','#1ED760','Vert / noir'],['#1E3264','#F037A5','Bleu nuit / rose'],['#4100F5','#CDF564','Violet / citron'],['#7A1F1F','#FFB0A0','Bordeaux / pêche']];
+PAIRS.forEach(([d,l,n],i)=>{const b=document.createElement('button'); b.type='button'; b.textContent=n; b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{setDuo('duo-sp',d,l); $('#demo-sp').style.setProperty('--hi',l); $('#demo-sp').style.background=d; document.querySelectorAll('#sp-pairs button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+  $('#sp-pairs').appendChild(b)});
+setDuo('duo-sp',PAIRS[0][0],PAIRS[0][1]);
+
+/* ---------- Airbnb ---------- */
+$('#air').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx',(e.clientX-r.left)/r.width*100); e.currentTarget.style.setProperty('--my',(e.clientY-r.top)/r.height*100)});
+
+/* =========================================================
+   ATELIER
+   ========================================================= */
+const PAL=[
+ {id:'argile',n:'Argile & Ivoire',bg:'#F0EDE4',surf:'#FAF8F3',ink:'#1F1E1B',dim:'#6E695E',c1:'#D97757',on1:'#1F1E1B',mix:['#D97757','#D4A27F','#7D8B5F','#B9C9D9'],fd:"'Fraunces',serif",fw:400,fb:"'Instrument Sans',sans-serif"},
+ {id:'riso',n:'Surimpression',bg:'#F6F1E7',surf:'#FFFDF8',ink:'#16151A',dim:'#5F5A66',c1:'#FF48B0',on1:'#16151A',mix:['#FF48B0','#0078BF','#FFE800','#5A2E8C'],fd:"'Syne',sans-serif",fw:800,fb:"'Space Grotesk',sans-serif"},
+ {id:'aube',n:'Aube chromatique',bg:'#FBEFE6',surf:'#FFF8F2',ink:'#2A1E3A',dim:'#6E5F78',c1:'#8B5CF6',on1:'#FFFFFF',mix:['#FFB38A','#C9A7FF','#7FD6C8','#FF8FB1'],fd:"'Bricolage Grotesque',sans-serif",fw:800,fb:"'Bricolage Grotesque',sans-serif"},
+ {id:'phos',n:'Phosphore',bg:'#0B0A16',surf:'#14122A',ink:'#EDEBFF',dim:'#9A96C2',c1:'#C6FF3D',on1:'#0B0A16',mix:['#C6FF3D','#6E4BFF','#FF3DCB','#9A96C2'],fd:"'Unbounded',sans-serif",fw:900,fb:"'IBM Plex Mono',monospace"},
+ {id:'pig',n:'Pigments',bg:'#F2EDE1',surf:'#FBF8F1',ink:'#1E1C18',dim:'#6A6457',c1:'#2F4B7C',on1:'#FBF8F1',mix:['#2F4B7C','#C8963E','#A33B3B','#9DAA8C'],fd:"'Cormorant Garamond',serif",fw:600,fb:"'Work Sans',sans-serif"},
+ {id:'bau',n:'Géométrie primaire',bg:'#EFE9DD',surf:'#F8F4EC',ink:'#111111',dim:'#5E5A52',c1:'#E8442E',on1:'#FFFFFF',mix:['#1F4FD8','#F2C230','#E8442E','#2E7D4F'],fd:"'Archivo Black',sans-serif",fw:400,fb:"'Space Grotesk',sans-serif"}
+];
+/* luminance WCAG */
+const lin=c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+const L=h=>{const [r,g,b]=hex2rgb(h).map(lin); return .2126*r+.7152*g+.0722*b};
+const CR=(a,b)=>{const x=L(a),y=L(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const darkOf=P=>L(P.bg)<L(P.ink)?P.bg:P.ink, lightOf=P=>L(P.bg)<L(P.ink)?P.ink:P.bg;
+
+const hero=(P,o={})=>`<div class="at-h" style="color:${o.ink||P.ink}"><small style="color:${o.dim||P.dim}">${o.k||'Kone Mohamed Khalil · développeur'}</small><h3 style="font-family:${P.fd};font-weight:${P.fw}">${o.h||'Je construis le logiciel'}</h3><p style="font-family:${P.fb};color:${o.dim||P.dim}">${o.p||'et je montre ici, pas à pas, comment il fonctionne.'}</p></div>`;
+
+const TEC=[
+ {id:'champ',n:'Champ de couleurs',d:'#7038FF',src:'Stripe',
+  r:P=>({bg:P.bg,band:true,html:hero(P)})},
+ {id:'lumiere',n:'Lumière sur le noir',d:'#5E6AD2',src:'Linear',
+  r:P=>{const dk=darkOf(P), lt=lightOf(P);
+    return {bg:dk,html:`<div style="position:absolute;left:50%;top:-35%;width:110%;height:85%;transform:translateX(-50%);background:radial-gradient(closest-side,color-mix(in oklch,${P.mix[0]} 45%,transparent),transparent)"></div>
+    <div style="position:absolute;right:-10%;bottom:-30%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,color-mix(in oklch,${P.mix[1]} 35%,transparent),transparent)"></div>
+    ${hero(P,{ink:lt,dim:`color-mix(in oklch,${lt} 62%,${dk})`,h:`<span style="background:linear-gradient(180deg,${lt} 35%,color-mix(in oklch,${lt} 45%,${P.mix[0]}));-webkit-background-clip:text;background-clip:text;color:transparent">Je construis le logiciel</span>`})}`}}},
+ {id:'degrade',n:'Dégradés dans les mots',d:'#FF0080',src:'Vercel',
+  r:P=>{const g=(a,b)=>`background:linear-gradient(90deg in oklch,${a},${b});-webkit-background-clip:text;background-clip:text;color:transparent`;
+    return {bg:P.bg,html:hero(P,{h:`<span style="${g(P.mix[0],P.mix[1])}">Concevoir.</span> <span style="${g(P.mix[1],P.mix[2])}">Construire.</span> <span style="${g(P.mix[2],P.mix[3])}">Livrer.</span>`})}}},
+ {id:'bichromie',n:'Bichromie',d:'#1ED760',src:'Spotify',
+  r:P=>{const dk=darkOf(P), lt=[...P.mix].sort((a,b)=>L(b)-L(a))[0]; setDuo('duo-at',dk,lt);
+    return {bg:dk,html:`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%"><g filter="url(#duo-at)"><use href="#scene"/></g></svg>
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,${dk} 0,color-mix(in oklch,${dk} 70%,transparent) 45%,transparent 75%)"></div>${hero(P,{ink:lt,dim:`color-mix(in oklch,${lt} 75%,${dk})`})}`}}},
+ {id:'aplats',n:'Aplats et retenue',d:'#D97757',src:'Anthropic',
+  r:P=>({bg:P.bg,html:`<svg viewBox="0 0 400 250" style="position:absolute;right:2%;bottom:4%;width:52%" aria-hidden="true">
+    <circle cx="110" cy="150" r="54" fill="${P.mix[0]}"/><rect x="190" y="70" width="90" height="90" rx="12" fill="${P.mix[1]}"/><path d="M290 210 l46-80 l46 80z" fill="${P.mix[2]}"/><ellipse cx="200" cy="215" rx="60" ry="18" fill="${P.mix[3]}"/>
+    <g fill="none" stroke="${P.ink}" stroke-width="2.6" stroke-linecap="round" filter="url(#wob)"><circle cx="118" cy="142" r="54"/><rect x="198" y="62" width="90" height="90" rx="12"/><path d="M298 202 l46-80 l46 80z"/><path d="M60 228 C120 246 260 246 380 226"/></g></svg>${hero(P)}`})},
+ {id:'epaisseur',n:'Épaisseur sans dégradé',d:'#58CC02',src:'Duolingo, Gumroad',
+  r:P=>{const on=c=>CR(c,'#ffffff')>=CR(c,'#111111')?'#ffffff':'#111111';
+    const btn=(c,t)=>`<span style="display:inline-block;margin:0 10px 12px 0;padding:13px 18px;border-radius:14px;background:${c};color:${on(c)};font:700 13px/1 ${P.fb};letter-spacing:.04em;text-transform:uppercase;box-shadow:0 5px 0 color-mix(in oklch,${c},black 22%)">${t}</span>`;
+    return {bg:P.bg,html:hero(P,{p:`<span style="display:block;margin:18px 0 0">${btn(P.mix[0],'Voir le projet')}${btn(P.mix[1],'Écrire')}</span><span style="display:inline-block;margin-top:4px;padding:12px 14px;background:${P.surf};border:2px solid ${P.ink};border-radius:6px;box-shadow:5px 5px 0 ${P.ink};color:${P.ink};font:500 14px ${P.fb}">Carte à ombre dure</span>`})}}},
+ {id:'reactive',n:'Couleur qui réagit',d:'#FF385C',src:'Airbnb',
+  r:P=>({bg:P.bg,react:true,html:hero(P,{k:'Bouge la souris dans l’aperçu'})})},
+ {id:'matiere',n:'Matière (verre teinté)',d:'#0F6CBD',src:'Fluent',
+  r:P=>({bg:P.bg,html:`<i style="position:absolute;width:44%;aspect-ratio:1;border-radius:50%;background:${P.mix[0]};left:4%;top:4%"></i><i style="position:absolute;width:40%;aspect-ratio:1;border-radius:50%;background:${P.mix[1]};right:4%;top:20%"></i><i style="position:absolute;width:36%;aspect-ratio:1;border-radius:50%;background:${P.mix[2]};left:30%;bottom:-14%"></i>
+    <div style="position:absolute;inset:9% 22% 11% 5%;border-radius:20px;-webkit-backdrop-filter:blur(28px) saturate(1.2);backdrop-filter:blur(28px) saturate(1.2);background:var(--grain),color-mix(in oklch,${P.surf} 62%,transparent);background-size:140px,auto;box-shadow:inset 0 0 0 1px color-mix(in oklch,${lightOf(P)} 40%,transparent),0 20px 40px -24px rgb(0 0 0/.4)"></div>${hero(P)}`})}
+];
+
+let cur={p:PAL[0],t:TEC[0],v:'none'};
+const fAt=new Field($('#cv-at'));
+const prev=$('#prev'), atx=$('#atx'), band=$('#atband');
+
+function render(){
+  const P=cur.p, out=cur.t.r(P);
+  prev.style.background=out.bg; atx.innerHTML=out.html;
+  band.style.display=out.band?'block':'none';
+  if(out.band){fAt.ok=1; fAt.setColors(P.mix)}
+  prev.onpointermove=out.react?e=>{const r=prev.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+    prev.style.background=`radial-gradient(circle at ${x}% ${y}%, ${P.mix[0]} 0, color-mix(in oklch,${P.mix[0]},${P.mix[1]}) 18%, color-mix(in oklch,${P.mix[1]} 40%,${P.bg}) 40%, ${P.bg} 72%)`}:null;
+  if(out.react) prev.style.background=`radial-gradient(circle at 70% 60%, ${P.mix[0]} 0, color-mix(in oklch,${P.mix[0]},${P.mix[1]}) 18%, color-mix(in oklch,${P.mix[1]} 40%,${P.bg}) 40%, ${P.bg} 72%)`;
+  prev.style.filter=cur.v==='none'?'':`url(#v-${cur.v})`;
+  checks(P); tokens(P);
+}
+
+function badge(r,large){const ok=r>=4.5, mid=r>=3; return `<span class="badge ${ok?'ok':mid?'mid':'ko'}">${ok?'AA':mid?'AA grand texte':'Insuffisant'}</span>`}
+function checks(P){
+  const rows=[[P.ink,P.bg,'Texte / fond'],[P.dim,P.bg,'Texte secondaire / fond'],[P.c1,P.bg,'Accent en texte / fond'],[P.on1,P.c1,'Texte sur accent']];
+  $('#ratios').innerHTML=rows.map(([f,b,n])=>{const r=CR(f,b); return `<i style="background:${b};color:${f}">Aa</i><span>${n}<br><b>${r.toFixed(2)} : 1</b></span>${badge(r)}`}).join('');
+  /* distances OKLab sous simulation */
+  const M={none:null,protan:[[.152286,1.052583,-.204868],[.114503,.786281,.099216],[-.003882,-.048116,1.051998]],deutan:[[.367322,.860646,-.227968],[.280085,.672501,.047413],[-.01182,.04294,.968881]],tritan:[[1.255528,-.076749,-.178779],[-.078411,.930809,.147602],[.004733,.691367,.3039]],achro:[[.2126,.7152,.0722],[.2126,.7152,.0722],[.2126,.7152,.0722]]};
+  const N={none:'Vision normale',protan:'Protanopie',deutan:'Deutéranopie',tritan:'Tritanopie',achro:'Achromatopsie'};
+  const ok=c=>{const l=.4122214708*c[0]+.5363325363*c[1]+.0514459929*c[2], m=.2119034982*c[0]+.6806995451*c[1]+.1073969566*c[2], s=.0883024619*c[0]+.2817188376*c[1]+.6299787005*c[2];
+    const [a,b,d]=[l,m,s].map(Math.cbrt); return [.2104542553*a+.793617785*b-.0040720468*d,1.9779984951*a-2.428592205*b+.4505937099*d,.0259040371*a+.7827717662*b-.808675766*d]};
+  $('#dist').innerHTML=Object.keys(M).map(k=>{
+    const pts=P.mix.map(h=>{let c=hex2rgb(h).map(lin); if(M[k]) c=M[k].map(row=>Math.min(1,Math.max(0,row[0]*c[0]+row[1]*c[1]+row[2]*c[2]))); return ok(c)});
+    let min=9,pair='';
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1],pts[i][2]-pts[j][2]); if(d<min){min=d;pair=`${i+1}–${j+1}`}}
+    const cls=min<.06?'ko':min<.1?'mid':'ok';
+    return `<div><span>${N[k]}</span><span class="badge ${cls}">${min.toFixed(3)} · couleurs ${pair}</span></div>`}).join('');
+}
+function tokens(P){
+  const t=`/* ${P.n} × ${cur.t.n} (façon ${cur.t.src}) */
+:root{
+  --fond: ${P.bg};
+  --surface: ${P.surf};
+  --encre: ${P.ink};
+  --encre-2: ${P.dim};
+  --accent: ${P.c1};
+  --sur-accent: ${P.on1};
+  --m1: ${P.mix[0]}; --m2: ${P.mix[1]};
+  --m3: ${P.mix[2]}; --m4: ${P.mix[3]};
+  --tranche: color-mix(in oklch, var(--m1), black 20%);
+  --halo: color-mix(in oklch, var(--m1) 40%, transparent);
+  --titre: ${P.fd};
+  --texte: ${P.fb};
+}`;
+  $('#tokens').textContent=t;
+}
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText($('#tokens').textContent); e.target.textContent='Copié'}catch{e.target.textContent='Copie impossible ici'} setTimeout(()=>e.target.textContent='Copier les jetons',1600)};
+
+function pickers(){
+  $('#pk-pal').innerHTML=''; $('#pk-tec').innerHTML=''; $('#vis').innerHTML='';
+  PAL.forEach(p=>{const b=document.createElement('button'); b.type='button'; b.style.setProperty('--d',p.c1); b.innerHTML=`<i></i>${p.n}`; b.setAttribute('aria-pressed',p===cur.p); b.onclick=()=>{cur.p=p; pickers(); render()}; $('#pk-pal').appendChild(b)});
+  TEC.forEach(t=>{const b=document.createElement('button'); b.type='button'; b.style.setProperty('--d',t.d); b.innerHTML=`<i></i>${t.n}`; b.title='façon '+t.src; b.setAttribute('aria-pressed',t===cur.t); b.onclick=()=>{cur.t=t; pickers(); render()}; $('#pk-tec').appendChild(b)});
+  [['none','Normale'],['protan','Protanopie'],['deutan','Deutéranopie'],['tritan','Tritanopie'],['achro','Sans couleur']].forEach(([k,n])=>{const b=document.createElement('button'); b.type='button'; b.textContent=n; b.setAttribute('aria-pressed',k===cur.v); b.onclick=()=>{cur.v=k; pickers(); render()}; $('#vis').appendChild(b)});
+}
+pickers(); render();
+addEventListener('resize',()=>{fStripe.draw(); fAt.draw()});
+</script>
+</body>
+</html>

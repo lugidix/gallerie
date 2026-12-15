@@ -1,0 +1,221 @@
+/* ============================================================
+   STYLE ANTHROPIC — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Couleurs tirées des consignes de marque publiques.
+   Polices payantes remplacées : Styrene → Poppins, Tiempos → Lora.
+   Règle d'or : rien ne se mélange par calcul (ni dégradé, ni ombre).
+   ============================================================ */
+
+:root {
+  /* --- Couleurs : neutres chauds (la chaleur vient d'ici) --- */
+  --an-dark: #141413;          /* encre : jamais de noir pur */
+  --an-light: #faf9f5;         /* fond principal : jamais de blanc pur */
+  --an-ivory: #f0eee6;         /* fond de section, cadre d'illustration */
+  --an-gray-light: #e8e6dc;    /* cartes */
+  --an-gray: #b0aea5;          /* gris chaud : soulignements, illustrations */
+  --an-text-2: #5e5d59;        /* ≈ texte secondaire (6,3:1 sur #FAF9F5) */
+  --an-line: #d8d5ca;          /* ≈ filet plein, sans transparence */
+
+  /* --- Couleurs : accents --- */
+  --an-clay: #d97757;          /* argile : accent rare (≈ 5–10 % d'un écran) */
+  --an-blue: #6a9bcc;          /* illustrations et pastilles seulement */
+  --an-green: #788c5d;         /* illustrations et pastilles seulement */
+  --an-kraft: #d4a27f;         /* ≈ illustrations */
+  --an-manilla: #ebdbbc;       /* ≈ illustrations */
+
+  /* --- Typographie --- */
+  --an-font-display: "Poppins", "Helvetica Neue", Arial, sans-serif;  /* remplace Styrene */
+  --an-font-text: "Lora", Georgia, "Times New Roman", serif;          /* remplace Tiempos */
+  --an-h1-size: clamp(40px, 5.6vw, 72px);
+  --an-h2-size: clamp(28px, 3.6vw, 44px);
+  --an-h3-size: 20px;
+  --an-body-size: clamp(18px, 0.3vw + 17px, 20px);
+  --an-small-size: 15px;
+  --an-line-height: 1.6;
+  --an-measure: 60ch;          /* colonnes étroites */
+
+  /* --- Formes --- */
+  --an-radius: 8px;            /* boutons */
+  --an-radius-card: 16px;      /* ≈ cartes et cadres d'illustration */
+  --an-radius-pill: 999px;     /* pastilles */
+  --an-shadow: none;           /* règle 3 : aucune ombre, volontairement */
+  --an-page-width: 1200px;     /* ≈ */
+
+  /* --- Illustration --- */
+  --an-offset-x: 8px;          /* décalage des aplats par rapport au trait (6–8 px) */
+  --an-offset-y: 7px;
+  --an-stroke: 2.6px;          /* épaisseur du trait à la main */
+
+  /* --- Mouvement --- */
+  --an-ease: cubic-bezier(0.25, 0.1, 0.25, 1);   /* ≈ courbe douce classique */
+  --an-dur: 0.3s;
+  --an-dur-fast: 0.2s;
+}
+
+/* --- Base : à poser sur <body class="an"> --- */
+.an {
+  margin: 0;
+  background: var(--an-light);
+  color: var(--an-dark);
+  font-family: var(--an-font-text);
+  font-size: var(--an-body-size);
+  line-height: var(--an-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+.an h1, .an h2, .an h3 {
+  margin: 0;
+  font-family: var(--an-font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.an h1 { font-size: var(--an-h1-size); }
+.an h2 { font-size: var(--an-h2-size); }
+.an h3 { font-size: var(--an-h3-size); letter-spacing: -0.01em; }
+.an p { margin: 0; max-width: var(--an-measure); }
+.an .an-text-2 { color: var(--an-text-2); }
+.an .an-label { font: 500 14px/1.4 var(--an-font-display); color: var(--an-text-2); }
+.an [hidden] { display: none !important; }  /* les composants en display:flex ne doivent pas l'annuler */
+
+/* Un seul mot en argile, et seulement dans un très grand titre */
+.an .an-clay-word { color: var(--an-clay); }
+
+/* Sélection de texte : argile */
+.an ::selection { background: var(--an-clay); color: var(--an-dark); }
+
+/* --- Boutons : encre pleine, coins 8 px, survol = argile --- */
+.an-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--an-dark);
+  border-radius: var(--an-radius);
+  background: var(--an-dark);
+  color: var(--an-light);
+  font: 500 15px/1.2 var(--an-font-display);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--an-dur) var(--an-ease),
+              border-color var(--an-dur) var(--an-ease),
+              color var(--an-dur) var(--an-ease);
+}
+.an-btn:hover { background: var(--an-clay); border-color: var(--an-clay); color: var(--an-dark); }
+.an-btn--ghost { background: transparent; color: var(--an-dark); }
+.an-btn--ghost:hover { background: transparent; border-color: var(--an-clay); color: var(--an-dark); }
+.an-btn--small { min-height: 36px; padding: 6px 14px; font-size: 14px; }
+
+/* --- Cartes : aplat gris clair, ni ombre ni bordure --- */
+.an-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: clamp(22px, 3vw, 32px);
+  border-radius: var(--an-radius-card);
+  background: var(--an-gray-light);
+  box-shadow: var(--an-shadow);
+}
+.an-card p { color: var(--an-text-2); font-size: 17px; }
+
+/* --- Pastilles : seul endroit (avec les illustrations) pour le bleu et le vert --- */
+.an-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--an-line);
+  border-radius: var(--an-radius-pill);
+  background: var(--an-light);
+  color: var(--an-dark);
+  font: 500 13px/1.5 var(--an-font-display);
+}
+.an-tag::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--an-tag-dot, var(--an-green));
+}
+.an-tag--green { --an-tag-dot: var(--an-green); }
+.an-tag--blue { --an-tag-dot: var(--an-blue); }
+.an-tag--clay { --an-tag-dot: var(--an-clay); }
+
+/* --- Liens soulignés décalés : survol = soulignement argile --- */
+.an-link {
+  color: var(--an-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--an-gray);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color var(--an-dur) var(--an-ease);
+}
+.an-link:hover { text-decoration-color: var(--an-clay); text-decoration-thickness: 2px; }
+
+/* --- Illustration : aplats décalés + trait tremblé ---
+   Dans le SVG : un groupe .an-illus__fill (aplats) et un groupe .an-illus__ink
+   (même géométrie, sans remplissage) qui porte filter="url(#an-wob)".
+   Le filtre se définit dans la page (voir gabarit.html). */
+.an-illus {
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: var(--an-radius-card);
+  background: var(--an-ivory);
+}
+.an-illus svg { display: block; width: 100%; height: auto; overflow: visible; }
+.an-illus__fill {
+  transform: translate(var(--an-offset-x), var(--an-offset-y));
+  transition: transform var(--an-dur) var(--an-ease);
+}
+.an-illus.is-aligned .an-illus__fill { transform: none; }
+.an-illus__ink,
+.an-icon .an-illus__ink {
+  fill: none;
+  stroke: var(--an-dark);
+  stroke-width: var(--an-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.an-illus__dot { fill: var(--an-dark); stroke: none; }
+.an-fill-clay { fill: var(--an-clay); }
+.an-fill-blue { fill: var(--an-blue); }
+.an-fill-green { fill: var(--an-green); }
+.an-fill-gray { fill: var(--an-gray); }
+.an-fill-kraft { fill: var(--an-kraft); }
+.an-fill-manilla { fill: var(--an-manilla); }
+
+/* Petites icônes : même principe, décalage réduit */
+.an-icon { display: block; width: 48px; height: 48px; overflow: visible; --an-offset-x: 3px; --an-offset-y: 3px; --an-stroke: 2.2px; }
+
+/* --- Citation éditoriale à filet argile --- */
+.an-quote {
+  margin: 0;
+  display: grid;
+  gap: 20px;
+  max-width: 36em;
+  padding-left: clamp(20px, 3vw, 32px);
+  border-left: 3px solid var(--an-clay);
+}
+.an-quote blockquote { margin: 0; }
+.an-quote blockquote p {
+  max-width: none;
+  font: italic 400 clamp(24px, 3vw, 34px)/1.35 var(--an-font-text);
+}
+.an-quote figcaption { font: 500 14px/1.4 var(--an-font-display); color: var(--an-text-2); }
+
+/* --- Mouvement : un simple fondu --- */
+@keyframes an-fade { from { opacity: 0; } to { opacity: 1; } }
+.an-fade { animation: an-fade var(--an-dur) var(--an-ease) both; }
+
+/* --- Focus clavier : contour encre, bien visible sur l'ivoire --- */
+.an :focus-visible { outline: 2px solid var(--an-dark); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .an *, .an *::before, .an *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Fluent</title>
+  <link rel="stylesheet" href="tokens.css">
+  <!-- Segoe UI vient du système (Windows) ; Inter sert de secours ailleurs -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; overflow-x: hidden; }
+    [hidden] { display: none !important; }
+    svg { display: block; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-left: clamp(16px, 4vw, 32px); padding-right: clamp(16px, 4vw, 32px); }
+
+    /* --- Fond d'écran fictif : grandes formes floues, toutes tirées de --fl-wall --- */
+    .wallpaper { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: color-mix(in oklch, var(--fl-wall) 30%, #f2efea); }
+    .wallpaper span { position: absolute; border-radius: 50%; }
+    .wp1 { width: 80vmax; height: 80vmax; left: -25vmax; top: -30vmax; background: radial-gradient(closest-side, var(--fl-wall), transparent); }
+    .wp2 { width: 70vmax; height: 70vmax; right: -25vmax; top: -10vmax; background: radial-gradient(closest-side, color-mix(in oklch, var(--fl-wall) 55%, #ffffff), transparent); }
+    .wp3 { width: 75vmax; height: 75vmax; left: 10vw; bottom: -45vmax; background: radial-gradient(closest-side, color-mix(in oklch, var(--fl-wall) 60%, #ff8a65), transparent); }
+    .wp4 { width: 50vmax; height: 50vmax; right: 2vw; bottom: -14vmax; background: radial-gradient(closest-side, color-mix(in oklch, var(--fl-wall) 70%, #1b1340), transparent); }
+
+    /* --- En-tête (Mica) --- */
+    .site { position: sticky; top: 0; z-index: 30; box-shadow: var(--fl-shadow-2); }
+    .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--fl-ink); font-size: 16px; font-weight: 600; text-decoration: none; }
+    .brand__mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: var(--fl-ink); color: #fff; font-size: 13px; font-weight: 700; }
+    .site nav { display: flex; align-items: center; gap: 4px; }
+    .navlink { padding: 6px 10px; border-radius: var(--fl-radius-control); color: var(--fl-ink); text-decoration: none; transition: background-color var(--fl-dur-faster) var(--fl-ease); }
+    .navlink:hover { background: var(--fl-subtle-hover); }
+
+    main { display: grid; gap: 32px; padding-top: clamp(24px, 5vw, 56px); padding-bottom: 64px; }
+    #fenetre, #pile { scroll-margin-top: 72px; }
+
+    /* --- Héros : texte sur une carte Mica, puis la fenêtre --- */
+    .intro { max-width: 640px; padding: 24px; border-radius: var(--fl-radius-surface); box-shadow: var(--fl-shadow-4); }
+    .eyebrow { margin: 0 0 4px; color: var(--fl-ink-2); font-size: var(--fl-caption); line-height: var(--fl-caption-lh); font-weight: 600; }
+    .intro h1 { margin: 0 0 8px; font-family: var(--fl-font-display); font-size: clamp(28px, 4.4vw, 40px); line-height: 1.25; font-weight: 600; }
+    .intro p { margin: 0; color: var(--fl-ink-2); font-size: 16px; line-height: 24px; }
+
+    /* --- Fenêtre d'application (Mica) --- */
+    .win { display: grid; grid-template-rows: auto 1fr; min-height: 560px; }
+    .titlebar { display: flex; align-items: center; gap: 12px; height: 40px; padding-left: 14px; }
+    .titlebar .app-icon { width: 16px; height: 16px; flex: none; color: var(--fl-ink); }
+    .titlebar .title { flex: 1; min-width: 0; font-size: var(--fl-caption); line-height: var(--fl-caption-lh); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .caption { display: flex; align-self: flex-start; flex: none; }
+    .win-body { display: grid; grid-template-columns: 240px minmax(0, 1fr); }
+    .pane { display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 16px; }
+    .content { display: grid; gap: 12px; align-content: start; padding: 24px clamp(16px, 3vw, 32px) 32px;
+               border-top: 1px solid rgba(0, 0, 0, 0.05); border-left: 1px solid rgba(0, 0, 0, 0.05); border-top-left-radius: var(--fl-radius-surface); }
+    .content h2 { margin: 0 0 8px; font-family: var(--fl-font-display); font-size: var(--fl-title); line-height: var(--fl-title-lh); font-weight: 600; }
+    .content h3 { margin: 0; font-size: var(--fl-body); line-height: var(--fl-body-lh); font-weight: 600; }
+    .content .help { margin: 0; color: var(--fl-ink-2); font-size: var(--fl-caption); line-height: var(--fl-caption-lh); }
+
+    .card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+    .menu-anchor { position: relative; margin-left: auto; }
+    .fl-menu { right: 0; top: calc(100% + 4px); }
+
+    /* Aperçu du fond d'écran : le menu Acrylique s'ouvre au-dessus */
+    .preview { position: relative; height: 190px; border-radius: var(--fl-radius-control); overflow: hidden; background: color-mix(in oklch, var(--fl-wall) 30%, #f2efea); }
+    .preview i { position: absolute; border-radius: 50%; }
+    .pv1 { width: 70%; aspect-ratio: 1; left: -15%; top: -45%; background: radial-gradient(closest-side, var(--fl-wall), transparent); }
+    .pv2 { width: 55%; aspect-ratio: 1; right: -12%; top: -20%; background: radial-gradient(closest-side, color-mix(in oklch, var(--fl-wall) 55%, #ffffff), transparent); }
+    .pv3 { width: 60%; aspect-ratio: 1; left: 25%; bottom: -70%; background: radial-gradient(closest-side, color-mix(in oklch, var(--fl-wall) 60%, #ff8a65), transparent); }
+    .mini-win { position: absolute; left: 10%; top: 20%; width: 44%; height: 58%; border-radius: 6px; background: var(--fl-mica); box-shadow: var(--fl-shadow-16); }
+    .mini-win::before { content: ""; position: absolute; left: 10px; right: 40%; top: 10px; height: 6px; border-radius: 3px; background: rgba(0, 0, 0, 0.14); }
+    .mini-win::after { content: ""; position: absolute; left: 10px; right: 10px; top: 26px; bottom: 10px; border-radius: 4px; background: rgba(255, 255, 255, 0.6); }
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+
+    /* Pastilles de teinte (boutons radio) */
+    .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+    .swatch { position: relative; display: block; cursor: pointer; }
+    .swatch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .swatch__chip { position: relative; display: block; width: 40px; height: 40px; border-radius: var(--fl-radius-control);
+                    background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+    .swatch input:checked + .swatch__chip { outline: 2px solid var(--fl-brand); outline-offset: 2px; }
+    .swatch input:checked + .swatch__chip::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 6px; margin: -5px 0 0 -6px;
+                    border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+    .swatch input:focus-visible + .swatch__chip { outline: 2px solid var(--fl-ink); outline-offset: 4px; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; margin-top: 4px; }
+    .status { color: var(--fl-ink-2); font-size: var(--fl-caption); line-height: var(--fl-caption-lh); }
+
+    /* --- Planche : la pile acrylique --- */
+    .pile { display: grid; gap: 16px; }
+    .pile__head { max-width: 640px; padding: 20px 24px; border-radius: var(--fl-radius-surface); box-shadow: var(--fl-shadow-4); }
+    .pile__head h2 { margin: 0 0 4px; font-family: var(--fl-font-display); font-size: var(--fl-title); line-height: var(--fl-title-lh); font-weight: 600; }
+    .pile__head p { margin: 0; color: var(--fl-ink-2); }
+    .board { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 280px; border-radius: var(--fl-radius-surface);
+             overflow: hidden; box-shadow: var(--fl-shadow-16); background: color-mix(in oklch, var(--fl-wall) 35%, #f2efea); }
+    .board__art { position: absolute; inset: 0; }
+    .board__art i { position: absolute; border-radius: 50%; }
+    .bd1 { width: 46%; aspect-ratio: 1; left: 2%; top: 8%; background: var(--fl-wall); }
+    .bd2 { width: 34%; aspect-ratio: 1; right: 4%; top: -12%; background: color-mix(in oklch, var(--fl-wall) 45%, #e3008c); }
+    .bd3 { width: 40%; aspect-ratio: 1; left: 36%; bottom: -34%; background: color-mix(in oklch, var(--fl-wall) 45%, #ffb900); }
+    .board__art b { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0 2px, transparent 2px 18px); }
+    .layer { position: relative; display: flex; align-items: flex-end; padding: 10px; border-right: 1px dashed rgba(0, 0, 0, 0.2);
+             -webkit-backdrop-filter: var(--fl-acrylic-blur); backdrop-filter: var(--fl-acrylic-blur); }
+    .layer:last-child { border-right: 0; }
+    .layer--2 { background-image: linear-gradient(var(--fl-acrylic-tint), var(--fl-acrylic-tint)); }
+    .layer--3 { background-image: linear-gradient(var(--fl-acrylic-lum), var(--fl-acrylic-lum)), linear-gradient(var(--fl-acrylic-tint), var(--fl-acrylic-tint)); }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: var(--fl-radius-control); background: var(--fl-bg-1); color: var(--fl-ink);
+            font-size: var(--fl-caption); line-height: var(--fl-caption-lh); font-weight: 600; box-shadow: var(--fl-shadow-2); }
+    .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 16px 24px; list-style: none;
+              border-radius: var(--fl-radius-surface); box-shadow: var(--fl-shadow-4); }
+    .legend b { display: block; font-weight: 600; }
+    .legend span { display: block; color: var(--fl-ink-2); font-size: var(--fl-caption); line-height: var(--fl-caption-lh); }
+
+    /* --- Pied de page (Mica) --- */
+    .site-foot { box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06); }
+    .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-top: 16px; padding-bottom: 16px;
+                       color: var(--fl-ink-2); font-size: var(--fl-caption); line-height: var(--fl-caption-lh); }
+
+    @media (max-width: 760px) {
+      .win-body { grid-template-columns: 52px minmax(0, 1fr); }
+      .pane { padding: 8px 6px; }
+      .pane .fl-nav-item { justify-content: center; padding: 0; }
+      .pane .lbl { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .board { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 340px; }
+      .layer--2 { border-right: 0; }
+      .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) { .navlink { display: none; } }
+    @media (max-width: 420px) { .legend { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="fl">
+
+  <div class="wallpaper" aria-hidden="true"><span class="wp1"></span><span class="wp2"></span><span class="wp3"></span><span class="wp4"></span></div>
+
+  <header class="site fl-mica" id="haut">
+    <div class="wrap">
+      <a class="brand" href="#haut"><span class="brand__mark" aria-hidden="true">V</span>VotreProduit</a>
+      <nav aria-label="Navigation principale">
+        <a class="navlink" href="#fenetre">Aperçu</a>
+        <a class="navlink" href="#pile">La pile acrylique</a>
+        <a class="fl-btn fl-btn--primary" href="#fenetre">Essayer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Héros : une carte Mica et une fenêtre Mica posées sur le fond d'écran -->
+    <section class="intro fl-mica" aria-labelledby="titre">
+      <p class="eyebrow">Matières</p>
+      <h1 id="titre">Le fond d'écran traverse l'interface</h1>
+      <p>Changez la teinte du fond d'écran dans la fenêtre ci-dessous : la Mica (fenêtre) et l'Acrylique (menu « Plus d'options ») se teintent, le texte reste lisible.</p>
+    </section>
+
+    <section class="win fl-window fl-mica" id="fenetre" aria-label="Fenêtre d'exemple : Réglages de VotreProduit">
+      <div class="titlebar">
+        <svg class="app-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M5 8h6M8 5v6"/></svg>
+        <span class="title">Réglages — VotreProduit</span>
+        <span class="caption" aria-hidden="true">
+          <span class="fl-caption-btn fl-caption-btn--min"></span><span class="fl-caption-btn fl-caption-btn--max"></span><span class="fl-caption-btn fl-caption-btn--close"></span>
+        </span>
+      </div>
+
+      <div class="win-body">
+        <nav class="pane" aria-label="Sections des réglages">
+          <a class="fl-nav-item" href="#fenetre"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 9 10 3.5 16.5 9v7.5h-4.5V12H8v4.5H3.5z"/></svg><span class="lbl">Accueil</span></a>
+          <a class="fl-nav-item" href="#fenetre" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3a7 7 0 1 0 0 14c1 0 1.5-.6 1.5-1.3 0-1-.9-1.2-.9-2s.6-1.2 1.6-1.2H14a3 3 0 0 0 3-3C17 5.7 13.9 3 10 3z"/><circle cx="6.5" cy="9" r=".9"/><circle cx="9" cy="6.3" r=".9"/><circle cx="12.4" cy="6.8" r=".9"/></svg><span class="lbl">Personnalisation</span></a>
+          <a class="fl-nav-item" href="#fenetre"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.5" y="4" width="15" height="10" rx="1.5"/><path d="M7 17h6M10 14v3"/></svg><span class="lbl">Système</span></a>
+          <a class="fl-nav-item" href="#fenetre"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.8-3 3.3-4.5 6.5-4.5s5.7 1.5 6.5 4.5"/></svg><span class="lbl">Comptes</span></a>
+          <a class="fl-nav-item" href="#fenetre"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5 16 5v4.5c0 4-2.6 6.6-6 8-3.4-1.4-6-4-6-8V5z"/></svg><span class="lbl">Confidentialité</span></a>
+        </nav>
+
+        <div class="content fl-layer">
+          <h2>Personnalisation</h2>
+
+          <!-- Aperçu : le menu Acrylique s'ouvre par-dessus et laisse passer ses couleurs -->
+          <div class="fl-card">
+            <div class="card-head">
+              <div>
+                <h3>Fond d'écran</h3>
+                <p class="help">Couleur dominante : <span id="nom-teinte">Bleu</span></p>
+              </div>
+              <div class="menu-anchor">
+                <button class="fl-btn" type="button" id="plus" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-plus">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><circle cx="3" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="13" cy="8" r="1.3"/></svg>
+                  Plus d'options
+                </button>
+                <div class="fl-menu fl-acrylic" id="menu-plus" role="menu" aria-labelledby="plus">
+                  <button class="fl-menu-item" type="button" role="menuitem" tabindex="-1" data-cmd="suivante">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M9 4.5 12.5 8 9 11.5"/></svg>Teinte suivante
+                  </button>
+                  <button class="fl-menu-item" type="button" role="menuitem" tabindex="-1" data-cmd="transparence">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5"/><path d="M8 2.5v11"/></svg><span id="libelle-transparence">Désactiver la transparence</span>
+                  </button>
+                  <button class="fl-menu-item" type="button" role="menuitem" tabindex="-1" data-cmd="reinit">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6.5A5 5 0 1 1 3 9.5M3.5 2.5v4h4"/></svg>Réinitialiser
+                  </button>
+                  <div class="fl-menu-sep" role="separator"></div>
+                  <button class="fl-menu-item" type="button" role="menuitem" tabindex="-1" data-cmd="fermer">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8"/></svg>Fermer le menu
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="preview" aria-hidden="true"><i class="pv1"></i><i class="pv2"></i><i class="pv3"></i><span class="mini-win"></span></div>
+          </div>
+
+          <div class="fl-card row">
+            <div>
+              <h3 id="titre-teinte">Couleur du fond d'écran</h3>
+              <p class="help">La Mica en garde ≈ 10 % ; l'Acrylique la laisse passer à travers le flou.</p>
+            </div>
+            <fieldset class="swatches" aria-labelledby="titre-teinte">
+              <label class="swatch"><input type="radio" name="teinte" value="#3a7bd5" data-nom="Bleu" checked><span class="swatch__chip" style="--c:#3a7bd5"></span><span class="visually-hidden">Bleu</span></label>
+              <label class="swatch"><input type="radio" name="teinte" value="#8661c5" data-nom="Violet"><span class="swatch__chip" style="--c:#8661c5"></span><span class="visually-hidden">Violet</span></label>
+              <label class="swatch"><input type="radio" name="teinte" value="#2e9e7a" data-nom="Vert"><span class="swatch__chip" style="--c:#2e9e7a"></span><span class="visually-hidden">Vert</span></label>
+              <label class="swatch"><input type="radio" name="teinte" value="#e08a2e" data-nom="Ambre"><span class="swatch__chip" style="--c:#e08a2e"></span><span class="visually-hidden">Ambre</span></label>
+            </fieldset>
+          </div>
+
+          <div class="fl-card row">
+            <div>
+              <h3>Effets de transparence</h3>
+              <p class="help">Sans eux, la Mica perd sa teinte et l'Acrylique devient un aplat.</p>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" role="switch" id="transparence" checked>
+              <span class="fl-switch__track" aria-hidden="true"></span>
+              <span>Activés</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="fl-btn fl-btn--primary" type="button" id="appliquer">Appliquer</button>
+            <button class="fl-btn" type="button" id="annuler">Annuler</button>
+            <span class="status" id="statut" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planche : les 4 couches de l'Acrylique, côte à côte -->
+    <section class="pile" id="pile" aria-labelledby="titre-pile">
+      <div class="pile__head fl-mica">
+        <h2 id="titre-pile">La pile acrylique</h2>
+        <p>Quatre couches posées l'une sur l'autre, de gauche à droite. Changez la teinte plus haut : tout se retinte ici aussi.</p>
+      </div>
+      <div class="board" aria-hidden="true">
+        <div class="board__art"><i class="bd1"></i><i class="bd2"></i><i class="bd3"></i><b></b></div>
+        <div class="layer layer--1"><span class="chip">1 · Flou</span></div>
+        <div class="layer layer--2"><span class="chip">2 · + Teinte</span></div>
+        <div class="layer layer--3"><span class="chip">3 · + Luminosité</span></div>
+        <div class="layer fl-acrylic"><span class="chip">4 · + Grain</span></div>
+      </div>
+      <ol class="legend fl-mica">
+        <li><b>1 · Flou</b><span><code>blur(30px) saturate(125%)</code> sur ce qui est derrière : le fond devient une lumière diffuse.</span></li>
+        <li><b>2 · Teinte</b><span>Un blanc neutre à ≈ 72 % : c'est lui qui garantit la lisibilité, quel que soit le fond.</span></li>
+        <li><b>3 · Luminosité</b><span>Un voile blanc léger qui égalise la clarté entre fonds sombres et clairs.</span></li>
+        <li><b>4 · Grain</b><span>Un bruit à 2–4 % : on le sent plus qu'on ne le voit ; il évite l'effet plastique.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-foot fl-mica">
+    <div class="wrap">
+      <span>© 2026 VotreProduit</span>
+      <span>Construit avec le skill style-fluent</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var root = document.documentElement;
+    var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="teinte"]'));
+    var nameEl = document.getElementById('nom-teinte');
+    var statusEl = document.getElementById('statut');
+    var toggle = document.getElementById('transparence');
+    var toggleLabel = document.getElementById('libelle-transparence');
+    var btn = document.getElementById('plus');
+    var menu = document.getElementById('menu-plus');
+    if (!radios.length || !toggle || !btn || !menu) return;
+
+    function say(text) { if (statusEl) statusEl.textContent = text; }
+    function current() {
+      for (var i = 0; i < radios.length; i++) { if (radios[i].checked) return radios[i]; }
+      return radios[0];
+    }
+
+    /* --- Teinte du fond d'écran : une seule variable, --fl-wall --- */
+    function setWall(radio) {
+      root.style.setProperty('--fl-wall', radio.value);
+      if (nameEl) nameEl.textContent = radio.getAttribute('data-nom');
+    }
+    function choose(radio) { radio.checked = true; setWall(radio); }
+    var applied = current();
+    setWall(applied);
+    radios.forEach(function (radio) {
+      radio.addEventListener('change', function () { if (radio.checked) { setWall(radio); say(''); } });
+    });
+
+    var apply = document.getElementById('appliquer');
+    var cancel = document.getElementById('annuler');
+    if (apply) apply.addEventListener('click', function () {
+      applied = current();
+      say('Teinte « ' + applied.getAttribute('data-nom') + ' » appliquée.');
+    });
+    if (cancel) cancel.addEventListener('click', function () {
+      choose(applied);
+      say('Retour à la teinte appliquée.');
+    });
+
+    /* --- Effets de transparence --- */
+    function setTransparency(on) {
+      toggle.checked = on;
+      document.body.classList.toggle('fl--opaque', !on);
+      if (toggleLabel) toggleLabel.textContent = on ? 'Désactiver la transparence' : 'Réactiver la transparence';
+      var text = toggle.parentNode.querySelector('.fl-switch__track + span');
+      if (text) text.textContent = on ? 'Activés' : 'Désactivés';
+    }
+    toggle.addEventListener('change', function () { setTransparency(toggle.checked); });
+
+    /* --- Menu « Plus d'options » en Acrylique --- */
+    var items = Array.prototype.slice.call(menu.querySelectorAll('[role="menuitem"]'));
+    function isOpen() { return menu.classList.contains('is-open'); }
+    function focusItem(index) {
+      var n = items.length;
+      var item = items[((index % n) + n) % n];
+      if (item) item.focus();
+    }
+    function openMenu(index) {
+      menu.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      window.requestAnimationFrame(function () { focusItem(index); });
+    }
+    function closeMenu(returnFocus) {
+      if (!isOpen()) return;
+      menu.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) btn.focus();
+    }
+
+    btn.addEventListener('click', function () { if (isOpen()) closeMenu(false); else openMenu(0); });
+    btn.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown') { event.preventDefault(); openMenu(0); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); openMenu(items.length - 1); }
+    });
+    menu.addEventListener('keydown', function (event) {
+      var i = items.indexOf(document.activeElement);
+      if (event.key === 'ArrowDown') { event.preventDefault(); focusItem(i + 1); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); focusItem(i < 0 ? items.length - 1 : i - 1); }
+      else if (event.key === 'Home') { event.preventDefault(); focusItem(0); }
+      else if (event.key === 'End') { event.preventDefault(); focusItem(items.length - 1); }
+      else if (event.key === 'Tab') { closeMenu(false); }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) { event.preventDefault(); closeMenu(true); }
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (isOpen() && !menu.contains(event.target) && !btn.contains(event.target)) closeMenu(false);
+    });
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        var cmd = item.getAttribute('data-cmd');
+        if (cmd === 'suivante') {
+          var next = radios[(radios.indexOf(current()) + 1) % radios.length];
+          choose(next);
+          say('Teinte « ' + next.getAttribute('data-nom') + ' » en aperçu.');
+        } else if (cmd === 'transparence') {
+          setTransparency(!toggle.checked);
+        } else if (cmd === 'reinit') {
+          choose(radios[0]);
+          applied = radios[0];
+          setTransparency(true);
+          say('Réglages réinitialisés.');
+        }
+        closeMenu(true);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

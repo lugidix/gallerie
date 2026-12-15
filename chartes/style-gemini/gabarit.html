@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Gemini</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; overflow-x: hidden; }
+    [hidden] { display: none !important; }
+    svg { display: block; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    /* --- Coque de l'application : rail + colonne --- */
+    .app { display: grid; grid-template-columns: var(--gm-rail) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+    .rail { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center;
+            gap: 8px; padding: 16px 0; background: var(--gm-surface); }
+    .rail__spacer { flex: 1; }
+    .col { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; min-height: 100dvh; }
+
+    /* --- Barre du haut --- */
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; padding: 0 16px 0 20px; }
+    .bar__left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .bar__name { font-size: 20px; color: var(--gm-ink); white-space: nowrap; }
+    .bar__tag { font-size: var(--gm-size-xs); color: var(--gm-ink-2); border: 1px solid var(--gm-line); border-radius: var(--gm-radius-chip); padding: 2px 8px; }
+    .avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #3c4043; color: var(--gm-ink); font-size: 14px; font-weight: 500; }
+    .only-mobile { display: none; }
+
+    /* --- Scène centrale --- */
+    .stage { flex: 1; width: 100%; max-width: calc(var(--gm-col) + 40px); margin: 0 auto; padding: 0 20px; }
+    .welcome { padding: clamp(32px, 11vh, 120px) 0 24px; }
+    .welcome .gm-hello + .sub { margin: 4px 0 0; font-size: var(--gm-size-hello); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em; color: var(--gm-ink-2); }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: clamp(32px, 6vh, 56px) 0 12px; padding: 0; list-style: none; }
+    .replay { display: flex; justify-content: flex-start; }
+
+    /* --- Conversation --- */
+    .chat { display: grid; gap: 28px; padding: 24px 0 32px; }
+    .chat > * { scroll-margin-bottom: 150px; }
+    .ai { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .ai__body { min-width: 0; padding-top: 2px; line-height: var(--gm-line-body); }
+    .ai__body p { margin: 0 0 12px; }
+    .ai__body ul { margin: 0 0 12px; padding-left: 22px; }
+    .ai__body li { margin-bottom: 4px; }
+    .ai__body > :last-child { margin-bottom: 0; }
+
+    /* --- Saisie collée en bas --- */
+    .dock { position: sticky; bottom: 0; z-index: 5; padding: 24px 20px 10px;
+            background: linear-gradient(to bottom, transparent, var(--gm-bg) 32%); }
+    .dock .gm-input { max-width: var(--gm-col); margin: 0 auto; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; max-width: var(--gm-col); margin: 10px auto 0;
+            color: var(--gm-ink-2); font-size: var(--gm-size-xs); text-align: center; }
+
+    @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) {
+      .app { grid-template-columns: minmax(0, 1fr); }
+      .rail { display: none; }
+      .only-mobile { display: grid; }
+      .bar { padding: 0 12px 0 8px; }
+      .gm-card { min-height: 128px; font-size: 15px; }
+      .dock { padding: 20px 12px 8px; }
+    }
+  </style>
+</head>
+<body class="gm">
+  <div class="app">
+
+    <!-- Rail d'icônes (masqué sur mobile) -->
+    <nav class="rail" aria-label="Navigation principale">
+      <button class="gm-icon-btn" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="gm-icon-btn" type="button" data-action="nouvelle" aria-label="Nouvelle discussion">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <span class="rail__spacer"></span>
+      <button class="gm-icon-btn" type="button" aria-label="Activité">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+      </button>
+      <button class="gm-icon-btn" type="button" aria-label="Paramètres">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+      </button>
+    </nav>
+
+    <div class="col">
+      <header class="bar">
+        <div class="bar__left">
+          <button class="gm-icon-btn only-mobile" type="button" data-action="nouvelle" aria-label="Nouvelle discussion">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <span class="bar__name">VotreProduit</span>
+          <span class="bar__tag">Essai</span>
+        </div>
+        <span class="avatar" role="img" aria-label="Compte de Camille">C</span>
+      </header>
+
+      <main class="stage">
+        <!-- Accueil : la couleur n'apparaît que dans le salut -->
+        <section class="welcome" id="accueil">
+          <h1 class="gm-hello"><span class="gm-reveal" id="salut">Bonjour, Camille</span></h1>
+          <p class="sub">Comment puis-je vous aider aujourd'hui&nbsp;?</p>
+
+          <ul class="cards" aria-label="Suggestions">
+            <li>
+              <button class="gm-card" type="button" data-cle="bienvenue">
+                <span>Rédiger un message de bienvenue pour de nouveaux clients</span>
+                <span class="gm-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span>
+              </button>
+            </li>
+            <li>
+              <button class="gm-card" type="button" data-cle="degrade">
+                <span>Expliquer simplement comment marche un dégradé CSS</span>
+                <span class="gm-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              </button>
+            </li>
+            <li>
+              <button class="gm-card" type="button" data-cle="repas">
+                <span>Préparer les repas d'une semaine, sans prise de tête</span>
+                <span class="gm-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4"/></svg></span>
+              </button>
+            </li>
+            <li>
+              <button class="gm-card" type="button" data-cle="nom">
+                <span>Trouver un nom pour une application de notes</span>
+                <span class="gm-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="replay"><button class="gm-ghost" type="button" id="rejouer">Rejouer le salut</button></div>
+        </section>
+
+        <!-- Conversation (remplie par le script) -->
+        <section class="chat" id="chat" aria-live="polite" aria-label="Conversation" hidden></section>
+      </main>
+
+      <div class="dock">
+        <form class="gm-input" id="formulaire" autocomplete="off">
+          <label class="visually-hidden" for="demande">Votre demande</label>
+          <input id="demande" type="text" placeholder="Demandez à VotreProduit" enterkeyhint="send">
+          <button class="gm-icon-btn" type="submit" id="envoyer" aria-label="Envoyer" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <footer class="foot">
+          <span>© 2026 VotreProduit</span>
+          <span>Construit avec le skill style-gemini</span>
+          <span>Réponses fictives, pour la démonstration.</span>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var form = document.getElementById('formulaire');
+    var input = document.getElementById('demande');
+    var send = document.getElementById('envoyer');
+    var welcome = document.getElementById('accueil');
+    var chat = document.getElementById('chat');
+    var hello = document.getElementById('salut');
+    var replay = document.getElementById('rejouer');
+    if (!form || !input || !send || !welcome || !chat || !hello) return;
+
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    var busy = false;
+    var timer = 0;
+    var THINK_MS = 1800;
+
+    /* Réponses fictives : des paragraphes (p) et une liste (li). */
+    var REPONSES = {
+      bienvenue: {
+        p: ['Voici une proposition courte, à adapter à votre ton :',
+            '« Bienvenue chez VotreProduit ! Merci de votre confiance. Votre espace est prêt : en trois minutes, vous pouvez importer vos premiers fichiers et inviter votre équipe. Une question ? Répondez simplement à ce message, une vraie personne vous lira. »'],
+        li: ['Gardez une seule action principale par message.',
+             'Signez avec un prénom plutôt qu’avec le nom de l’entreprise.',
+             'Envoyez-le juste après l’inscription, pas le lendemain.']
+      },
+      degrade: {
+        p: ['Un dégradé CSS est une image que le navigateur calcule : il passe d’une couleur à l’autre le long d’une ligne (linear-gradient), autour d’un centre (radial-gradient) ou autour d’un angle (conic-gradient).'],
+        li: ['Chaque couleur est un « arrêt », placé à une position en pourcentage.',
+             'Entre deux arrêts, le navigateur mélange les couleurs pixel par pixel.',
+             'Comme c’est une image, on peut l’agrandir et la faire glisser : c’est ainsi que le salut de cette page sort de l’ombre.']
+      },
+      repas: {
+        p: ['Voici une semaine simple, avec des courses faites une seule fois :'],
+        li: ['Lundi : soupe de légumes et tartines au fromage.',
+             'Mardi : pâtes aux courgettes et au citron.',
+             'Mercredi : omelette aux herbes, salade verte.',
+             'Jeudi : riz sauté aux légumes et à l’œuf.',
+             'Vendredi : galettes de pois chiches, yaourt.'],
+        fin: 'Voulez-vous la liste de courses correspondante ?'
+      },
+      nom: {
+        p: ['Quelques idées, de la plus sobre à la plus joueuse :'],
+        li: ['Marge : court, évoque l’endroit où l’on griffonne.',
+             'Carnet vif : simple et parlant.',
+             'Brin : une idée, un fil.',
+             'Notule : un vieux mot français remis à neuf.'],
+        fin: 'Pensez à vérifier que le nom est libre avant de vous y attacher.'
+      }
+    };
+
+    function genericAnswer(text) {
+      var q = text.length > 80 ? text.slice(0, 77) + '…' : text;
+      return {
+        p: ['Voici une première piste pour « ' + q + ' ».',
+            'Dans ce gabarit, les réponses sont fictives : branchez ici votre propre service. Le rythme, lui, est celui du style : la bulle, puis la réflexion qui scintille, puis la réponse en fondu.'],
+        li: []
+      };
+    }
+
+    function updateSend() { send.disabled = busy || input.value.trim() === ''; }
+
+    function replayHello() {
+      hello.style.animation = 'none';
+      void hello.offsetWidth;      // force le recalcul pour relancer l'animation
+      hello.style.animation = '';
+    }
+
+    function scrollTo(node) {
+      if (node && node.scrollIntoView) node.scrollIntoView({ block: 'end', behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+
+    function render(body, answer) {
+      body.textContent = '';
+      answer.p.forEach(function (t) {
+        var p = document.createElement('p');
+        p.textContent = t;
+        body.appendChild(p);
+      });
+      if (answer.li && answer.li.length) {
+        var ul = document.createElement('ul');
+        answer.li.forEach(function (t) {
+          var li = document.createElement('li');
+          li.textContent = t;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      }
+      if (answer.fin) {
+        var end = document.createElement('p');
+        end.textContent = answer.fin;
+        body.appendChild(end);
+      }
+    }
+
+    function ask(text, key) {
+      text = (text || '').trim();
+      if (!text || busy) return;
+      busy = true;
+      updateSend();
+
+      welcome.hidden = true;
+      chat.hidden = false;
+
+      // 1. la bulle de l'utilisateur
+      var bubble = document.createElement('div');
+      bubble.className = 'gm-bubble gm-fade-in';
+      bubble.textContent = text;
+      chat.appendChild(bubble);
+
+      // 2. la réflexion : pastille qui tourne + 3 lignes scintillantes
+      var row = document.createElement('div');
+      row.className = 'ai';
+      var mark = document.createElement('span');
+      mark.className = 'gm-mark is-thinking';
+      mark.setAttribute('aria-hidden', 'true');
+      var body = document.createElement('div');
+      body.className = 'ai__body';
+      var shimmer = document.createElement('div');
+      shimmer.className = 'gm-shimmer';
+      shimmer.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 3; i++) {
+        var line = document.createElement('span');
+        line.className = 'gm-shimmer__line';
+        shimmer.appendChild(line);
+      }
+      var status = document.createElement('span');
+      status.className = 'visually-hidden';
+      status.textContent = 'Réflexion en cours…';
+      body.appendChild(shimmer);
+      body.appendChild(status);
+      row.appendChild(mark);
+      row.appendChild(body);
+      chat.appendChild(row);
+      scrollTo(row);
+
+      // 3. la réponse, en fondu
+      timer = window.setTimeout(function () {
+        timer = 0;
+        mark.classList.remove('is-thinking');
+        render(body, (key && REPONSES[key]) ? REPONSES[key] : genericAnswer(text));
+        body.classList.add('gm-fade-in');
+        busy = false;
+        updateSend();
+        scrollTo(row);
+      }, THINK_MS);
+    }
+
+    function newChat() {
+      if (timer) { window.clearTimeout(timer); timer = 0; }
+      busy = false;
+      chat.textContent = '';
+      chat.hidden = true;
+      welcome.hidden = false;
+      input.value = '';
+      updateSend();
+      replayHello();
+      window.scrollTo(0, 0);
+    }
+
+    input.addEventListener('input', updateSend);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (busy) return;
+      var text = input.value;
+      if (!text.trim()) return;
+      input.value = '';
+      ask(text, null);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.gm-card'), function (card) {
+      card.addEventListener('click', function () {
+        var label = card.querySelector('span');
+        ask(label ? label.textContent : card.textContent, card.getAttribute('data-cle'));
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-action="nouvelle"]'), function (btn) {
+      btn.addEventListener('click', newChat);
+    });
+
+    if (replay) replay.addEventListener('click', replayHello);
+
+    updateSend();
+  })();
+  </script>
+</body>
+</html>

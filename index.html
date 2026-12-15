@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALL</title>
+<meta name="description" content="Sites, maquettes et chartes.">
+<style>
+  :root { --papier: #f3ede1; --encre: #1d2347; --indigo: #2b3a8c; --rouge: #c8372d; --trait: #d8cfbd; --doux: #5d6283; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--encre); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 64px 24px 96px; }
+  h1 { font: 600 clamp(3rem, 9vw, 5.5rem)/0.95 Georgia, "Times New Roman", serif; margin: 0 0 56px; letter-spacing: -0.02em; }
+  h1::after { content: "."; color: var(--rouge); }
+  h2 { font: 600 0.95rem/1 "Segoe UI", sans-serif; color: var(--indigo); margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--trait); }
+  h2 small { color: var(--doux); font-weight: 400; margin-left: 8px; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+  a { display: flex; align-items: baseline; gap: 12px; min-height: 48px; padding: 12px 16px; border-radius: 10px; color: inherit; text-decoration: none; background: #fbf8f1; border: 1px solid var(--trait); transition: border-color .15s, transform .15s; }
+  a:hover { border-color: var(--indigo); transform: translateY(-1px); }
+  a:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+  .nom { font-weight: 600; }
+  .ou { color: var(--doux); font-size: 0.82rem; margin-left: auto; white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>ALL</h1>
+  <div id="listes"></div>
+</main>
+<script>
+const GROUPES = {
+  'Sites': [
+    ['La Grande Vague', 'grande-vague/', 'exposition'], ['Omen Max 16', 'omen-max-16/', 'produit'],
+    ['Ferrum', 'salle-de-sport/', 'salle de sport'],
+    ['Maquette archi v1', 'maquette-arch-v1/', '3D'], ['Maquette archi v2', 'maquette-arch-v2/', '3D'],
+    ['Triplex', 'triplex/', '3D'], ['Triplex v2', 'triplex-v2/', '3D'],
+  ],
+  'Maquettes et pages': [
+    ['Hôtel de luxe', 'pages/maquette-hotel-luxe.html', 'maquette'], ['Nova SaaS', 'pages/maquette-nova-saas.html', 'maquette'],
+    ['Ferrum — vitrine', 'pages/ferrum/', 'page'], ['Ferrum — application', 'pages/ferrum-app.html', 'page'],
+    ['Baie aux trois couleurs', 'pages/baie-trois-couleurs.html', 'aperçu'], ['Styles de films', 'pages/styles-opuscar.html', 'galerie'],
+  ],
+  'Chartes': [
+    ['Atlas des mélanges', 'chartes/atlas.html', ''], ['Laboratoire de chartes', 'chartes/laboratoire.html', ''],
+    ...['airbnb','anthropic','arc','duolingo','figma','fluent','gemini','gumroad','instagram','linear','mailchimp','spotify','stripe','telegram']
+      .map((s) => [`Style ${s[0].toUpperCase() + s.slice(1)}`, `chartes/style-${s}/gabarit.html`, 'gabarit']),
+  ],
+};
+const racine = document.getElementById('listes');
+for (const [titre, items] of Object.entries(GROUPES)) {
+  const h = document.createElement('h2'); h.textContent = titre;
+  const n = document.createElement('small'); n.textContent = items.length; h.append(n);
+  const ul = document.createElement('ul');
+  for (const [nom, href, ou] of items) {
+    const li = document.createElement('li'); const a = document.createElement('a'); a.href = href;
+    const s1 = document.createElement('span'); s1.className = 'nom'; s1.textContent = nom;
+    const s2 = document.createElement('span'); s2.className = 'ou'; s2.textContent = ou;
+    a.append(s1, s2); li.append(a); ul.append(li);
+  }
+  racine.append(h, ul);
+}
+</script>
+</body>
+</html>

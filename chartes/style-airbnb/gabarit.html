@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Airbnb</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .wrap { width: min(100% - 2 * clamp(16px, 4vw, 40px), 1280px); margin-inline: auto; }
+
+    /* En-tête */
+    .site-head { border-bottom: 1px solid var(--ab-line); padding-bottom: 24px; }
+    .site-head__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ab-rausch); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+    .site-head__right { display: flex; align-items: center; gap: 8px; }
+    .host-link { padding: 12px 14px; border-radius: var(--ab-radius-pill); font-size: 15px; font-weight: 700; text-decoration: none; transition: background-color var(--ab-dur) var(--ab-ease); }
+    .host-link:hover { background: var(--ab-bg-soft); }
+    .ab-cta--round svg { width: 18px; height: 18px; }
+
+    /* Page : grille d'annonces + carte de réservation */
+    .page { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; padding-block: 32px 72px; }
+    .listings__head { margin-bottom: 24px; }
+    .listings__head h1 { font-size: var(--ab-h1); }
+    .listings__sub { margin: 6px 0 0; color: var(--ab-ink-2); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 40px 24px; margin: 0; padding: 0; list-style: none; }
+    .grid > li { animation: ab-fade-up 0.4s var(--ab-ease) both; }
+    .grid > li:nth-child(2) { animation-delay: 0.05s; }
+    .grid > li:nth-child(3) { animation-delay: 0.1s; }
+    .grid > li:nth-child(4) { animation-delay: 0.15s; }
+    .grid > li:nth-child(5) { animation-delay: 0.2s; }
+    .grid > li:nth-child(6) { animation-delay: 0.25s; }
+    .listings__more { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 48px; }
+    .listings__more p { margin: 0; font-size: 18px; font-weight: 700; }
+
+    /* Paysages dessinés en dégradés CSS (à remplacer par de vraies photos) */
+    .paysage { position: absolute; inset: 0; }
+    .paysage--mer {
+      background:
+        linear-gradient(to bottom, transparent 84%, #e9c98f 84%),
+        linear-gradient(to bottom, transparent 60%, #3b7ea1 60%, #1f4e66),
+        radial-gradient(circle at 68% 60%, #ffe6a0 0 9%, transparent 9.5%),
+        linear-gradient(to bottom, #ff9e7a, #ffc79a 60%);
+    }
+    .paysage--montagne {
+      background:
+        linear-gradient(to bottom, transparent 78%, #4f7a4a 78%),
+        conic-gradient(from 135deg at 30% 30%, #4e5d72 0 90deg, transparent 0),
+        conic-gradient(from 135deg at 72% 44%, #7d8da6 0 90deg, transparent 0),
+        radial-gradient(circle at 82% 18%, #ffffff 0 6%, transparent 6.5%),
+        linear-gradient(#bfd7ea, #eef4f8);
+    }
+    .paysage--foret {
+      background:
+        conic-gradient(from 168deg at 50% 0%, #1f4a33 0 24deg, transparent 0) 0 100% / 20% 52% repeat-x,
+        conic-gradient(from 168deg at 50% 0%, #3c6e4f 0 24deg, transparent 0) 10% 76% / 18% 44% repeat-x,
+        linear-gradient(to bottom, transparent 70%, #6f8f5e 70%),
+        linear-gradient(#dcebd9, #f5f1e3);
+    }
+    .paysage--dunes {
+      background:
+        radial-gradient(ellipse 70% 38% at 25% 100%, #c9773f 0 98%, transparent 100%),
+        radial-gradient(ellipse 80% 52% at 85% 100%, #e09a5b 0 98%, transparent 100%),
+        radial-gradient(circle at 30% 30%, #fff4d6 0 8%, transparent 8.5%),
+        linear-gradient(#f7c78a, #fbe3c0);
+    }
+    .paysage--lavande {
+      background:
+        repeating-linear-gradient(95deg, #7b5ea7 0 10px, #9f84cc 10px 22px) 0 100% / 100% 48% no-repeat,
+        linear-gradient(to bottom, transparent 46%, #8fa66b 46%),
+        radial-gradient(circle at 72% 40%, #fff1c9 0 9%, transparent 9.5%),
+        linear-gradient(#f9d5c2, #fdeee4);
+    }
+    .paysage--nuit {
+      background:
+        radial-gradient(ellipse 90% 40% at 30% 100%, #14213d 0 98%, transparent 100%),
+        radial-gradient(ellipse 80% 34% at 85% 100%, #1d2e52 0 98%, transparent 100%),
+        radial-gradient(circle at 75% 26%, #f4f1de 0 7%, transparent 7.5%),
+        radial-gradient(circle at 18% 18%, #ffffff 0 0.6%, transparent 1%),
+        radial-gradient(circle at 40% 12%, #ffffff 0 0.5%, transparent 0.9%),
+        radial-gradient(circle at 56% 34%, #ffffff 0 0.5%, transparent 0.9%),
+        radial-gradient(circle at 90% 52%, #ffffff 0 0.5%, transparent 0.9%),
+        linear-gradient(#0b1530, #2e4374);
+    }
+
+    /* Carte de réservation */
+    .ab-booking__title { font-size: 18px; font-weight: 800; }
+    .ab-booking__price { margin: 6px 0 20px; font-size: 16px; }
+    .ab-booking__price b { font-size: 22px; font-weight: 800; }
+    .ab-booking .ab-cta { margin-top: 16px; }
+    .ab-booking__note { margin: 12px 0 20px; color: var(--ab-ink-2); font-size: var(--ab-small); text-align: center; }
+    .ab-booking__lines { display: grid; gap: 12px; margin: 0; }
+    .ab-booking__lines div { display: flex; justify-content: space-between; gap: 12px; }
+    .ab-booking__lines dt { text-decoration: underline; text-underline-offset: 3px; }
+    .ab-booking__lines dd { margin: 0; white-space: nowrap; }
+    .ab-booking__total { padding-top: 16px; border-top: 1px solid var(--ab-line); font-weight: 800; }
+    .ab-booking__total dt { text-decoration: none; }
+    .ab-booking__status { min-height: 1.4em; margin: 16px 0 0; font-size: var(--ab-small); font-weight: 600; }
+
+    /* Pied de page gris clair */
+    .site-foot { background: var(--ab-bg-soft); border-top: 1px solid var(--ab-line); }
+    .site-foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; font-size: var(--ab-small); }
+
+    @media (max-width: 960px) {
+      .page { grid-template-columns: 1fr; }
+      .ab-booking--sticky { position: static; }
+    }
+    @media (max-width: 700px) {
+      .host-link, .seg-hide-sm { display: none; }
+      .ab-search__seg { padding: 8px 20px; }
+    }
+  </style>
+</head>
+<body class="ab">
+
+  <header class="site-head">
+    <div class="wrap site-head__row">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+          <path d="M16 4L28 14.5V27a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V14.5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="16" cy="19.5" r="3.5" fill="currentColor"/>
+        </svg>
+        <span>VotreProduit</span>
+      </a>
+      <div class="site-head__right">
+        <a class="host-link" href="#reservation">Proposer un logement</a>
+        <details class="ab-menu">
+          <summary>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="ab-menu__avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0z" fill="currentColor"/></svg>
+            </span>
+            <span class="sr-only">Menu du compte</span>
+          </summary>
+          <ul class="ab-menu__panel">
+            <li><a href="#reservation">Connexion</a></li>
+            <li><a href="#reservation">Inscription</a></li>
+            <li><a href="#annonces">Centre d'aide</a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <form class="ab-search" id="recherche" role="search" aria-label="Rechercher un logement">
+        <label class="ab-search__seg">
+          <span class="ab-search__label">Destination</span>
+          <input type="text" name="destination" placeholder="Rechercher une destination" autocomplete="off">
+        </label>
+        <label class="ab-search__seg seg-hide-sm">
+          <span class="ab-search__label">Dates</span>
+          <input type="text" name="dates" placeholder="Quand ?" autocomplete="off">
+        </label>
+        <label class="ab-search__seg seg-hide-sm">
+          <span class="ab-search__label">Voyageurs</span>
+          <input type="text" name="voyageurs" placeholder="Ajouter des voyageurs" autocomplete="off">
+        </label>
+        <button class="ab-cta ab-cta--round" type="submit" aria-label="Rechercher">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main class="wrap page" id="annonces">
+    <section aria-labelledby="titre-annonces">
+      <div class="listings__head">
+        <h1 id="titre-annonces">Séjours au calme, à moins de deux heures</h1>
+        <p class="listings__sub" id="info-recherche" role="status" aria-live="polite">6 logements disponibles · prix par nuit</p>
+      </div>
+
+      <ul class="grid">
+        <li>
+          <article class="ab-card">
+            <div class="ab-card__media">
+              <div class="paysage paysage--mer" role="img" aria-label="Illustration : coucher de soleil sur la mer"></div>
+              <span class="ab-badge">Très apprécié</span>
+              <button class="ab-heart" type="button" aria-pressed="false" aria-label="Enregistrer Pins-sur-Mer dans les favoris"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C6 20.5 3 15.5 3 11 3 7.4 5.8 4.5 9.3 4.5c2.8 0 5.1 1.7 6.7 4.4 1.6-2.7 3.9-4.4 6.7-4.4 3.5 0 6.3 2.9 6.3 6.5 0 4.5-3 9.5-13 16z"/></svg></button>
+            </div>
+            <div>
+              <div class="ab-card__row">
+                <h2 class="ab-card__title"><a class="ab-card__link" href="#reservation">Pins-sur-Mer, France</a></h2>
+                <span class="ab-card__rating"><span aria-hidden="true">★</span><span class="sr-only">Note :</span> 4,92</span>
+              </div>
+              <p class="ab-card__meta">À 84 kilomètres</p>
+              <p class="ab-card__meta">12–17 janv.</p>
+              <p class="ab-card__price"><b>128 €</b> par nuit</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ab-card">
+            <div class="ab-card__media">
+              <div class="paysage paysage--montagne" role="img" aria-label="Illustration : montagnes et prairie"></div>
+              <button class="ab-heart" type="button" aria-pressed="false" aria-label="Enregistrer Les Hautes-Combes dans les favoris"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C6 20.5 3 15.5 3 11 3 7.4 5.8 4.5 9.3 4.5c2.8 0 5.1 1.7 6.7 4.4 1.6-2.7 3.9-4.4 6.7-4.4 3.5 0 6.3 2.9 6.3 6.5 0 4.5-3 9.5-13 16z"/></svg></button>
+            </div>
+            <div>
+              <div class="ab-card__row">
+                <h2 class="ab-card__title"><a class="ab-card__link" href="#reservation">Les Hautes-Combes, France</a></h2>
+                <span class="ab-card__rating"><span aria-hidden="true">★</span><span class="sr-only">Note :</span> 4,88</span>
+              </div>
+              <p class="ab-card__meta">À 210 kilomètres</p>
+              <p class="ab-card__meta">2–7 févr.</p>
+              <p class="ab-card__price"><b>164 €</b> par nuit</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ab-card">
+            <div class="ab-card__media">
+              <div class="paysage paysage--foret" role="img" aria-label="Illustration : forêt de sapins"></div>
+              <span class="ab-badge">Très apprécié</span>
+              <button class="ab-heart" type="button" aria-pressed="false" aria-label="Enregistrer Bois-Joli dans les favoris"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C6 20.5 3 15.5 3 11 3 7.4 5.8 4.5 9.3 4.5c2.8 0 5.1 1.7 6.7 4.4 1.6-2.7 3.9-4.4 6.7-4.4 3.5 0 6.3 2.9 6.3 6.5 0 4.5-3 9.5-13 16z"/></svg></button>
+            </div>
+            <div>
+              <div class="ab-card__row">
+                <h2 class="ab-card__title"><a class="ab-card__link" href="#reservation">Bois-Joli, France</a></h2>
+                <span class="ab-card__rating"><span aria-hidden="true">★</span><span class="sr-only">Note :</span> 4,95</span>
+              </div>
+              <p class="ab-card__meta">À 46 kilomètres</p>
+              <p class="ab-card__meta">19–24 janv.</p>
+              <p class="ab-card__price"><b>96 €</b> par nuit</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ab-card">
+            <div class="ab-card__media">
+              <div class="paysage paysage--dunes" role="img" aria-label="Illustration : dunes au soleil"></div>
+              <button class="ab-heart" type="button" aria-pressed="false" aria-label="Enregistrer Val-d'Ocre dans les favoris"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C6 20.5 3 15.5 3 11 3 7.4 5.8 4.5 9.3 4.5c2.8 0 5.1 1.7 6.7 4.4 1.6-2.7 3.9-4.4 6.7-4.4 3.5 0 6.3 2.9 6.3 6.5 0 4.5-3 9.5-13 16z"/></svg></button>
+            </div>
+            <div>
+              <div class="ab-card__row">
+                <h2 class="ab-card__title"><a class="ab-card__link" href="#reservation">Val-d'Ocre, France</a></h2>
+                <span class="ab-card__rating"><span aria-hidden="true">★</span><span class="sr-only">Note :</span> 4,81</span>
+              </div>
+              <p class="ab-card__meta">À 320 kilomètres</p>
+              <p class="ab-card__meta">9–14 mars</p>
+              <p class="ab-card__price"><b>142 €</b> par nuit</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ab-card">
+            <div class="ab-card__media">
+              <div class="paysage paysage--lavande" role="img" aria-label="Illustration : champ de lavande"></div>
+              <span class="ab-badge">Très apprécié</span>
+              <button class="ab-heart" type="button" aria-pressed="false" aria-label="Enregistrer Champ-Lavande dans les favoris"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C6 20.5 3 15.5 3 11 3 7.4 5.8 4.5 9.3 4.5c2.8 0 5.1 1.7 6.7 4.4 1.6-2.7 3.9-4.4 6.7-4.4 3.5 0 6.3 2.9 6.3 6.5 0 4.5-3 9.5-13 16z"/></svg></button>
+            </div>
+            <div>
+              <div class="ab-card__row">
+                <h2 class="ab-card__title"><a class="ab-card__link" href="#reservation">Champ-Lavande, France</a></h2>
+                <span class="ab-card__rating"><span aria-hidden="true">★</span><span class="sr-only">Note :</span> 4,97</span>
+              </div>
+              <p class="ab-card__meta">À 150 kilomètres</p>
+              <p class="ab-card__meta">4–9 juil.</p>
+              <p class="ab-card__price"><b>118 €</b> par nuit</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="ab-card">
+            <div class="ab-card__media">
+              <div class="paysage paysage--nuit" role="img" aria-label="Illustration : collines sous un ciel étoilé"></div>
+              <button class="ab-heart" type="button" aria-pressed="false" aria-label="Enregistrer Lac-aux-Étoiles dans les favoris"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C6 20.5 3 15.5 3 11 3 7.4 5.8 4.5 9.3 4.5c2.8 0 5.1 1.7 6.7 4.4 1.6-2.7 3.9-4.4 6.7-4.4 3.5 0 6.3 2.9 6.3 6.5 0 4.5-3 9.5-13 16z"/></svg></button>
+            </div>
+            <div>
+              <div class="ab-card__row">
+                <h2 class="ab-card__title"><a class="ab-card__link" href="#reservation">Lac-aux-Étoiles, France</a></h2>
+                <span class="ab-card__rating"><span aria-hidden="true">★</span><span class="sr-only">Note :</span> 4,90</span>
+              </div>
+              <p class="ab-card__meta">À 130 kilomètres</p>
+              <p class="ab-card__meta">23–28 févr.</p>
+              <p class="ab-card__price"><b>104 €</b> par nuit</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+
+      <div class="listings__more">
+        <p>Continuer à explorer</p>
+        <a class="ab-btn" href="#reservation">Voir les disponibilités</a>
+      </div>
+    </section>
+
+    <aside class="ab-booking ab-booking--sticky" id="reservation" aria-labelledby="titre-resa">
+      <form id="resa">
+        <h2 class="ab-booking__title" id="titre-resa">Maison de Pins-sur-Mer</h2>
+        <p class="ab-booking__price"><b>128 €</b> par nuit</p>
+        <div class="ab-fields">
+          <label class="ab-field">
+            <span class="ab-field__label">Arrivée</span>
+            <input type="date" name="arrivee" id="arrivee" value="2027-01-12">
+          </label>
+          <label class="ab-field">
+            <span class="ab-field__label">Départ</span>
+            <input type="date" name="depart" id="depart" value="2027-01-17" min="2027-01-13">
+          </label>
+          <label class="ab-field ab-field--full">
+            <span class="ab-field__label">Voyageurs</span>
+            <select name="voyageurs" id="voyageurs">
+              <option>1 voyageur</option>
+              <option selected>2 voyageurs</option>
+              <option>3 voyageurs</option>
+              <option>4 voyageurs</option>
+              <option>5 voyageurs</option>
+              <option>6 voyageurs</option>
+            </select>
+          </label>
+        </div>
+        <button class="ab-cta ab-cta--block" type="submit">Réserver</button>
+        <p class="ab-booking__note">Aucun montant ne vous sera débité pour le moment</p>
+        <dl class="ab-booking__lines">
+          <div><dt>128 € × <span id="nuits">5 nuits</span></dt><dd id="sous-total">640 €</dd></div>
+          <div><dt>Frais de ménage</dt><dd>35 €</dd></div>
+          <div><dt>Frais de service</dt><dd id="frais">90 €</dd></div>
+          <div class="ab-booking__total"><dt>Total</dt><dd id="total">765 €</dd></div>
+        </dl>
+        <p class="ab-booking__status" id="resa-statut" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__row">
+      <span>© 2026 VotreProduit</span>
+      <span>Construit avec le skill style-airbnb</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // 1. Le dégradé suit la souris : un seul écouteur pointermove par bouton .ab-cta.
+      document.querySelectorAll(".ab-cta").forEach((bouton) => {
+        bouton.addEventListener("pointermove", (e) => {
+          const r = bouton.getBoundingClientRect();
+          bouton.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1));
+          bouton.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1));
+        });
+      });
+
+      // 2. Cœurs : enregistrer / retirer (aria-pressed).
+      document.querySelectorAll(".ab-heart").forEach((coeur) => {
+        coeur.addEventListener("click", () => {
+          const actif = coeur.getAttribute("aria-pressed") === "true";
+          coeur.setAttribute("aria-pressed", String(!actif));
+        });
+      });
+
+      // 3. Recherche de démonstration : rien n'est envoyé.
+      const recherche = document.getElementById("recherche");
+      const info = document.getElementById("info-recherche");
+      recherche.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const lieu = recherche.elements.destination.value.trim();
+        info.textContent = lieu
+          ? "Démonstration : recherche « " + lieu + " » non branchée, 6 logements affichés."
+          : "6 logements disponibles · prix par nuit";
+      });
+
+      // 4. Réservation : nombre de nuits et total recalculés.
+      const PRIX = 128;
+      const MENAGE = 35;
+      const TAUX_SERVICE = 0.14; // ≈
+      const resa = document.getElementById("resa");
+      const arrivee = document.getElementById("arrivee");
+      const depart = document.getElementById("depart");
+      const statut = document.getElementById("resa-statut");
+      const sortie = {
+        nuits: document.getElementById("nuits"),
+        sousTotal: document.getElementById("sous-total"),
+        frais: document.getElementById("frais"),
+        total: document.getElementById("total")
+      };
+      const euros = (n) => n.toLocaleString("fr-FR") + " €";
+
+      function nuits() {
+        const n = Math.round((depart.valueAsNumber - arrivee.valueAsNumber) / 86400000);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function recalculer() {
+        if (arrivee.value) {
+          const lendemain = new Date(arrivee.valueAsNumber + 86400000);
+          depart.min = lendemain.toISOString().slice(0, 10);
+        }
+        const n = nuits();
+        if (n < 1) {
+          sortie.nuits.textContent = "0 nuit";
+          sortie.sousTotal.textContent = "—";
+          sortie.frais.textContent = "—";
+          sortie.total.textContent = "—";
+          return;
+        }
+        const sousTotal = n * PRIX;
+        const frais = Math.round(sousTotal * TAUX_SERVICE);
+        sortie.nuits.textContent = n + (n > 1 ? " nuits" : " nuit");
+        sortie.sousTotal.textContent = euros(sousTotal);
+        sortie.frais.textContent = euros(frais);
+        sortie.total.textContent = euros(sousTotal + MENAGE + frais);
+      }
+
+      arrivee.addEventListener("change", recalculer);
+      depart.addEventListener("change", recalculer);
+
+      resa.addEventListener("submit", (e) => {
+        e.preventDefault();
+        statut.textContent = nuits() >= 1
+          ? "Démonstration : aucune réservation n'a été envoyée."
+          : "Choisissez une date de départ après la date d'arrivée.";
+      });
+
+      recalculer();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Duolingo</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .wrap { width: min(100% - 32px, 1040px); margin-inline: auto; }
+
+    /* En-tête */
+    .site-head { border-bottom: 2px solid var(--du-swan); }
+    .site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; min-height: 76px; padding-block: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--du-feather); font-size: 26px; font-weight: 900; letter-spacing: -0.02em; text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a:not(.du-btn) { color: var(--du-eel); font-size: 15px; font-weight: 800; letter-spacing: var(--du-caps); text-transform: uppercase; text-decoration: none; }
+    .nav a:not(.du-btn):hover { color: var(--du-humpback); }
+    .nav .du-btn { min-height: 44px; padding: 0 18px; }
+
+    /* Héros : l'écran de leçon */
+    .intro { text-align: center; padding: clamp(40px, 7vw, 72px) 0 clamp(28px, 4vw, 40px); }
+    .eyebrow { margin: 0 0 12px; color: var(--du-humpback); font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .intro h1 { font-size: var(--du-h1); max-width: 20ch; margin: 0 auto 14px; }
+    .intro p:last-child { max-width: 54ch; margin: 0 auto; font-size: 18px; }
+
+    .lesson { max-width: 760px; margin: 0 auto; background: var(--du-snow); border: 2px solid var(--du-swan); border-radius: 20px; box-shadow: 0 4px 0 var(--du-swan); overflow: hidden; }
+    .lesson__top { display: flex; align-items: center; gap: 16px; padding: 24px clamp(16px, 4vw, 40px) 0; }
+    .icon-btn { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--du-wolf); cursor: pointer; }
+    .icon-btn:hover { background: var(--du-polar); }
+    .vies { flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--du-cardinal); font-size: 20px; font-weight: 900; }
+    .lesson__body { display: grid; gap: 24px; padding: 28px clamp(16px, 4vw, 40px) 36px; }
+    .lesson__body h2 { font-size: var(--du-h2); }
+    .prompt { display: flex; align-items: center; gap: 22px; }
+    .perso { flex: none; width: clamp(84px, 20vw, 120px); height: auto; transform-origin: 50% 100%; animation: du-bob 2.6s ease-in-out infinite; }
+    .perso.is-happy { animation: du-hop 0.6s var(--du-ease-bounce); }
+    .choices { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+    .lesson__foot { min-height: 108px; }
+    @media (max-width: 560px) {
+      .lesson__foot .du-btn { flex: 1 1 auto; }
+      .du-banner__icon { width: 46px; height: 46px; }
+      .du-banner__title { font-size: 21px; }
+    }
+
+    /* Planche des paires */
+    .planche { padding: clamp(56px, 8vw, 88px) 0 clamp(56px, 8vw, 96px); }
+    .planche h2 { font-size: var(--du-h2); margin-bottom: 10px; }
+    .planche__intro { max-width: 60ch; margin: 0 0 32px; }
+    code { padding: 1px 6px; border: 2px solid var(--du-swan); border-radius: 8px; background: var(--du-polar); font-family: ui-monospace, Consolas, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+    .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 28px 16px; margin: 0 0 44px; padding: 0; list-style: none; }
+    .pairs li { display: grid; gap: 4px; }
+    .pairs .du-swatch { margin-bottom: 12px; }
+    .pairs b { font-size: 16px; font-weight: 800; }
+    .pairs span:last-child { font-size: 14px; }
+    .boutons { display: flex; flex-wrap: wrap; gap: 16px 14px; }
+
+    /* Pied de page */
+    .site-foot { border-top: 2px solid var(--du-swan); }
+    .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 0; font-size: 15px; font-weight: 700; }
+
+    @media (max-width: 680px) { .nav a:not(.du-btn) { display: none; } }
+    @media (max-width: 420px) {
+      .logo { font-size: 21px; gap: 8px; }
+      .logo svg { width: 26px; height: 26px; }
+      .nav .du-btn { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body class="du">
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect x="2" y="6" width="28" height="24" rx="8" fill="#46a302"/>
+          <rect x="2" y="2" width="28" height="24" rx="8" fill="#58cc02"/>
+          <path d="M10 14l4 4 8-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        VotreProduit
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#lecon">Leçons</a>
+        <a href="#planche">Couleurs</a>
+        <a class="du-btn" href="#lecon">Commencer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro wrap" aria-labelledby="titre">
+      <p class="eyebrow">Gabarit · style Duolingo</p>
+      <h1 id="titre">Une leçon courte, une réussite à chaque fois</h1>
+      <p>Choisis une réponse, puis appuie sur « Vérifier ». Chaque bouton a une tranche plus sombre&nbsp;: il s'enfonce sous le doigt. Aucune ombre floue, aucun dégradé.</p>
+    </section>
+
+    <section class="wrap" aria-label="Exemple d'écran de leçon">
+      <form class="lesson" id="lecon">
+        <div class="lesson__top">
+          <button class="icon-btn" type="button" id="recommencer" aria-label="Recommencer la leçon" title="Recommencer la leçon">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </button>
+          <div class="du-progress" id="progression" role="progressbar" aria-label="Progression de la leçon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" style="--p: 40%">
+            <span class="du-progress__bar"></span>
+          </div>
+          <span class="vies">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 21C5 16.5 2 12.8 2 8.8 2 5.9 4.3 3.6 7.1 3.6c2 0 3.6 1 4.9 2.8 1.3-1.8 2.9-2.8 4.9-2.8 2.8 0 5.1 2.3 5.1 5.2 0 4-3 7.7-10 12.2z" fill="currentColor"/></svg>
+            <span aria-hidden="true">5</span><span class="sr-only">5 vies restantes</span>
+          </span>
+        </div>
+
+        <div class="lesson__body" id="corps">
+          <h2 id="consigne">Choisis la bonne traduction</h2>
+          <div class="prompt">
+            <!-- Personnage original : une boule ronde à tranche, à remplacer par celui du projet -->
+            <svg class="perso" id="perso" viewBox="0 0 120 132" width="120" height="132" aria-hidden="true" focusable="false">
+              <ellipse cx="60" cy="125" rx="36" ry="6" fill="#e5e5e5"/>
+              <path d="M60 22C57 12 62 4 72 3c0 10-5 17-12 19z" fill="#58cc02"/>
+              <circle cx="60" cy="72" r="48" fill="#1899d6"/>
+              <circle cx="60" cy="66" r="48" fill="#1cb0f6"/>
+              <circle cx="42" cy="58" r="13" fill="#fff"/>
+              <circle cx="78" cy="58" r="13" fill="#fff"/>
+              <circle cx="45" cy="60" r="6.5" fill="#4b4b4b"/>
+              <circle cx="81" cy="60" r="6.5" fill="#4b4b4b"/>
+              <circle cx="47.5" cy="57" r="2.2" fill="#fff"/>
+              <circle cx="83.5" cy="57" r="2.2" fill="#fff"/>
+              <ellipse cx="31" cy="78" rx="7" ry="4.5" fill="#84d8ff"/>
+              <ellipse cx="89" cy="78" rx="7" ry="4.5" fill="#84d8ff"/>
+              <path d="M51 79q9 9 18 0" fill="none" stroke="#4b4b4b" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <p class="du-bubble" id="phrase" lang="en">The cat sleeps on the sofa.</p>
+          </div>
+
+          <fieldset class="choices">
+            <legend class="sr-only">Réponses possibles</legend>
+            <label class="du-choice" data-correct="false">
+              <input type="radio" name="reponse" value="1">
+              <span class="du-choice__key" aria-hidden="true">1</span>
+              <span class="du-choice__text">Le chien dort sur le canapé.</span>
+            </label>
+            <label class="du-choice" data-correct="true">
+              <input type="radio" name="reponse" value="2">
+              <span class="du-choice__key" aria-hidden="true">2</span>
+              <span class="du-choice__text">Le chat dort sur le canapé.</span>
+            </label>
+            <label class="du-choice" data-correct="false">
+              <input type="radio" name="reponse" value="3">
+              <span class="du-choice__key" aria-hidden="true">3</span>
+              <span class="du-choice__text">Le chat mange sur la table.</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="du-banner lesson__foot" id="pied">
+          <button class="du-btn du-btn--ghost" type="button" id="passer">Passer</button>
+          <div class="du-banner__msg" id="message" role="status" aria-live="polite"></div>
+          <button class="du-btn" type="submit" id="verifier" disabled>Vérifier</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="planche wrap" id="planche" aria-labelledby="titre-planche">
+      <h2 id="titre-planche">Chaque couleur est une paire</h2>
+      <p class="planche__intro">On choisit la face, la tranche se calcule&nbsp;: <code>color-mix(in oklch, face, black 20%)</code>. Appuie sur une pastille&nbsp;: elle s'enfonce de la hauteur de sa tranche.</p>
+      <ul class="pairs">
+        <li><span class="du-swatch" style="--c: var(--du-feather)"></span><b>feather</b><span>#58CC02 · avancer</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-mask)"></span><b>mask</b><span>#89E219 · réussite</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-macaw)"></span><b>macaw</b><span>#1CB0F6 · information</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-humpback)"></span><b>humpback</b><span>#2B70C9 · liens ≈</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-cardinal)"></span><b>cardinal</b><span>#FF4B4B · erreur</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-bee)"></span><b>bee</b><span>#FFC800 · récompense</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-fox)"></span><b>fox</b><span>#FF9600 · série</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-beetle)"></span><b>beetle</b><span>#CE82FF · premium ≈</span></li>
+        <li><span class="du-swatch" style="--c: var(--du-eel)"></span><b>eel</b><span>#4B4B4B · texte</span></li>
+        <li><span class="du-swatch du-swatch--neutral"></span><b>snow + swan</b><span>#FFFFFF / #E5E5E5 · neutres</span></li>
+      </ul>
+      <div class="boutons">
+        <button class="du-btn" type="button">Continuer</button>
+        <button class="du-btn" type="button" style="--c: var(--du-macaw)">Info</button>
+        <button class="du-btn" type="button" style="--c: var(--du-beetle)">Premium</button>
+        <button class="du-btn du-btn--ghost" type="button">Plus tard</button>
+        <button class="du-btn" type="button" disabled>Désactivé</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© 2026 VotreProduit</span>
+      <span>Construit avec le skill style-duolingo</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Exercices de démonstration : le premier est déjà écrit dans la page.
+      const exercices = [
+        { phrase: "The cat sleeps on the sofa.", choix: ["Le chien dort sur le canapé.", "Le chat dort sur le canapé.", "Le chat mange sur la table."], bonne: 1 },
+        { phrase: "I drink water every morning.", choix: ["Je bois de l'eau chaque matin.", "Je bois du lait chaque soir.", "Tu bois de l'eau chaque matin."], bonne: 0 },
+        { phrase: "We are going to the park.", choix: ["Nous allons à la plage.", "Vous allez au parc.", "Nous allons au parc."], bonne: 2 }
+      ];
+      const PAS = 20; // la barre avance de 20 % par bonne réponse
+      const BRAVO = ["Bravo !", "Excellent !", "Parfait !"];
+
+      const form = document.getElementById("lecon");
+      const corps = document.getElementById("corps");
+      const phrase = document.getElementById("phrase");
+      const cartes = Array.from(form.querySelectorAll(".du-choice"));
+      const radios = cartes.map((carte) => carte.querySelector("input"));
+      const pied = document.getElementById("pied");
+      const message = document.getElementById("message");
+      const passer = document.getElementById("passer");
+      const verifier = document.getElementById("verifier");
+      const barre = document.getElementById("progression");
+      const perso = document.getElementById("perso");
+      const recommencer = document.getElementById("recommencer");
+
+      const ICONE_OK = '<svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const ICONE_KO = '<svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>';
+
+      let n = 0;
+      let progression = Number(barre.getAttribute("aria-valuenow")) || 0;
+      let etat = "attente"; // "attente" (on choisit) ou "resultat" (bandeau affiché)
+
+      // Relance une animation CSS en retirant puis en remettant sa classe.
+      function rejouer(el, classe) {
+        el.classList.remove(classe);
+        el.getBoundingClientRect();
+        el.classList.add(classe);
+      }
+
+      function regler(p) {
+        progression = Math.max(0, Math.min(100, p));
+        barre.style.setProperty("--p", progression + "%");
+        barre.setAttribute("aria-valuenow", String(progression));
+      }
+
+      function choisie() {
+        return radios.findIndex((r) => r.checked);
+      }
+
+      function montrer(juste) {
+        etat = "resultat";
+        const i = choisie();
+        const bonne = cartes.findIndex((carte) => carte.dataset.correct === "true");
+        radios.forEach((r) => { r.disabled = true; });
+        if (i >= 0) {
+          cartes[i].classList.add(juste ? "is-correct" : "is-wrong");
+          if (!juste) rejouer(cartes[i], "du-shake");
+        }
+
+        pied.classList.add(juste ? "du-banner--success" : "du-banner--error");
+        message.innerHTML =
+          '<span class="du-banner__icon" aria-hidden="true">' + (juste ? ICONE_OK : ICONE_KO) + "</span>" +
+          '<div class="du-banner__body"><p class="du-banner__title"></p><p class="du-banner__text"></p></div>';
+        message.querySelector(".du-banner__title").textContent = juste
+          ? BRAVO[Math.floor(Math.random() * BRAVO.length)]
+          : "Bonne réponse :";
+        const texte = message.querySelector(".du-banner__text");
+        if (juste) texte.remove();
+        else texte.textContent = cartes[bonne].querySelector(".du-choice__text").textContent;
+
+        passer.hidden = true;
+        verifier.textContent = "Continuer";
+        verifier.style.setProperty("--c", juste ? "var(--du-feather)" : "var(--du-cardinal)");
+        verifier.disabled = false;
+        verifier.focus({ preventScroll: true });
+
+        if (juste) {
+          regler(progression + PAS);
+          rejouer(perso, "is-happy");
+        }
+      }
+
+      function charger(ex) {
+        phrase.textContent = ex.phrase;
+        cartes.forEach((carte, i) => {
+          carte.classList.remove("is-correct", "is-wrong", "du-shake");
+          carte.dataset.correct = String(i === ex.bonne);
+          carte.querySelector(".du-choice__text").textContent = ex.choix[i];
+          radios[i].checked = false;
+          radios[i].disabled = false;
+        });
+        pied.classList.remove("du-banner--success", "du-banner--error");
+        message.textContent = "";
+        passer.hidden = false;
+        verifier.textContent = "Vérifier";
+        verifier.style.removeProperty("--c");
+        verifier.disabled = true;
+        etat = "attente";
+        rejouer(corps, "du-rise");
+        radios[0].focus({ preventScroll: true });
+      }
+
+      function suivant() {
+        if (progression >= 100) regler(0);
+        n = (n + 1) % exercices.length;
+        charger(exercices[n]);
+      }
+
+      form.addEventListener("change", () => {
+        if (etat === "attente") verifier.disabled = choisie() < 0;
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (etat === "resultat") { suivant(); return; }
+        const i = choisie();
+        if (i < 0) return;
+        montrer(cartes[i].dataset.correct === "true");
+      });
+
+      passer.addEventListener("click", () => {
+        if (etat === "attente") montrer(false);
+      });
+
+      recommencer.addEventListener("click", () => {
+        regler(0);
+        n = 0;
+        charger(exercices[0]);
+      });
+
+      // Touches 1, 2, 3 : choisir une réponse au clavier.
+      document.addEventListener("keydown", (e) => {
+        if (etat !== "attente" || e.altKey || e.ctrlKey || e.metaKey) return;
+        const i = ["1", "2", "3"].indexOf(e.key);
+        if (i < 0 || !radios[i]) return;
+        radios[i].checked = true;
+        verifier.disabled = false;
+      });
+
+      perso.addEventListener("animationend", (e) => {
+        if (e.animationName === "du-hop") perso.classList.remove("is-happy");
+      });
+    })();
+  </script>
+</body>
+</html>

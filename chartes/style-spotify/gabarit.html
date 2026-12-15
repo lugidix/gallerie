@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Spotify</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet">
+  <style>
+    /* Mise en page seulement : les couleurs et composants viennent de tokens.css */
+    .wrap { max-width: var(--sp-page-width); margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+
+    header.sp-tint .wrap { display: grid; gap: 20px; padding-block: 16px 32px; }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+    .brand { color: var(--sp-ink); font: 800 20px/1 var(--sp-font); letter-spacing: var(--sp-tracking-tight); text-decoration: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    h1.greet { margin-top: 12px; }
+    .shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    main.wrap { display: grid; gap: clamp(40px, 6vw, 64px); padding-bottom: clamp(48px, 7vw, 80px); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 20px); }
+
+    .banner-kicker { font: 700 14px/1.2 var(--sp-font); }
+    .banner-sub { max-width: 48ch; color: var(--sp-ink); font-size: 16px; }
+    .banner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .pairs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    footer { border-top: 1px solid var(--sp-line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 32px; color: var(--sp-ink-2); font-size: var(--sp-small-size); }
+
+    @media (max-width: 1100px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 900px) { .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+    @media (max-width: 700px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body class="sp">
+
+  <!-- Scène en niveaux de gris (reprise d'atlas.html) + un filtre de bichromie par paire -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sp-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".75" stop-color="#d8d8d8"/></linearGradient>
+      <symbol id="sp-scene" viewBox="0 0 400 260">
+        <rect width="400" height="260" fill="url(#sp-sky)"/>
+        <circle cx="270" cy="118" r="44" fill="#fff"/>
+        <circle cx="270" cy="118" r="70" fill="#fff" opacity=".18"/>
+        <path d="M0 175 L60 128 L110 160 L170 100 L240 168 L300 132 L400 182 V260 H0Z" fill="#6a6a6a"/>
+        <path d="M0 205 L80 170 L150 198 L220 160 L300 205 L400 178 V260 H0Z" fill="#3a3a3a"/>
+        <path d="M0 236 Q100 212 200 232 T400 226 V260 H0Z" fill="#141414"/>
+        <g fill="#0c0c0c"><rect x="96" y="196" width="5" height="40"/><path d="M98 160 l-16 40 h32z"/><rect x="128" y="206" width="4" height="30"/><path d="M130 178 l-12 32 h24z"/></g>
+      </symbol>
+      <!-- Chaque filtre : niveaux de gris (luminance), puis noir → couleur d'ombre, blanc → couleur de lumière -->
+      <!-- 1 · #191414 / #1ED760 -->
+      <filter id="sp-duo-1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.098 0.118"/><feFuncG type="table" tableValues="0.078 0.843"/><feFuncB type="table" tableValues="0.078 0.376"/></feComponentTransfer></filter>
+      <!-- 2 · #1E3264 / #F037A5 -->
+      <filter id="sp-duo-2" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.118 0.941"/><feFuncG type="table" tableValues="0.196 0.216"/><feFuncB type="table" tableValues="0.392 0.647"/></feComponentTransfer></filter>
+      <!-- 3 · #4100F5 / #CDF564 -->
+      <filter id="sp-duo-3" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.255 0.804"/><feFuncG type="table" tableValues="0 0.961"/><feFuncB type="table" tableValues="0.961 0.392"/></feComponentTransfer></filter>
+      <!-- 4 · #7A1F1F / #FFB0A0 -->
+      <filter id="sp-duo-4" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.478 1"/><feFuncG type="table" tableValues="0.122 0.690"/><feFuncB type="table" tableValues="0.122 0.627"/></feComponentTransfer></filter>
+      <!-- 5 · #0B3B3C / #7FE3C9 -->
+      <filter id="sp-duo-5" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.043 0.498"/><feFuncG type="table" tableValues="0.231 0.890"/><feFuncB type="table" tableValues="0.235 0.788"/></feComponentTransfer></filter>
+      <!-- 6 · #3A1F04 / #FFC23D -->
+      <filter id="sp-duo-6" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.227 1"/><feFuncG type="table" tableValues="0.122 0.761"/><feFuncB type="table" tableValues="0.016 0.239"/></feComponentTransfer></filter>
+      <!-- Bannière : paire modifiable par setDuo (départ : #1E3264 / #F037A5) -->
+      <filter id="sp-duo-banner" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.118 0.941"/><feFuncG type="table" tableValues="0.196 0.216"/><feFuncB type="table" tableValues="0.392 0.647"/></feComponentTransfer></filter>
+      <!-- Icônes lecture / pause -->
+      <symbol id="sp-i-play" viewBox="0 0 16 16"><path d="M3 1.7v12.6a.7.7 0 0 0 1.05.6l10.9-6.3a.7.7 0 0 0 0-1.2L4.05 1.1A.7.7 0 0 0 3 1.7z"/></symbol>
+      <symbol id="sp-i-pause" viewBox="0 0 16 16"><path d="M3 1.5h3.4v13H3zM9.6 1.5H13v13H9.6z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- En-tête teinté : sa couleur suit le raccourci survolé -->
+  <header class="sp-tint" id="tint">
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="#">VotreProduit</a>
+        <div class="chips" id="filtres" role="group" aria-label="Filtrer">
+          <button class="sp-chip" type="button" aria-pressed="true">Tout</button>
+          <button class="sp-chip" type="button" aria-pressed="false">Musique</button>
+          <button class="sp-chip" type="button" aria-pressed="false">Podcasts</button>
+        </div>
+      </div>
+
+      <h1 class="greet">Bonsoir</h1>
+
+      <div class="shortcuts" id="shortcuts">
+        <div class="sp-shortcut" data-dominant="#19663A">
+          <svg class="sp-shortcut__cover" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-1)"><use href="#sp-scene"/></g></svg>
+          <a class="sp-shortcut__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Course matinale</a>
+          <button class="sp-play sp-play--small" type="button" aria-pressed="false" aria-label="Lire Course matinale"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        </div>
+        <div class="sp-shortcut" data-dominant="#1E3264">
+          <svg class="sp-shortcut__cover" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-2)"><use href="#sp-scene"/></g></svg>
+          <a class="sp-shortcut__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Nuit bleue</a>
+          <button class="sp-play sp-play--small" type="button" aria-pressed="false" aria-label="Lire Nuit bleue"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        </div>
+        <div class="sp-shortcut" data-dominant="#4100F5">
+          <svg class="sp-shortcut__cover" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-3)"><use href="#sp-scene"/></g></svg>
+          <a class="sp-shortcut__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Électrique</a>
+          <button class="sp-play sp-play--small" type="button" aria-pressed="false" aria-label="Lire Électrique"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        </div>
+        <div class="sp-shortcut" data-dominant="#7A1F1F">
+          <svg class="sp-shortcut__cover" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-4)"><use href="#sp-scene"/></g></svg>
+          <a class="sp-shortcut__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Braises</a>
+          <button class="sp-play sp-play--small" type="button" aria-pressed="false" aria-label="Lire Braises"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        </div>
+        <div class="sp-shortcut" data-dominant="#146B6C">
+          <svg class="sp-shortcut__cover" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-5)"><use href="#sp-scene"/></g></svg>
+          <a class="sp-shortcut__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Bord de mer</a>
+          <button class="sp-play sp-play--small" type="button" aria-pressed="false" aria-label="Lire Bord de mer"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        </div>
+        <div class="sp-shortcut" data-dominant="#8A4B08">
+          <svg class="sp-shortcut__cover" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-6)"><use href="#sp-scene"/></g></svg>
+          <a class="sp-shortcut__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Ambre du soir</a>
+          <button class="sp-play sp-play--small" type="button" aria-pressed="false" aria-label="Lire Ambre du soir"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="pour-vous" aria-labelledby="pour-vous-titre">
+      <div class="section-head">
+        <h2 id="pour-vous-titre">Conçu pour vous</h2>
+        <a class="sp-link" href="#pour-vous">Tout afficher</a>
+      </div>
+      <div class="cards">
+        <article class="sp-card">
+          <div class="sp-card__media">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-4)"><use href="#sp-scene"/></g></svg>
+            <button class="sp-play" type="button" aria-pressed="false" aria-label="Lire Café calme"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+          </div>
+          <h3><a class="sp-card__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Café calme</a></h3>
+          <p>Piano, guitare et pluie légère pour bien commencer.</p>
+        </article>
+        <article class="sp-card">
+          <div class="sp-card__media">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-2)"><use href="#sp-scene" transform="matrix(-1 0 0 1 400 0)"/></g></svg>
+            <button class="sp-play" type="button" aria-pressed="false" aria-label="Lire Route de nuit"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+          </div>
+          <h3><a class="sp-card__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Route de nuit</a></h3>
+          <p>Synthés lents et basses rondes, pour rouler sans se presser.</p>
+        </article>
+        <article class="sp-card">
+          <div class="sp-card__media">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-3)"><use href="#sp-scene"/></g></svg>
+            <button class="sp-play" type="button" aria-pressed="false" aria-label="Lire Rêverie électrique"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+          </div>
+          <h3><a class="sp-card__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Rêverie électrique</a></h3>
+          <p>Pop lumineuse et voix lointaines, à écouter fort.</p>
+        </article>
+        <article class="sp-card">
+          <div class="sp-card__media">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-5)"><use href="#sp-scene" transform="matrix(-1 0 0 1 400 0)"/></g></svg>
+            <button class="sp-play" type="button" aria-pressed="false" aria-label="Lire Marée basse"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+          </div>
+          <h3><a class="sp-card__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Marée basse</a></h3>
+          <p>Ambiances calmes et sons de rivage pour se concentrer.</p>
+        </article>
+        <article class="sp-card">
+          <div class="sp-card__media">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-1)"><use href="#sp-scene"/></g></svg>
+            <button class="sp-play" type="button" aria-pressed="false" aria-label="Lire Sprint final"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+          </div>
+          <h3><a class="sp-card__link" href="#pour-vous"><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span>Sprint final</a></h3>
+          <p>Rythmes rapides pour les derniers kilomètres.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bannière large en bichromie : la paire se change avec setDuo -->
+    <section class="sp-banner" id="banniere" style="--sp-hi: #F037A5; --sp-banner-dark: #1E3264;" aria-labelledby="banniere-titre">
+      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g filter="url(#sp-duo-banner)"><use href="#sp-scene"/></g></svg>
+      <p class="banner-kicker">Mix de la semaine</p>
+      <h2 class="sp-banner__title" id="banniere-titre">Une image,<br>deux couleurs.</h2>
+      <p class="banner-sub">Le noir devient une couleur d'ombre, le blanc une couleur de lumière : toutes les images deviennent de la même famille.</p>
+      <div class="banner-actions">
+        <button class="sp-play sp-play--static" type="button" aria-pressed="false" aria-label="Lire Mix de la semaine"><svg class="sp-icon-play" aria-hidden="true"><use href="#sp-i-play"/></svg><svg class="sp-icon-pause" aria-hidden="true"><use href="#sp-i-pause"/></svg></button>
+        <div class="pairs" id="pairs" role="group" aria-label="Paire de couleurs de la bannière" hidden>
+          <button class="sp-chip" type="button" data-pair="#191414,#1ED760" aria-pressed="false">Noir / vert</button>
+          <button class="sp-chip" type="button" data-pair="#1E3264,#F037A5" aria-pressed="true">Bleu nuit / rose</button>
+          <button class="sp-chip" type="button" data-pair="#4100F5,#CDF564" aria-pressed="false">Violet / citron</button>
+          <button class="sp-chip" type="button" data-pair="#7A1F1F,#FFB0A0" aria-pressed="false">Bordeaux / pêche</button>
+          <button class="sp-chip" type="button" data-pair="#0B3B3C,#7FE3C9" aria-pressed="false">Canard / menthe</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 VotreProduit</span>
+      <span>Construit avec le skill style-spotify</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      function tous(selecteur, racine) {
+        return Array.prototype.slice.call((racine || document).querySelectorAll(selecteur));
+      }
+
+      /* 1. En-tête teinté : le survol ou le focus d'un raccourci pose sa couleur dominante.
+            La transition vient de @property --sp-dominant (tokens.css). */
+      var teinte = document.getElementById('tint');
+      var raccourcis = document.getElementById('shortcuts');
+      function poserTeinte(couleur) {
+        if (couleur) { teinte.style.setProperty('--sp-dominant', couleur); }
+        else { teinte.style.removeProperty('--sp-dominant'); }
+      }
+      if (teinte && raccourcis) {
+        tous('[data-dominant]', raccourcis).forEach(function (el) {
+          var couleur = el.getAttribute('data-dominant');
+          el.addEventListener('pointerenter', function () { poserTeinte(couleur); });
+          el.addEventListener('focusin', function () { poserTeinte(couleur); });
+        });
+        raccourcis.addEventListener('pointerleave', function () { poserTeinte(null); });
+        raccourcis.addEventListener('focusout', function (e) {
+          if (!e.relatedTarget || !raccourcis.contains(e.relatedTarget)) { poserTeinte(null); }
+        });
+      }
+
+      /* 2. Boutons lecture : un seul élément en lecture à la fois. */
+      var lectures = tous('.sp-play[aria-pressed]');
+      function blocDe(bouton) { return bouton.closest('.sp-card, .sp-shortcut, .sp-banner'); }
+      lectures.forEach(function (bouton) {
+        bouton.addEventListener('click', function () {
+          var lancer = bouton.getAttribute('aria-pressed') !== 'true';
+          lectures.forEach(function (autre) {
+            autre.setAttribute('aria-pressed', 'false');
+            var b = blocDe(autre);
+            if (b) { b.classList.remove('is-playing'); }
+          });
+          if (lancer) {
+            bouton.setAttribute('aria-pressed', 'true');
+            var bloc = blocDe(bouton);
+            if (bloc) { bloc.classList.add('is-playing'); }
+          }
+        });
+      });
+
+      /* 3. Pastilles de filtre : une seule active. */
+      var filtres = tous('#filtres .sp-chip');
+      filtres.forEach(function (pastille) {
+        pastille.addEventListener('click', function () {
+          filtres.forEach(function (o) { o.setAttribute('aria-pressed', o === pastille ? 'true' : 'false'); });
+        });
+      });
+
+      /* 4. Bichromie de la bannière : setDuo, reprise d'atlas.html. */
+      function hex2rgb(h) {
+        h = h.replace('#', '');
+        if (h.length === 3) { h = h.split('').map(function (c) { return c + c; }).join(''); }
+        var n = parseInt(h, 16);
+        return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+      }
+      function setDuo(id, sombre, clair) {
+        var a = hex2rgb(sombre), b = hex2rgb(clair), f = document.getElementById(id);
+        if (!f) { return; }
+        ['R', 'G', 'B'].forEach(function (canal, i) {
+          var fn = f.getElementsByTagNameNS(SVG_NS, 'feFunc' + canal)[0];
+          if (fn) { fn.setAttribute('tableValues', a[i].toFixed(3) + ' ' + b[i].toFixed(3)); }
+        });
+      }
+      var banniere = document.getElementById('banniere');
+      var paires = document.getElementById('pairs');
+      if (banniere && paires) {
+        paires.hidden = false;
+        var boutons = tous('[data-pair]', paires);
+        boutons.forEach(function (bouton) {
+          bouton.addEventListener('click', function () {
+            var p = bouton.getAttribute('data-pair').split(',');
+            setDuo('sp-duo-banner', p[0], p[1]);
+            banniere.style.setProperty('--sp-hi', p[1]);
+            banniere.style.setProperty('--sp-banner-dark', p[0]);
+            boutons.forEach(function (o) { o.setAttribute('aria-pressed', o === bouton ? 'true' : 'false'); });
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

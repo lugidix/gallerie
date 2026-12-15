@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Gumroad</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .wrap { width: min(100% - 32px, 1200px); margin-inline: auto; }
+
+    /* En-tête */
+    .site-head { background: var(--gu-paper); border-bottom: var(--gu-line); }
+    .site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; min-height: 76px; padding-block: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 20px; }
+    .nav__link { font-size: 16px; font-weight: 500; text-decoration: none; }
+    .nav__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .nav .gu-btn { min-height: 42px; padding: 8px 16px; }
+
+    /* Héros rose pleine largeur */
+    .hero { background: var(--gu-pink); border-bottom: var(--gu-line); overflow: clip; }
+    .hero__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; padding-block: clamp(48px, 9vw, 112px); }
+    .hero h1 { font-size: var(--gu-h1); }
+    .hero__lead { max-width: 46ch; margin: 28px 0 32px; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero__art { display: grid; gap: 28px; justify-items: start; }
+    .vente { width: min(100%, 360px); padding: 20px; background: var(--gu-paper); border: var(--gu-line); border-radius: var(--gu-radius-lg); box-shadow: 8px 8px 0 var(--gu-black); transform: rotate(2deg); }
+    .vente__titre { margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .vente__ligne { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 17px; }
+    .stickers { display: flex; flex-wrap: wrap; gap: 14px 12px; margin: 0; padding: 0 0 0 6px; list-style: none; }
+
+    /* Grille de produits */
+    .produits { padding-block: clamp(56px, 8vw, 96px); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 40px; }
+    .section-head h2 { font-size: var(--gu-h2); max-width: 14ch; }
+    .section-head p { max-width: 38ch; margin: 0; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 32px 28px; margin: 0; padding: 0; list-style: none; }
+    .produit { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+    .produit__cover { aspect-ratio: 5 / 3; background: var(--c); border-bottom: var(--gu-line); }
+    .produit__cover svg { display: block; width: 100%; height: 100%; }
+    .produit__body { flex: 1; display: grid; align-content: start; gap: 10px; padding: 16px 16px 18px; }
+    .produit__auteur { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--gu-ink-soft); font-size: var(--gu-small); }
+    .produit__pied { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: var(--gu-line); }
+    .produit__note { font-size: var(--gu-small); font-weight: 500; }
+    .produit__note small { color: var(--gu-ink-soft); font-size: inherit; font-weight: 400; }
+
+    /* Bandeau jaune */
+    .vendre { background: var(--gu-yellow); border-block: var(--gu-line); }
+    .vendre__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 56px; align-items: center; padding-block: clamp(56px, 8vw, 96px); }
+    .vendre h2 { font-size: var(--gu-h2); }
+    .vendre__grid > div p { max-width: 44ch; margin: 20px 0 0; }
+    .inscription label { display: block; margin-bottom: 10px; font-weight: 700; }
+    .inscription__row { display: flex; flex-wrap: wrap; gap: 14px; }
+    .inscription__row .gu-input { flex: 1 1 220px; min-width: 0; }
+    .inscription__msg { min-height: 1.5em; margin: 16px 0 0; font-weight: 700; }
+
+    /* Pied de page */
+    .site-foot { background: var(--gu-black); color: var(--gu-paper); }
+    .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 32px; font-size: var(--gu-small); }
+
+    @media (max-width: 900px) {
+      .hero__grid, .vendre__grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav__link, .nav .gu-btn--white { display: none; }
+    }
+  </style>
+</head>
+<body class="gu">
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="logo" href="#">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+          <path d="M16 2.5l3.4 8.8 9.1 1.5-6.7 6.2 1.8 9.5L16 23.6l-7.6 4.9 1.8-9.5-6.7-6.2 9.1-1.5z" fill="#ff90e8" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        VotreProduit
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav__link" href="#produits">Découvrir</a>
+        <a class="nav__link" href="#vendre">Tarifs</a>
+        <a class="gu-btn gu-btn--white" href="#vendre">Connexion</a>
+        <a class="gu-btn" href="#vendre">Commencer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="titre">
+      <div class="wrap hero__grid">
+        <div>
+          <h1 id="titre">Votre savoir mérite une boutique.</h1>
+          <p class="hero__lead">Publiez un guide, un cours ou un modèle en quelques minutes. Vos clients paient en un clic, vous gardez la main sur tout le reste.</p>
+          <div class="hero__actions">
+            <a class="gu-btn" href="#vendre">Ouvrir ma boutique</a>
+            <a class="gu-btn gu-btn--white" href="#produits">Voir les produits</a>
+          </div>
+        </div>
+        <div class="hero__art">
+          <div class="vente">
+            <p class="vente__titre">Nouvelle vente</p>
+            <p class="vente__ligne"><span class="gu-avatar" style="--c: var(--gu-yellow)" aria-hidden="true">LM</span>Léo a acheté « Cent pinceaux »</p>
+            <span class="gu-price" style="--tag: var(--gu-green)">+ 18 €</span>
+          </div>
+          <ul class="stickers">
+            <li class="gu-sticker" style="--c: var(--gu-yellow); --tilt: -6deg">Sans abonnement</li>
+            <li class="gu-sticker" style="--c: var(--gu-paper); --tilt: 5deg">Paiement en un clic</li>
+            <li class="gu-sticker" style="--c: var(--gu-blue); --tilt: -3deg">Fait par vous</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="produits wrap" id="produits" aria-labelledby="titre-produits">
+      <div class="section-head">
+        <h2 id="titre-produits">Les produits du moment</h2>
+        <p>Survolez une carte&nbsp;: elle se soulève. Cliquez&nbsp;: elle s'écrase sur son ombre. Le noir sépare toutes les couleurs.</p>
+      </div>
+      <ul class="grille">
+        <li>
+          <a class="gu-card produit" href="#produits">
+            <div class="produit__cover" style="--c: var(--gu-yellow)">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#000" stroke-width="3"><circle cx="150" cy="60" r="44"/><circle cx="150" cy="60" r="30"/><circle cx="150" cy="60" r="16"/></g>
+                <circle cx="150" cy="60" r="6"/>
+                <rect x="26" y="22" width="56" height="78" rx="6" fill="#fff" stroke="#000" stroke-width="3"/>
+                <circle cx="54" cy="52" r="14" fill="#ff90e8" stroke="#000" stroke-width="3"/>
+                <path d="M42 86h24" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="produit__body">
+              <h3>Le guide de la photo au téléphone</h3>
+              <p class="produit__auteur"><span class="gu-avatar" aria-hidden="true">IL</span>Inès Laurent</p>
+            </div>
+            <div class="produit__pied">
+              <span class="gu-price">12 €</span>
+              <span class="produit__note"><span aria-hidden="true">★</span> 4,9 <small>(128 avis)</small></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="gu-card produit" href="#produits">
+            <div class="produit__cover" style="--c: var(--gu-pink)">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <path d="M-20 130L60-10M10 130L90-10M40 130L120-10M70 130L150-10M100 130L180-10M130 130L210-10M160 130L240-10" stroke="#000" stroke-width="3"/>
+                <circle cx="100" cy="60" r="30" fill="#fff" stroke="#000" stroke-width="3"/>
+                <path d="M86 74l22-26 6 6-22 26-9 3z" fill="#ffc900" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="produit__body">
+              <h3>Cent pinceaux pour dessiner sur tablette</h3>
+              <p class="produit__auteur"><span class="gu-avatar" style="--c: var(--gu-yellow)" aria-hidden="true">LM</span>Léo Martin</p>
+            </div>
+            <div class="produit__pied">
+              <span class="gu-price" style="--tag: var(--gu-yellow)">18 €</span>
+              <span class="produit__note"><span aria-hidden="true">★</span> 4,8 <small>(342 avis)</small></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="gu-card produit" href="#produits">
+            <div class="produit__cover" style="--c: var(--gu-blue)">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g stroke="#000" stroke-width="3" stroke-linejoin="round">
+                  <path d="M14 100L52 30l38 70z" fill="#fff"/>
+                  <path d="M76 100l42-80 42 80z" fill="#ffc900"/>
+                  <path d="M142 100l30-52 30 52z" fill="#000"/>
+                </g>
+                <path d="M0 100h200" stroke="#000" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="produit__body">
+              <h3>Cours : bien démarrer la céramique</h3>
+              <p class="produit__auteur"><span class="gu-avatar" style="--c: var(--gu-green)" aria-hidden="true">SB</span>Sarah Benali</p>
+            </div>
+            <div class="produit__pied">
+              <span class="gu-price" style="--tag: var(--gu-paper)">45 €</span>
+              <span class="produit__note"><span aria-hidden="true">★</span> 5,0 <small>(57 avis)</small></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="gu-card produit" href="#produits">
+            <div class="produit__cover" style="--c: var(--gu-green)">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g stroke="#000" stroke-width="3">
+                  <rect x="34" y="16" width="36" height="36" fill="#fff"/>
+                  <rect x="82" y="16" width="36" height="36" fill="none"/>
+                  <rect x="130" y="16" width="36" height="36" fill="#ff90e8"/>
+                  <rect x="34" y="64" width="36" height="36" fill="none"/>
+                  <rect x="82" y="64" width="36" height="36" fill="#ffc900"/>
+                  <rect x="130" y="64" width="36" height="36" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <div class="produit__body">
+              <h3>Modèles de budget mensuel</h3>
+              <p class="produit__auteur"><span class="gu-avatar" style="--c: var(--gu-orange)" aria-hidden="true">TN</span>Thomas Nguyen</p>
+            </div>
+            <div class="produit__pied">
+              <span class="gu-price">6 €</span>
+              <span class="produit__note"><span aria-hidden="true">★</span> 4,7 <small>(910 avis)</small></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="gu-card produit" href="#produits">
+            <div class="produit__cover" style="--c: var(--gu-orange)">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round">
+                  <path d="M0 36q25-20 50 0t50 0 50 0 50 0"/>
+                  <path d="M0 62q25-20 50 0t50 0 50 0 50 0"/>
+                  <path d="M0 88q25-20 50 0t50 0 50 0 50 0"/>
+                </g>
+                <circle cx="152" cy="96" r="12" fill="#fff" stroke="#000" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="produit__body">
+              <h3>Polices manuscrites, lot de trois</h3>
+              <p class="produit__auteur"><span class="gu-avatar" style="--c: var(--gu-blue)" aria-hidden="true">CD</span>Chloé Dubois</p>
+            </div>
+            <div class="produit__pied">
+              <span class="gu-price" style="--tag: var(--gu-blue)">24 €</span>
+              <span class="produit__note"><span aria-hidden="true">★</span> 4,9 <small>(203 avis)</small></span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="gu-card produit" href="#produits">
+            <div class="produit__cover" style="--c: var(--gu-paper)">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round">
+                  <path d="M64 30a44 44 0 0 0 0 60"/>
+                  <path d="M136 30a44 44 0 0 1 0 60"/>
+                  <path d="M48 16a64 64 0 0 0 0 88"/>
+                  <path d="M152 16a64 64 0 0 1 0 88"/>
+                </g>
+                <circle cx="100" cy="60" r="20" fill="#ff90e8" stroke="#000" stroke-width="3"/>
+              </svg>
+            </div>
+            <div class="produit__body">
+              <h3>Podcast : écrire chaque matin</h3>
+              <p class="produit__auteur"><span class="gu-avatar" style="--c: var(--gu-pink)" aria-hidden="true">AR</span>Adam Roux</p>
+            </div>
+            <div class="produit__pied">
+              <span class="gu-price" style="--tag: var(--gu-green)">Prix libre</span>
+              <span class="produit__note"><span aria-hidden="true">★</span> 4,6 <small>(75 avis)</small></span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="vendre" id="vendre" aria-labelledby="titre-vendre">
+      <div class="wrap vendre__grid">
+        <div>
+          <h2 id="titre-vendre">Vendez ce que vous savez faire</h2>
+          <p>Un compte, un lien, et votre premier produit est en ligne. Aucun abonnement&nbsp;: vous ne payez que lorsque vous vendez.</p>
+        </div>
+        <form class="inscription" id="inscription" method="post" action="#">
+          <label for="email">Votre adresse e-mail</label>
+          <div class="inscription__row">
+            <input class="gu-input" id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+            <button class="gu-btn" type="submit">Commencer</button>
+          </div>
+          <p class="inscription__msg" id="inscription-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© 2026 VotreProduit</span>
+      <span>Construit avec le skill style-gumroad</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Cartes de démonstration : on reste sur place au clic (l'écrasement suffit).
+      document.querySelectorAll(".produit").forEach((carte) => {
+        carte.addEventListener("click", (e) => e.preventDefault());
+      });
+
+      // Formulaire : rien n'est envoyé, on confirme seulement.
+      const form = document.getElementById("inscription");
+      const msg = document.getElementById("inscription-msg");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const champ = form.elements.email;
+        if (!champ.checkValidity()) {
+          msg.textContent = "Adresse à vérifier : il manque peut-être un @ ou un point.";
+          champ.focus();
+          return;
+        }
+        msg.textContent = "C'est noté ! (Démonstration : aucune adresse n'est envoyée.)";
+        msg.classList.remove("gu-stamp");
+        msg.getBoundingClientRect();
+        msg.classList.add("gu-stamp");
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

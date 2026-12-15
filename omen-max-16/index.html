@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OMEN MAX 16, pièce par pièce</title>
+  <meta name="description" content="L’OMEN MAX 16 démonté pièce par pièce, puis réglé comme un joueur : 5 700 tours par minute, 115 watts, 165 images par seconde.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="OMEN MAX 16, pièce par pièce">
+  <meta property="og:description" content="Une touche s’allume, et la machine s’ouvre.">
+  <meta property="og:image" content="/gallerie/omen-max-16/og.jpg">
+  <meta property="og:image:alt" content="L’OMEN MAX 16, noir, gagné par une onde blanche partie de sa touche d’allumage.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/gallerie/omen-max-16/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/gallerie/omen-max-16/icone-180.png">
+  <link rel="preload" href="/gallerie/omen-max-16/polices/saira.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" crossorigin src="/gallerie/omen-max-16/assets/index-CfV3jBrF.js"></script>
+  <link rel="stylesheet" crossorigin href="/gallerie/omen-max-16/assets/index-BMp1TgR-.css">
+</head>
+<body>
+  <a class="saut" href="#batterie">Aller aux pièces</a>
+
+  <div class="amorce" id="amorce" role="status">
+    <svg class="amorce-icone" id="amorce-icone" viewBox="-3 -3 6 6" aria-hidden="true">
+      <path class="rail" d="M.86-1.229A1.5 1.5 0 1 1-.86-1.229" transform="translate(0 .1)" pathLength="1"/>
+      <path class="jauge" id="jauge" d="M.86-1.229A1.5 1.5 0 1 1-.86-1.229" transform="translate(0 .1)" pathLength="1"/>
+      <path class="tige" d="M0-2.1V-.3"/>
+    </svg>
+    <p class="amorce-texte">On cherche l’interrupteur</p>
+  </div>
+
+  <div class="champ" id="champ" aria-hidden="true" hidden><i></i><i></i></div>
+  <canvas id="toile" aria-hidden="true"></canvas>
+  <canvas id="particules" aria-hidden="true"></canvas>
+
+  <header class="barre">
+    <p class="tours" aria-hidden="true"><svg viewBox="-10 -10 20 20"><g id="helice"><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(0.0)"/><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(51.4)"/><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(102.9)"/><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(154.3)"/><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(205.7)"/><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(257.1)"/><path d="M0-2.6C2.8-3.8 3.8-6.6 2-9.6-.6-8.4-1.6-5.4 0-2.6Z" transform="rotate(308.6)"/></g></svg><span id="tours">0</span> tr/min</p>
+    <div class="reglages">
+      <button type="button" id="son" aria-pressed="false">Son</button>
+      <button type="button" id="lecture">Lecture</button>
+    </div>
+  </header>
+
+  <nav class="chapitres" aria-label="Chapitres">
+    <ol>
+      <li style="--i:0"><a href="#ouverture"><span>Contact</span></a></li>
+      <li style="--i:1"><a href="#lumiere"><span>La lumière</span></a></li>
+      <li style="--i:2"><a href="#matieres"><span>Deux peaux</span></a></li>
+      <li style="--i:3"><a href="#ouvrir"><span>L’envol</span></a></li>
+      <li style="--i:4"><a href="#batterie"><span>Les réserves</span></a></li>
+      <li style="--i:5"><a href="#regime"><span>Plein régime</span></a></li>
+      <li style="--i:6"><a href="#processeur"><span>Les muscles</span></a></li>
+      <li style="--i:7"><a href="#anneau"><span>L’anneau</span></a></li>
+      <li style="--i:8"><a href="#poste"><span>Le poste de pilotage</span></a></li>
+      <li style="--i:9"><a href="#image"><span>En jeu</span></a></li>
+      <li style="--i:10"><a href="#fin"><span>La fin</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="scene sombre" id="ouverture">
+      <div class="plateau">
+        <h1><span>OMEN</span> <span>MAX</span> <span>16</span></h1>
+        <div class="chapeau">
+          <p class="ecrit">Ce site a été fabriqué sur la machine qu’il démonte.</p>
+          <p class="consigne ecrit">Laisse-toi porter, ou défile à ton rythme.</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-allume.webp" width="1600" height="900" alt="L'OMEN MAX 16 noir, ouvert et allumé, dans l'obscurité."></noscript>
+    </section>
+
+    <section class="scene sombre" id="lumiere">
+      <div class="plateau">
+        <svg class="zones" id="zones" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="texte bas-gauche">
+          <h2><span class="ligne ecrit">Quatre zones,</span> <span class="ligne ecrit">toutes les couleurs</span></h2>
+          <p class="ecrit">Choisis une couleur, puis touche une partie du clavier.</p>
+        </div>
+        <div class="pupitre bas-droite" id="pupitre-lumiere">
+          <fieldset class="teintes">
+            <legend>Couleur</legend>
+            <label style="--t:#fff1e2"><input type="radio" name="teinte" value="#fff1e2"><span>Ivoire</span></label>
+            <label style="--t:#ff5a2c"><input type="radio" name="teinte" value="#ff4a16" checked><span>Braise</span></label>
+            <label style="--t:#ffb52e"><input type="radio" name="teinte" value="#ffa214"><span>Ambre</span></label>
+            <label style="--t:#2fd0c4"><input type="radio" name="teinte" value="#12cfc0"><span>Lagon</span></label>
+            <label style="--t:#5b6cff"><input type="radio" name="teinte" value="#3f54ff"><span>Indigo</span></label>
+          </fieldset>
+          <div class="boutons" role="group" aria-label="Zone à peindre">
+            <button type="button" data-zone="2">Gauche</button>
+            <button type="button" data-zone="3">W A S D</button>
+            <button type="button" data-zone="1">Centre</button>
+            <button type="button" data-zone="0">Droite</button>
+          </div>
+          <div class="boutons" role="group" aria-label="Effet">
+            <button type="button" data-effet="statique" aria-pressed="true">Statique</button>
+            <button type="button" data-effet="vague" aria-pressed="false">Vague</button>
+            <button type="button" data-effet="respiration" aria-pressed="false">Respiration</button>
+            <button type="button" data-effet="cycle" aria-pressed="false">Cycle</button>
+          </div>
+          <p class="note">Sur la vraie machine, Light Studio empile les effets comme des calques. Là où deux couches se croisent, celle du dessus gagne.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" id="matieres">
+      <div class="plateau">
+        <div class="texte bas-gauche inverse">
+          <h2><span class="ligne ecrit">Deux peaux,</span> <span class="ligne ecrit">un seul cœur</span></h2>
+          <p class="ecrit">Noire, elle s’appelle Shadow Black. Blanche, Ceramic White.</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-matieres.webp" width="1600" height="900" alt="La même machine, noire, gagnée par une onde blanche."></noscript>
+    </section>
+
+    <section class="scene clair" id="ouvrir">
+      <div class="plateau">
+        <div class="texte haut-gauche temps" data-t="-0.2 0.5">
+          <h2><span class="ligne ecrit">Elle respire</span> <span class="ligne ecrit">par le ventre</span></h2>
+        </div>
+        <div class="texte haut-gauche temps" data-t="0.62 1.75">
+          <p class="titre"><span class="ligne ecrit">Six vis,</span> <span class="ligne ecrit">et tout</span> <span class="ligne ecrit">s’ouvre</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene clair" id="eclate">
+      <div class="plateau">
+        <div class="texte haut-gauche">
+          <h2><span class="ligne ecrit">Tout</span> <span class="ligne ecrit">est là</span></h2>
+          <p class="ecrit">Touche un nom : la pièce vient à toi.</p>
+        </div>
+        <ul class="nomenclature" id="nomenclature">
+          <li><a href="#dissipateur" data-piece="refroidissement">Refroidissement</a></li>
+          <li><a href="#graphique" data-piece="gpu">Puce graphique</a></li>
+          <li><a href="#processeur" data-piece="cpu">Processeur</a></li>
+          <li><a href="#memoire" data-piece="memoire">Mémoire</a></li>
+          <li><a href="#disque" data-piece="disque">Disque</a></li>
+          <li><a href="#batterie" data-piece="batterie">Batterie</a></li>
+          <li><a href="#anneau" data-piece="clavier">Clavier</a></li>
+          <li><a href="#image" data-piece="ecran">Écran</a></li>
+        </ul>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-eclate.webp" width="1600" height="900" alt="Vue éclatée : le dissipateur, les ventilateurs, les puces, la carte mère, la batterie, la coque, le clavier et l'écran, l'un au-dessus de l'autre."></noscript>
+    </section>
+
+    <section class="scene piece" id="batterie" data-champ="ceramique" data-cote="gauche">
+      <div class="arriere"><p class="geante"><span class="l1">Elle te rend</span> <span class="l2">libre</span></p></div>
+      <div class="plateau">
+        <div class="fiche gauche">
+          <p class="chiffre">83 <small>Wh</small></p>
+          <h2>La batterie</h2>
+          <p>Débranchée, la machine se calme en Éco. Branchée, elle reçoit 280 watts.</p>
+          <div class="trace prise" aria-hidden="true"><i></i><b>280 W</b></div>
+          <p class="consigne">Attrape-la, fais-la tourner.</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-batterie.webp" width="960" height="540" alt="La batterie."></noscript>
+    </section>
+
+    <section class="scene piece inverse" id="memoire" data-champ="indigo" data-cote="droite" data-large="0.78" data-dos="0.74">
+      <div class="arriere"><p class="geante"><span class="l1">Elle oublie tout</span></p></div>
+      <div class="arriere avant"><p class="geante"><span class="l2">quand tu éteins</span></p></div>
+      <div class="plateau">
+        <div class="fiche droite">
+          <p class="chiffre">16 <small>Go</small></p>
+          <h2>La mémoire</h2>
+          <p>5 600 millions d’échanges par seconde. Et juste à côté, une place t’attend.</p>
+          <div class="trace flots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="qui">Tu peux en ajouter</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-memoire.webp" width="960" height="540" alt="La mémoire."></noscript>
+    </section>
+
+    <section class="scene piece" id="disque" data-champ="ombre" data-cote="gauche">
+      <div class="arriere"><p class="geante"><span class="l1">Lui,</span> <span class="l2">n’oublie rien</span></p></div>
+      <div class="plateau">
+        <div class="fiche gauche">
+          <p class="chiffre">1 <small>To</small></p>
+          <h2>Le disque</h2>
+          <p>Jusqu’à 6 000 Mo par seconde. Un jeu de 60 Go, le temps de compter jusqu’à dix.</p>
+          <div class="trace lecture" aria-hidden="true"><i></i><b><span id="lu">0</span> Go</b></div>
+          <p class="qui">Tu peux en ajouter un second</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-disque.webp" width="960" height="540" alt="Le disque."></noscript>
+    </section>
+
+    <section class="scene piece inverse" id="ventilateur" data-champ="braise" data-cote="droite" data-large="0.62" data-taille="0.8" data-dos="0.84">
+      <div class="arriere"><p class="geante"><span class="l1">Sans lui,</span> <span class="l2">tout s’arrête</span></p></div>
+      <div class="plateau">
+        <div class="fiche droite">
+          <p class="chiffre">2 <small>jumeaux</small></p>
+          <h2>Le ventilateur</h2>
+          <p>Ils aspirent le froid par-dessous et chassent le chaud dehors. Au repos, déjà 1 900 tours par minute.</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-ventilateur.webp" width="960" height="540" alt="Le ventilateur."></noscript>
+    </section>
+
+    <section class="scene" id="regime" data-champ="ombre">
+      <div class="arriere" aria-hidden="true"><p class="geante"><span class="l1">Plein</span> <span class="l2">régime</span></p></div>
+      <div class="arriere feu" aria-hidden="true"><p class="geante"><span class="l1">Plein</span> <span class="l2">régime</span></p></div>
+      <div class="plateau">
+        <div class="dit-seul">
+          <h2>Plein régime</h2>
+          <p>Les ventilateurs vont de 1 900 à 5 700 tours par minute. À fond, c’est 95 tours par seconde.</p>
+        </div>
+        <svg class="cadran" id="cadran" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+        <button type="button" class="gaz" id="gaz" aria-label="Tiens appuyé pour lancer les ventilateurs à 5 700 tours par minute" aria-pressed="false">
+          <span class="gaz-n" id="gaz-n">1 900</span>
+          <span class="gaz-u">tr/min</span>
+          <span class="gaz-dit" id="gaz-dit">Tiens appuyé</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="scene piece court" id="dissipateur" data-champ="ceramique" data-cote="gauche" data-taille="0.86" data-dos="0.66">
+      <div class="arriere"><p class="geante"><span class="l1">Il avale</span> <span class="l2">le feu</span></p></div>
+      <div class="plateau">
+        <div class="fiche gauche">
+          <p class="chiffre">60 <small>°C</small></p>
+          <h2>Le dissipateur</h2>
+          <p>La plus grosse pièce ne calcule rien : elle emporte le feu. Si la coque atteint 60 °C, la machine lève le pied.</p>
+          <div class="trace chaud" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-dissipateur.webp" width="960" height="540" alt="Le dissipateur."></noscript>
+    </section>
+
+    <section class="scene sombre" id="chaleur">
+      <div class="plateau">
+        <div class="texte colonne">
+          <h2><span class="ligne ecrit">Une machine</span> <span class="ligne ecrit">qui respire</span></h2>
+          <p class="ecrit">L’air froid entre par-dessous. Il ressort brûlant.</p>
+          <div class="pupitre" id="pupitre-chaleur">
+            <div class="boutons" role="group" aria-label="Puissance">
+              <button type="button" data-mode="eco" aria-pressed="true">Éco</button>
+              <button type="button" data-mode="equilibre" aria-pressed="false">Équilibré</button>
+              <button type="button" data-mode="performance" aria-pressed="false">Performance</button>
+              <button type="button" data-mode="debride" aria-pressed="false">Débridé</button>
+            </div>
+            <p class="dit" id="dit-mode" aria-live="polite">Le silence d’abord. La ventilation se règle toute seule.</p>
+            <button type="button" class="bascule" id="nettoyage" aria-pressed="false">Souffler à l’envers</button>
+          </div>
+          <div class="fait">
+            <p class="nombre"><span id="compteur">35</span> fois</p>
+            <p>En deux semaines, cette machine a inversé ses ventilateurs trente-cinq fois pour recracher sa poussière. Sans rien dire à personne.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene piece court" id="processeur" data-champ="ombre" data-cote="droite" data-large="0.66" data-dos="0.86">
+      <div class="arriere"><p class="geante"><span class="l1">Il</span></p></div>
+      <div class="arriere avant"><p class="geante"><span class="l2">décide</span></p></div>
+      <div class="plateau">
+        <div class="fiche droite">
+          <p class="chiffre">5,2 <small>GHz</small></p>
+          <h2>Le processeur</h2>
+          <p>Un Core Ultra 7 255HX, vingt cœurs : huit pour foncer, douze pour tenir.</p>
+          <div class="trace coeurs" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i><i style="--k:14"></i><i style="--k:15"></i><i style="--k:16"></i><i style="--k:17"></i><i style="--k:18"></i><i style="--k:19"></i></div>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-processeur.webp" width="960" height="540" alt="Le processeur."></noscript>
+    </section>
+
+    <section class="scene piece court inverse" id="graphique" data-champ="indigo" data-cote="gauche" data-large="0.66" data-dos="0.86">
+      <div class="arriere"><p class="geante"><span class="l1">Elle</span></p></div>
+      <div class="arriere avant"><p class="geante"><span class="l2">dessine</span></p></div>
+      <div class="plateau">
+        <div class="fiche gauche">
+          <p class="chiffre">3 328 <small>cœurs</small></p>
+          <h2>La puce graphique</h2>
+          <p>Une RTX 5060, 115 watts. Pour une image dessinée, DLSS 4 peut en inventer trois.</p>
+          <canvas class="trace points" id="points" width="448" height="364" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-graphique.webp" width="960" height="540" alt="La puce graphique."></noscript>
+    </section>
+
+    <section class="scene piece" id="carte-mere" data-champ="ombre" data-cote="droite" data-taille="0.92" data-dos="0.68">
+      <div class="arriere"><p class="geante"><span class="l1">Ici,</span></p></div>
+      <div class="arriere avant"><p class="geante"><span class="l2">elles se parlent</span></p></div>
+      <div class="plateau">
+        <div class="fiche droite">
+          <p class="chiffre">1 <small>pour toutes</small></p>
+          <h2>La carte mère</h2>
+          <p>Séparées, ce sont des objets. Branchées sur elle, c’est un ordinateur.</p>
+        </div>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-carte-mere.webp" width="960" height="540" alt="La carte mère."></noscript>
+    </section>
+
+    <section class="scene" id="anneau" data-champ="braise">
+      <div class="arriere">
+        <h2 class="cache">Les petites pièces</h2>
+        <div class="phrases" id="phrases">
+          <p class="geante"><span>Tout commence</span> <span>sous tes doigts</span></p>
+          <p class="geante"><span>Il suit</span> <span>ton doigt</span></p>
+          <p class="geante"><span>Elle ne sert à rien.</span> <span>Elle est belle</span></p>
+          <p class="geante"><span>Le son, c’est de l’air</span> <span>qu’on pousse</span></p>
+          <p class="geante"><span>Le monde entre</span> <span>par là</span></p>
+          <p class="geante"><span>Elle porte tout,</span> <span>sans rien dire</span></p>
+          <p class="geante"><span>Les autres</span> <span>ne voient que lui</span></p>
+          <p class="geante"><span>La plus petite</span> <span>tient tout</span></p>
+        </div>
+      </div>
+      <div class="plateau">
+        <ul class="petites" id="petites">
+          <li><strong>Le clavier</strong> Quatre zones de lumière, chacune sa couleur.</li>
+          <li><strong>Le pavé tactile</strong> Une vitre, et dessous une grille qui sent ta peau.</li>
+          <li><strong>La barre lumineuse</strong> Un peu de jour sous tes poignets.</li>
+          <li><strong>Le haut-parleur</strong> Un de chaque côté.</li>
+          <li><strong>La carte Wi-Fi</strong> Grande comme un timbre.</li>
+          <li><strong>La coque</strong> Tout le reste est vissé dessus.</li>
+          <li><strong>Le capot</strong> Toi, tu ne le regardes jamais.</li>
+          <li><strong>La vis</strong> Six comme elle ferment le dessous.</li>
+        </ul>
+      </div>
+      <noscript><img class="repli" src="/gallerie/omen-max-16/repli-anneau.webp" width="960" height="540" alt="Les petites pièces, en cercle : clavier, pavé tactile, barre lumineuse, haut-parleur, Wi-Fi, coque, capot, vis."></noscript>
+    </section>
+
+    <section class="scene" id="poste">
+      <div class="arriere" id="verbes" aria-hidden="true">
+        <img class="jeu" src="/gallerie/omen-max-16/vues/fond.webp" width="1920" height="1200" alt="" loading="lazy" decoding="async">
+        <p class="geante verbe" data-champ="ceramique" data-k="0">Monte</p>
+        <p class="geante verbe" data-champ="ombre" data-k="1">Souffle</p>
+        <p class="geante verbe" data-champ="indigo" data-k="2">Pousse</p>
+        <p class="geante verbe" data-champ="ceramique" data-k="3">Choisis</p>
+        <p class="geante verbe long" data-champ="braise" data-k="4">Passe devant</p>
+        <p class="geante verbe" data-champ="ombre" data-k="6">Surveille</p>
+        <p class="geante verbe long" data-champ="braise" data-k="7">Laisse faire</p>
+      </div>
+      <div class="plateau">
+        <h2 class="enseigne">OMEN Gaming Hub</h2>
+        <p class="geante verbe" data-champ="ombre" data-k="5" aria-hidden="true">Frappe</p>
+        <canvas id="dessin" aria-hidden="true"></canvas>
+        <ol class="crans">
+          <li class="cran" data-champ="ceramique" data-k="0">
+            <h3 class="cache">Monte : Puissance</h3>
+            <div class="cote">
+              <p class="fort">Équilibré, elle ménage ses forces. Débridé, c’est toi qui choisis les watts.</p>
+              <div class="boutons" role="group" aria-label="Mode de puissance">
+                <button type="button" data-watts="equilibre" aria-pressed="false">Équilibré</button>
+                <button type="button" data-watts="debride" aria-pressed="true">Débridé</button>
+              </div>
+              <p class="note" id="dit-watts" aria-live="polite">Jusqu’à 209 watts en un éclair. Le gain intelligent peut en ajouter 30.</p>
+            </div>
+          </li>
+          <li class="cran" data-champ="ombre" data-k="1">
+            <h3 class="cache">Souffle : Ventilateurs</h3>
+            <div class="courbe" id="courbe">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="plancher"/><path class="trait"/></svg>
+              <i class="temp" aria-hidden="true"><b></b></i>
+              <span class="axe haut" aria-hidden="true">5 700 tr/min</span><span class="axe bas" aria-hidden="true">1 900</span><span class="axe froid" aria-hidden="true">50 °C</span><span class="axe chaud" aria-hidden="true">90 °C</span>
+            </div>
+            <p class="moyeu" id="moyeu" aria-hidden="true">1 900</p>
+            <div class="cote">
+              <p class="fort">Neuf points. Tire-les : le bruit contre le froid, c’est toi qui tranches.</p>
+              <div class="boutons" role="group" aria-label="Ventilateurs">
+                <button type="button" data-vent="auto" aria-pressed="true">Auto</button>
+                <button type="button" data-vent="manuel" aria-pressed="false">Manuel</button>
+                <button type="button" data-vent="max" aria-pressed="false">Max</button>
+              </div>
+            </div>
+          </li>
+          <li class="cran" data-champ="indigo" data-k="2">
+            <h3 class="cache">Pousse : Surcadencement</h3>
+            <div class="cote">
+              <p class="fort">Elle part à 80 watts. Elle monte à 115.</p>
+              <label class="glisse"><span class="cache">Puissance de la puce graphique, en watts</span><input type="range" id="pousse" min="80" max="115" value="80" step="1"><output id="dit-pousse" for="pousse">80 W</output></label>
+              <p class="note">Et la page Surcadencement pousse plus loin que l’usine.</p>
+            </div>
+          </li>
+          <li class="cran" data-champ="ceramique" data-k="3">
+            <h3 class="cache">Choisis : Puce graphique</h3>
+            <div class="trio" id="trio" aria-hidden="true">
+              <img data-qui="cpu" src="/gallerie/omen-max-16/vues/etape-processeur.webp" width="467" height="340" alt="" loading="lazy" decoding="async">
+              <img data-qui="gpu" src="/gallerie/omen-max-16/vues/etape-graphique.webp" width="378" height="340" alt="" loading="lazy" decoding="async">
+              <img data-qui="ecran" src="/gallerie/omen-max-16/vues/etape-ecran.webp" width="480" height="300" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="cote">
+              <p class="fort">Qui dessine ton image ?</p>
+              <div class="boutons" role="group" aria-label="Qui dessine l’image">
+                <button type="button" data-image-mode="hybride" aria-pressed="true">Hybride</button>
+                <button type="button" data-image-mode="dediee" aria-pressed="false">Dédiée</button>
+                <button type="button" data-image-mode="integree" aria-pressed="false">Intégrée</button>
+              </div>
+              <p class="note" id="dit-image" aria-live="polite">Les deux puces graphiques se relaient selon l’application.</p>
+            </div>
+          </li>
+          <li class="cran" data-champ="braise" data-k="4">
+            <h3 class="cache">Passe devant : Réseau</h3>
+            <div class="cote">
+              <p class="fort">Quand tout le monde télécharge, ton jeu double la file.</p>
+              <button type="button" class="bascule" id="booster" aria-pressed="false">Booster réseau</button>
+            </div>
+          </li>
+          <li class="cran" data-champ="ombre" data-k="5">
+            <h3 class="cache">Frappe : Touches</h3>
+            <div class="cote">
+              <p class="fort">Une seule touche. Toute une suite de gestes.</p>
+              <button type="button" class="bascule" id="macro">Appuie</button>
+            </div>
+          </li>
+          <li class="cran" data-champ="ombre" data-k="6">
+            <h3 class="cache">Surveille : Superposition</h3>
+            <div class="hud" id="hud">
+              <p><b id="hud-n">213</b> images par seconde</p>
+              <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+              <p class="jauges"><span>Processeur<i></i></span><span>Puce graphique<i></i></span><span>Mémoire<i></i></span></p>
+            </div>
+            <div class="cote">
+              <p class="fort">Tes images par seconde, ta charge, tes températures. Sans quitter le jeu.</p>
+              <p class="note">Attrape le panneau, pose-le où tu veux.</p>
+            </div>
+          </li>
+          <li class="cran" data-champ="braise" data-k="7">
+            <h3 class="cache">Laisse faire : OMEN AI</h3>
+            <div class="cote">
+              <p class="fort">Fortnite, Apex Legends, Minecraft : OMEN AI règle la machine, Windows et le jeu.</p>
+              <button type="button" class="bascule" id="ia">Laisse faire</button>
+            </div>
+          </li>
+        </ol>
+        <div class="molette" id="molette">
+          <canvas aria-hidden="true"></canvas>
+          <div class="noms" role="group" aria-label="Les commandes d’OMEN Gaming Hub">
+            <button type="button" data-cran="0">Puissance</button>
+            <button type="button" data-cran="1">Ventilateurs</button>
+            <button type="button" data-cran="2">Surcadencement</button>
+            <button type="button" data-cran="3">Puce graphique</button>
+            <button type="button" data-cran="4">Réseau</button>
+            <button type="button" data-cran="5">Touches</button>
+            <button type="button" data-cran="6">Superposition</button>
+            <button type="button" data-cran="7">OMEN AI</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene sombre" id="image">
+      <div class="plateau">
+        <div class="texte haut-gauche temps" data-t="-0.1 0.5">
+          <p class="titre"><span class="ligne ecrit">165 fois</span> <span class="ligne ecrit">par seconde,</span> <span class="ligne ecrit">il recommence</span></p>
+        </div>
+        <div class="naissance" id="naissance">
+          <h2 class="cache">Du disque à l’œil</h2>
+          <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10Q50-10 100 10"/></svg><i class="comete"></i><i class="halo" style="--t: 1"></i>
+          <ol>
+            <li data-etape="disque" style="--t: 0"><img src="/gallerie/omen-max-16/vues/etape-disque.webp" width="520" height="162" alt="" loading="lazy" decoding="async"><p class="mot">Le jeu dort</p><p class="lieu">Dans le disque</p></li>
+            <li data-etape="memoire" style="--t: 0.25"><img src="/gallerie/omen-max-16/vues/etape-memoire.webp" width="520" height="248" alt="" loading="lazy" decoding="async"><p class="mot">Il s’éveille</p><p class="lieu">Dans la mémoire</p></li>
+            <li data-etape="processeur" style="--t: 0.5"><img src="/gallerie/omen-max-16/vues/etape-processeur.webp" width="467" height="340" alt="" loading="lazy" decoding="async"><p class="mot">Il pense</p><p class="lieu">Dans le processeur</p></li>
+            <li data-etape="graphique" style="--t: 0.75"><img src="/gallerie/omen-max-16/vues/etape-graphique.webp" width="378" height="340" alt="" loading="lazy" decoding="async"><p class="mot">Il prend forme</p><p class="lieu">Dans la puce graphique</p></li>
+            <li data-etape="ecran" style="--t: 1"><img src="/gallerie/omen-max-16/vues/etape-ecran.webp" width="480" height="300" alt="" loading="lazy" decoding="async"><p class="mot">Tu le vois</p><p class="lieu">Sur l’écran</p></li>
+          </ol>
+          <div class="record">
+            <p class="record-n"><span id="record">213</span></p>
+            <p>images par seconde dans Fortnite, en moyenne, sur cette machine</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene sombre" id="fin">
+      <div class="plateau">
+        <div class="texte bas-gauche">
+          <h2><span class="ligne ecrit">À toi</span></h2>
+          <p class="ecrit">Maintenant, tu sais ce qui bat dedans.</p>
+          <button type="button" class="eteindre" id="eteindre">
+            <svg viewBox="-3 -3 6 6" aria-hidden="true"><path d="M.86-1.229A1.5 1.5 0 1 1-.86-1.229" transform="translate(0 .1)"/><path d="M0-2.1V-.3"/></svg>
+            <span>Éteindre</span>
+          </button>
+        </div>
+        <dl class="configuration">
+          <div><dt>Processeur</dt><dd>Core Ultra 7 255HX</dd></div>
+          <div><dt>Puce graphique</dt><dd>RTX 5060, 115 W</dd></div>
+          <div><dt>Mémoire</dt><dd>16 Go, 5 600 MT/s</dd></div>
+          <div><dt>Disque</dt><dd>1 To, 6 000 Mo/s</dd></div>
+          <div><dt>Écran</dt><dd>1920 × 1200, 165 Hz</dd></div>
+          <div><dt>Ventilateurs</dt><dd>5 700 tr/min</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Modèle, images et film faits maison, d’après le manuel de maintenance. OMEN et HP sont des marques de HP Inc., qui n’a pas participé à ce site.</p>
+    <p>Sources :
+      <a href="https://kaas.hpcloud.hp.com/pdf-public/pdf_11793473_en-US-1.pdf" rel="noopener">manuel de maintenance HP</a>,
+      <a href="https://www.hp.com/us-en/gaming-pc/laptops/2025-omen-max16-intel.html" rel="noopener">page produit HP</a>,
+      <a href="https://support.hp.com/us-en/document/ish_9282184-5659745-16" rel="noopener">assistance Light Studio</a>,
+      <a href="https://www.intel.com/content/www/us/en/products/sku/242292/specifications.html" rel="noopener">Intel</a>,
+      <a href="https://www.nvidia.com/en-us/geforce/laptops/compare/" rel="noopener">NVIDIA</a>,
+      <a href="https://www.techpowerup.com/ssd-specs/kioxia-bg6-1-tb.d1744" rel="noopener">TechPowerUp</a>,
+      et la machine elle-même, relevée le 8 décembre 2026 dans OMEN Gaming Hub.</p>
+  </footer>
+
+  <button type="button" class="rallumer" id="rallumer" hidden>
+    <svg viewBox="-3 -3 6 6" aria-hidden="true"><path d="M.86-1.229A1.5 1.5 0 1 1-.86-1.229" transform="translate(0 .1)"/><path d="M0-2.1V-.3"/></svg>
+    <span>Rallumer</span>
+  </button>
+</body>
+</html>

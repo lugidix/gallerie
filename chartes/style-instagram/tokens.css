@@ -1,0 +1,316 @@
+/* ============================================================
+   STYLE INSTAGRAM — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Interface noire et blanche : la couleur ne vit que dans le dégradé
+   de marque (anneaux de nouveauté), le bleu d'action et le cœur rouge.
+   ============================================================ */
+
+:root {
+  /* --- Neutres --- */
+  --ig-bg: #ffffff;
+  --ig-bg-2: #fafafa;             /* ≈ zones de second plan */
+  --ig-btn-2: #efefef;            /* ≈ bouton secondaire, champ de recherche */
+  --ig-btn-2-hover: #dbdbdb;      /* ≈ */
+  --ig-ink: #000000;              /* ≈ texte principal */
+  --ig-ink-2: #737373;            /* ≈ texte secondaire (≈ 4,7:1 sur blanc) */
+  --ig-line: #dbdbdb;             /* filets */
+  --ig-seen: #c7c7c7;             /* ≈ anneau d'une story déjà vue */
+  --ig-scrim: rgba(0, 0, 0, 0.4); /* voile au survol d'une publication (≈ 0,3 sur le site, renforcé pour le contraste) */
+
+  /* --- Action et cœur --- */
+  --ig-blue: #0095f6;             /* S'abonner, bouton principal */
+  --ig-blue-hover: #1877f2;       /* ≈ survol */
+  --ig-blue-aa: #0074cc;          /* ajout : variante conforme AA pour un texte blanc (≈ 4,8:1) */
+  --ig-link: #00376b;             /* ≈ liens dans le texte (bio) */
+  --ig-red: #ed4956;              /* uniquement le cœur aimé */
+
+  /* --- Dégradé de marque (jaune → orange → rose → violet → bleu) --- */
+  --ig-c1: #feda75;
+  --ig-c2: #fa7e1e;
+  --ig-c3: #d62976;
+  --ig-c4: #962fbf;
+  --ig-c5: #4f5bd5;
+  /* Radial : centre en bas à gauche, presque hors de la forme (grandes formes) */
+  --ig-grad-radial: radial-gradient(circle farthest-corner at 28% 100%, var(--ig-c1) 0%, var(--ig-c2) 22%, var(--ig-c3) 46%, var(--ig-c4) 70%, var(--ig-c5) 100%);
+  /* Linéaire à 45° : jaune en bas à gauche, bleu en haut à droite (anneaux fins) */
+  --ig-grad-ring: linear-gradient(45deg, var(--ig-c1) 0%, var(--ig-c2) 25%, var(--ig-c3) 50%, var(--ig-c4) 75%, var(--ig-c5) 100%);
+
+  /* --- Typographie --- */
+  /* Instagram Sans est propriétaire → Plus Jakarta Sans (Google Fonts). */
+  --ig-font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ig-size-xs: 12px;
+  --ig-size: 14px;                /* texte courant */
+  --ig-size-md: 16px;
+  --ig-size-lg: 20px;             /* nom du profil */
+  --ig-line-height: 18px;
+  --ig-weight-bold: 600;
+
+  /* --- Formes --- */
+  --ig-radius-btn: 8px;
+  --ig-radius-input: 8px;
+  --ig-ring-w: 2px;               /* épaisseur de l'anneau (2–3 px) */
+  --ig-ring-gap: 3px;             /* liseré blanc entre l'anneau et l'image */
+  --ig-grid-gap: 4px;             /* ≈ 3–4 px entre les publications */
+  --ig-post-ratio: 1 / 1;         /* ≈ le profil est peut-être passé en 3 / 4 : à vérifier */
+  --ig-page-width: 935px;         /* ≈ largeur du profil */
+  --ig-shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.15); /* ≈ menus et fenêtres */
+
+  /* --- Mouvement --- */
+  --ig-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ig-ease-out: cubic-bezier(0.17, 0.89, 0.32, 1.28); /* léger dépassement pour les rebonds */
+  --ig-dur-fast: 0.1s;            /* voile au survol */
+  --ig-dur-ui: 0.2s;              /* boutons */
+  --ig-dur-seen: 0.4s;            /* l'anneau passe au gris */
+  --ig-dur-like: 0.45s;           /* petit cœur aimé */
+  --ig-dur-heart: 0.8s;           /* gros cœur du double-clic */
+}
+
+/* --- Base : posée sur <body class="ig"> --- */
+.ig {
+  margin: 0;
+  background: var(--ig-bg);
+  color: var(--ig-ink);
+  font: 400 var(--ig-size)/var(--ig-line-height) var(--ig-font);
+  -webkit-font-smoothing: antialiased;
+}
+.ig button { font: inherit; }
+.ig .ig-muted { color: var(--ig-ink-2); }
+
+/* Variante sombre (≈ mode sombre du site) : poser sur <body class="ig ig--sombre"> */
+.ig.ig--sombre {
+  --ig-bg: #000000;
+  --ig-bg-2: #121212;
+  --ig-btn-2: #363636;
+  --ig-btn-2-hover: #262626;
+  --ig-ink: #f5f5f5;
+  --ig-ink-2: #a8a8a8;
+  --ig-line: #262626;
+  --ig-seen: #363636;
+  --ig-link: #e0f1ff;
+}
+
+/* --- Anneau en dégradé : la couleur = du nouveau ---
+   Le gris est le fond de l'anneau ; le dégradé est posé par-dessus
+   (::before) et s'efface quand la story est vue (.is-seen). */
+.ig-ring {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  flex: none;
+  padding: var(--ig-ring-w);
+  border-radius: 50%;
+  background: var(--ig-seen);
+  line-height: 0;
+}
+.ig-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ig-grad-ring);
+  transition: opacity var(--ig-dur-seen) var(--ig-ease);
+}
+.ig-ring--radial::before { background: var(--ig-grad-radial); }
+.ig-ring.is-seen::before { opacity: 0; }
+.ig-ring--none { background: transparent; }
+.ig-ring--none::before { display: none; }
+.ig-ring > .ig-avatar { border: var(--ig-ring-gap) solid var(--ig-bg); }
+
+/* --- Avatar (rond, image ou motif CSS) --- */
+.ig-avatar {
+  display: block;
+  box-sizing: content-box;
+  width: var(--ig-av, 56px);
+  height: var(--ig-av, 56px);
+  border-radius: 50%;
+  background-color: var(--ig-btn-2);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* --- Story : avatar + nom --- */
+.ig-story {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 74px;
+  flex: none;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ig-ink);
+  font-size: var(--ig-size-xs);
+  line-height: 16px;
+  cursor: pointer;
+}
+.ig-story__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ig-story.is-seen .ig-story__name { color: var(--ig-ink-2); }
+
+/* --- Boutons --- */
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--ig-radius-btn);
+  background: var(--ig-blue);
+  color: #ffffff;
+  font-size: var(--ig-size);
+  font-weight: var(--ig-weight-bold);
+  line-height: var(--ig-line-height);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ig-dur-ui) var(--ig-ease), opacity var(--ig-dur-ui) var(--ig-ease);
+}
+.ig-btn:hover { background: var(--ig-blue-hover); }
+.ig-btn:active { opacity: 0.7; }
+.ig-btn--ghost { background: var(--ig-btn-2); color: var(--ig-ink); }
+.ig-btn--ghost:hover { background: var(--ig-btn-2-hover); }
+
+.ig-link { color: var(--ig-link); font-weight: var(--ig-weight-bold); text-decoration: none; }
+.ig-link:hover { text-decoration: underline; }
+
+/* --- Onglets du profil (filet noir au-dessus de l'onglet actif) --- */
+.ig-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  border-top: 1px solid var(--ig-line);
+}
+.ig-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 52px;
+  margin-top: -1px;
+  border-top: 1px solid transparent;
+  color: var(--ig-ink-2);
+  font-size: var(--ig-size-xs);
+  font-weight: var(--ig-weight-bold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ig-tab svg { width: 12px; height: 12px; }
+.ig-tab[aria-current="page"] { color: var(--ig-ink); border-top-color: var(--ig-ink); }
+
+/* --- Grille de publications : carrées, bord à bord --- */
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ig-grid-gap);
+}
+.ig-post {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ig-post-ratio);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--ig-btn-2);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;          /* double-tape sans zoom sur mobile */
+  -webkit-tap-highlight-color: transparent;
+}
+.ig-post img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Image de remplacement : variation du dégradé radial (centre et forme réglables) */
+.ig-art {
+  background: radial-gradient(var(--shape, circle) farthest-corner at var(--x, 28%) var(--y, 100%),
+    var(--ig-c1) 0%, var(--ig-c2) 22%, var(--ig-c3) 46%, var(--ig-c4) 70%, var(--ig-c5) 100%);
+}
+
+/* Voile au survol : compteurs blancs */
+.ig-post__meta {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 24px;
+  background: var(--ig-scrim);
+  color: #ffffff;
+  font-size: var(--ig-size-md);
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity var(--ig-dur-fast) linear;
+}
+.ig-post:hover .ig-post__meta,
+.ig-post:focus-visible .ig-post__meta { opacity: 1; }
+.ig-post__meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.ig-post__meta svg { width: 19px; height: 19px; fill: currentColor; }
+.ig-post.is-liked .ig-post__meta .ig-heart-icon { color: var(--ig-red); }
+
+/* --- Gros cœur du double-clic --- */
+.ig-burst {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.ig-burst svg {
+  width: min(36%, 96px);
+  height: auto;
+  fill: #ffffff;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.25));
+  animation: ig-heart-pop var(--ig-dur-heart) ease-out both;
+}
+
+/* Petit cœur qui devient rouge */
+.ig-like { color: var(--ig-ink); }
+.ig-like.is-on { color: var(--ig-red); animation: ig-like-bounce var(--ig-dur-like) var(--ig-ease-out); }
+
+/* --- Keyframes --- */
+@keyframes ig-heart-pop {
+  0%   { transform: scale(0);    opacity: 0; }
+  15%  { transform: scale(1.2);  opacity: 1; }
+  30%  { transform: scale(0.95); opacity: 1; }
+  45%  { transform: scale(1);    opacity: 1; }
+  80%  { transform: scale(1);    opacity: 1; }
+  100% { transform: scale(1);    opacity: 0; }
+}
+@keyframes ig-like-bounce {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+@keyframes ig-heart-fade {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* --- Focus clavier --- */
+.ig :focus-visible { outline: 2px solid var(--ig-blue); outline-offset: 2px; }
+.ig .ig-post:focus-visible { outline: 3px solid var(--ig-ink); outline-offset: -3px; }
+
+/* --- Mouvement réduit : pas de rebond, le cœur apparaît en fondu --- */
+@media (prefers-reduced-motion: reduce) {
+  .ig *, .ig *::before, .ig *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .ig .ig-burst svg { animation: ig-heart-fade 0.8s linear both !important; }
+}

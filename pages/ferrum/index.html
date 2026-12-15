@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrum — Club de force</title>
+<meta name="description" content="Ferrum, club de force : haltérophilie, force athlétique, conditioning, boxe et mobilité. Séance d'essai offerte.">
+<meta name="theme-color" content="#0B0B0A">
+<meta property="og:title" content="Ferrum — Club de force">
+<meta property="og:description" content="Un club pour soulever lourd, bien, longtemps. Séance d'essai offerte.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="logo/ferrum-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#0B0B0A; --ground-2:#141413; --line:#2A2926;
+  --bone:#ECE7DC; --bone-dim:#9C978C; --molten:#FF5B1F;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Inter Tight",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --gutter:clamp(16px,4vw,56px);
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:72px; --s6:clamp(88px,12vw,160px);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-drop:cubic-bezier(.5,0,.75,0);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--bone);font:400 15px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block}
+::selection{background:var(--molten);color:var(--ground)}
+:focus-visible{outline:2px solid var(--molten);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.dim{color:var(--bone-dim)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--molten);color:var(--ground);padding:8px 12px;z-index:100}
+.skip:focus{left:8px}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--s3);padding:14px var(--gutter);background:linear-gradient(var(--ground) 60%,transparent)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font:900 26px/1 var(--display);letter-spacing:.06em}
+.nav ul{display:flex;justify-content:center;gap:var(--s3);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--bone-dim);transition:color .2s}
+.nav ul a:hover{color:var(--bone)}
+.load{display:flex;align-items:center;gap:10px;min-width:150px;justify-content:flex-end}
+.load-bar{width:64px;height:4px;background:var(--line);position:relative;overflow:hidden}
+.load-bar i{position:absolute;inset:0;background:var(--molten);transform-origin:left;transform:scaleX(var(--p,0))}
+.load-kg{font-variant-numeric:tabular-nums;min-width:64px;text-align:right}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100svh;padding:120px var(--gutter) var(--s4);display:grid;grid-template-rows:1fr auto;position:relative}
+.hero h1{margin:0;align-self:end;font:900 clamp(52px,12.5vw,240px)/.82 var(--display);letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .w{display:inline-block;transform-origin:bottom;animation:drop .62s var(--ease-drop) both;animation-delay:calc(var(--i)*110ms + 150ms)}
+.hero h1 .w.accent{color:var(--molten)}
+.hero h1 .row{display:block}
+.hero h1 .row:nth-child(2){padding-left:8vw}
+@keyframes drop{
+  0%{transform:translateY(-70vh)}
+  80%{transform:translateY(0) scaleY(1)}
+  88%{transform:translateY(0) scaleY(.9)}
+  100%{transform:translateY(0) scaleY(1)}
+}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:var(--s4);align-items:end;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.hero-foot p{margin:0;max-width:44ch;font-size:17px}
+.facts{display:flex;gap:var(--s4);margin:0}
+.facts div{display:grid;gap:4px}
+.facts dt{order:2}
+.facts dd{margin:0;font:700 34px/1 var(--display)}
+
+.btn{--bg:var(--molten);--fg:var(--ground);display:inline-flex;align-items:center;gap:12px;padding:16px 22px;background:var(--bg);color:var(--fg);border:0;font:600 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn .arr{transition:transform .3s var(--ease-out)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn[disabled]{opacity:.5;cursor:progress}
+.hero-foot .btn,.plan .btn,form .btn{justify-self:start}
+.btn.ghost{--bg:transparent;--fg:var(--bone);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---------- SECTION HEAD ---------- */
+section{position:relative}
+.band{padding:var(--s6) var(--gutter)}
+.head{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:var(--s3);margin-bottom:var(--s5)}
+.head h2{margin:0;font:900 clamp(48px,8vw,120px)/.88 var(--display);text-transform:uppercase}
+.head p{margin:var(--s2) 0 0;max-width:52ch;color:var(--bone-dim)}
+
+/* ---------- MANIFESTE ---------- */
+.manifeste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s4);padding:var(--s6) var(--gutter);border-top:1px solid var(--line)}
+.manifeste blockquote{margin:0;font:700 clamp(30px,4.4vw,64px)/1.02 var(--display);text-transform:uppercase}
+.manifeste blockquote em{font-style:normal;color:var(--molten)}
+.manifeste .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-top:var(--s5);color:var(--bone-dim)}
+.manifeste .cols p{margin:0}
+
+/* ---------- DISCIPLINES (index) ---------- */
+.disc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.disc li{position:relative;border-bottom:1px solid var(--line);isolation:isolate}
+.disc li::before{content:"";position:absolute;inset:0;background:var(--molten);z-index:-1;clip-path:inset(0 100% 0 0);transition:clip-path .45s var(--ease-out)}
+.disc .row{display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1.2fr) 140px;gap:var(--s3);align-items:center;padding:var(--s3) 0}
+.disc h3{margin:0;font:900 clamp(40px,6.5vw,96px)/.9 var(--display);text-transform:uppercase;transition:transform .45s var(--ease-out)}
+.disc p{margin:0;color:var(--bone-dim);transition:color .3s}
+.disc .when{text-align:right}
+@media (hover:hover){
+  .disc li:hover::before{clip-path:inset(0 0 0 0)}
+  .disc li:hover, .disc li:hover p{color:var(--ground)}
+  .disc li:hover h3{transform:translateX(14px)}
+}
+
+/* ---------- PLANNING ---------- */
+.planning{background:var(--bone);color:var(--ground)}
+.planning .head p{color:#5a5650}
+.days{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:var(--s4)}
+.days button{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:12px 16px;border:1px solid var(--ground);background:transparent;color:var(--ground);cursor:pointer;min-height:44px}
+.days button:hover{background:rgba(11,11,10,.08)}
+.days button[aria-selected="true"]{background:var(--ground);color:var(--bone)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--ground);border:1px solid var(--ground)}
+.slot{background:var(--bone);padding:var(--s3);display:grid;gap:6px;min-height:150px;align-content:start}
+.slot time{font:700 30px/1 var(--display)}
+.slot strong{font:600 17px/1.2 var(--body)}
+.slot .lvl{margin-top:auto;display:flex;justify-content:space-between}
+.slot.full{color:#8b867d}
+.slot.full .lvl span:last-child{color:#c23d0c}
+.slots.swap .slot{animation:slotIn .4s var(--ease-out) both;animation-delay:calc(var(--i)*40ms)}
+@keyframes slotIn{from{opacity:0;transform:translateY(10px)}}
+.empty{grid-column:1/-1;background:var(--bone);padding:var(--s5) var(--s3);text-align:center}
+
+/* ---------- TARIFS ---------- */
+.plans{border-top:1px solid var(--line)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.plan h3{margin:0;font:900 clamp(34px,4.5vw,60px)/.9 var(--display);text-transform:uppercase}
+.plan ul{margin:0;padding:0;list-style:none;color:var(--bone-dim);display:grid;gap:4px}
+.plan ul li::before{content:"— ";color:var(--line)}
+.price{font:700 clamp(44px,5vw,72px)/1 var(--display)}
+.price small{font:400 12px/1 var(--mono);letter-spacing:.1em;color:var(--bone-dim);margin-left:6px}
+.plan.star{background:var(--ground-2);margin:0 calc(var(--gutter)*-1);padding-left:var(--gutter);padding-right:var(--gutter);box-shadow:inset 4px 0 0 var(--molten)}
+.plan.star .tag{display:inline-block;margin-bottom:10px;color:var(--molten)}
+.note{margin-top:var(--s3)}
+
+/* ---------- COACHS ---------- */
+.coachs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.coach{padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:var(--s3)}
+.coach:nth-child(even){padding-left:var(--s4);border-left:1px solid var(--line)}
+.mono-badge{width:72px;height:72px;display:grid;place-items:center;border:1px solid var(--line);font:900 30px/1 var(--display)}
+.coach h3{margin:0 0 4px;font:700 28px/1 var(--display);text-transform:uppercase}
+.coach p{margin:var(--s1) 0 0;color:var(--bone-dim)}
+
+/* ---------- ESSAI / CONTACT ---------- */
+.essai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);border-top:1px solid var(--line)}
+.essai h2{margin:0;font:900 clamp(64px,11vw,170px)/.84 var(--display);text-transform:uppercase}
+.essai h2 span{color:var(--molten)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s5)}
+.info p{margin:6px 0 0}
+form{display:grid;gap:var(--s3);align-content:start}
+.field{display:grid;gap:8px}
+.field label{color:var(--bone-dim)}
+.field input,.field select{font:400 16px/1.4 var(--body);color:var(--bone);background-color:var(--ground-2);border:1px solid var(--line);border-radius:0;padding:14px;min-height:48px;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--bone-dim) 50%),linear-gradient(135deg,var(--bone-dim) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.field input:hover,.field select:hover{border-color:#4a4843}
+.field input:focus,.field select:focus{outline:none;border-color:var(--molten)}
+.field .err{color:var(--molten);min-height:1em;font-size:13px}
+.field[data-invalid] input,.field[data-invalid] select{border-color:var(--molten)}
+.check{display:flex;gap:10px;align-items:flex-start;color:var(--bone-dim);font-size:14px}
+.check input{accent-color:var(--molten);width:18px;height:18px;margin-top:2px;flex:none}
+.rgpd-err{color:var(--molten);min-height:1em;margin-top:-12px}
+.ok{display:none;padding:var(--s3);border:1px solid var(--molten)}
+.ok.show{display:block}
+.ok strong{font:700 26px/1 var(--display);text-transform:uppercase;display:block;margin-bottom:6px}
+
+/* ---------- FOOTER ---------- */
+footer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s4);align-items:end;padding:var(--s5) var(--gutter) var(--s4);border-top:1px solid var(--line);overflow:hidden}
+.foot-word{font:900 clamp(80px,22vw,340px)/.78 var(--display);letter-spacing:-.01em;color:var(--ground-2);-webkit-text-stroke:1px #3a3935;grid-column:1/-1;user-select:none}
+footer nav{display:flex;gap:var(--s3);flex-wrap:wrap}
+@media (max-width:700px){footer{grid-template-columns:1fr;gap:var(--s3)}}
+
+/* ---------- RÉVÉLATIONS (2 usages seulement) ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .9s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .hero h1 .row:nth-child(2){padding-left:0}
+  .nav > nav{display:none}
+  .nav{grid-template-columns:auto 1fr}
+  .hero-foot{grid-template-columns:1fr;gap:var(--s3)}
+  .head,.manifeste,.essai{grid-template-columns:1fr}
+  .disc .row{grid-template-columns:44px minmax(0,1fr);row-gap:8px}
+  .disc .row p,.disc .when{grid-column:2;text-align:left}
+  .plan{grid-template-columns:1fr;gap:var(--s2)}
+  .coachs{grid-template-columns:1fr}
+  .coach,.coach:nth-child(even){padding:var(--s3) 0;border-left:0}
+}
+@media (max-width:520px){
+  .hero h1{font-size:19vw}
+  .facts{gap:var(--s3)}
+  .manifeste .cols,.info{grid-template-columns:1fr}
+  .load{min-width:0}
+  .load-bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <g fill="currentColor"><rect x="2" y="29" width="60" height="6" rx="1"/><rect x="9" y="17" width="6" height="30" rx="1"/><rect x="17" y="9" width="7" height="46" rx="1"/><rect x="40" y="9" width="7" height="46" rx="1"/><rect x="49" y="17" width="6" height="30" rx="1"/></g>
+    <rect x="28" y="28" width="8" height="8" fill="#FF5B1F"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Ferrum, retour en haut"><svg aria-hidden="true"><use href="#mark"/></svg><b>FERRUM</b></a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="#disciplines">Disciplines</a></li>
+      <li><a href="#planning">Planning</a></li>
+      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#coachs">Coachs</a></li>
+      <li><a href="#essai">Séance d'essai</a></li>
+    </ul>
+  </nav>
+  <div class="load mono" aria-hidden="true" title="Progression de la page">
+    <span class="dim">Charge</span><span class="load-bar"><i></i></span><span class="load-kg">0 kg</span>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="hero" id="top">
+  <h1 aria-label="Soulève lourd. Vis longtemps.">
+    <span class="row"><span class="w" style="--i:0">Soulève</span> <span class="w accent" style="--i:1">lourd.</span></span>
+    <span class="row"><span class="w" style="--i:2">Vis</span> <span class="w" style="--i:3">longtemps.</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p>Ferrum est un club de force. Pas de miroirs à selfies, pas de machines qui clignotent&nbsp;: des barres, des plateaux, des coachs qui corrigent chaque répétition.</p>
+    <dl class="facts">
+      <div><dt class="mono dim">Ouvert</dt><dd>6h–23h</dd></div>
+      <div><dt class="mono dim">Plateformes</dt><dd>12</dd></div>
+      <div><dt class="mono dim">Cours / sem.</dt><dd>21</dd></div>
+    </dl>
+    <a class="btn" href="#essai">Séance d'essai <span class="arr" aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="manifeste" aria-labelledby="m-t">
+  <p class="mono dim" id="m-t">Notre méthode</p>
+  <div>
+    <blockquote class="reveal">On ne vend pas de la motivation. On vend de la <em>technique</em>, de la <em>progression</em> et un carnet qui le prouve.</blockquote>
+    <div class="cols">
+      <p>Chaque membre suit un cycle de huit semaines écrit par un coach&nbsp;: charges, séries, repos. Vous savez ce que vous soulevez aujourd'hui et ce que vous soulèverez dans un mois.</p>
+      <p>Débutant ou compétiteur, on commence par la même chose&nbsp;: une évaluation de mouvement de trente minutes. Ensuite seulement, on charge la barre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="disciplines" aria-labelledby="d-t">
+  <div class="head">
+    <p class="mono dim">01 — Disciplines</p>
+    <div><h2 id="d-t">Cinq façons<br>de devenir fort</h2></div>
+  </div>
+  <ol class="disc">
+    <li><div class="row"><span class="mono">01</span><h3>Force</h3><p>Squat, développé couché, soulevé de terre. Programmation par cycles, suivi des records.</p><span class="mono when">Tous les jours</span></div></li>
+    <li><div class="row"><span class="mono">02</span><h3>Haltéro</h3><p>Arraché et épaulé-jeté sur plateformes dédiées, barres et disques olympiques.</p><span class="mono when">Lun · Mer · Sam</span></div></li>
+    <li><div class="row"><span class="mono">03</span><h3>Conditioning</h3><p>Circuits courts et intenses : traîneau, rameur, kettlebells. Le cardio qui sert la force.</p><span class="mono when">Matin &amp; soir</span></div></li>
+    <li><div class="row"><span class="mono">04</span><h3>Boxe</h3><p>Technique au sac, travail de pieds et sparring encadré, protections fournies.</p><span class="mono when">Mar · Jeu · Ven</span></div></li>
+    <li><div class="row"><span class="mono">05</span><h3>Mobilité</h3><p>Amplitude, gainage et récupération. Ce qui vous permet de soulever encore dans dix ans.</p><span class="mono when">Mardi midi</span></div></li>
+  </ol>
+</section>
+
+<section class="band planning" id="planning" aria-labelledby="p-t">
+  <div class="head">
+    <p class="mono">02 — Planning</p>
+    <div><h2 id="p-t">La semaine</h2><p>Douze places par cours au maximum. Réservation depuis l'application membre, jusqu'à deux heures avant.</p></div>
+  </div>
+  <div class="days" role="tablist" aria-label="Jour de la semaine"></div>
+  <div class="slots" id="slots" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section class="band" id="tarifs" aria-labelledby="t-t">
+  <div class="head">
+    <p class="mono dim">03 — Tarifs</p>
+    <div><h2 id="t-t">Sans engagement<br>caché</h2><p>Résiliable à tout moment avec un mois de préavis. Pas de frais d'inscription.</p></div>
+  </div>
+  <div class="plans">
+    <article class="plan">
+      <h3>Libre</h3>
+      <ul><li>Accès plateau 6h–23h</li><li>Évaluation de mouvement</li><li>Vestiaires &amp; douches</li></ul>
+      <div class="price">39 €<small>/ mois</small></div>
+      <a class="btn ghost" href="#essai" data-plan="Libre">Choisir <span class="arr" aria-hidden="true">→</span></a>
+    </article>
+    <article class="plan star">
+      <h3><span class="mono tag">Le plus choisi</span><br>Club</h3>
+      <ul><li>Tout l'accès Libre</li><li>Cours illimités</li><li>Cycle de 8 semaines écrit par un coach</li></ul>
+      <div class="price">69 €<small>/ mois</small></div>
+      <a class="btn" href="#essai" data-plan="Club">Choisir <span class="arr" aria-hidden="true">→</span></a>
+    </article>
+    <article class="plan">
+      <h3>Coaché</h3>
+      <ul><li>Tout l'accès Club</li><li>4 séances individuelles / mois</li><li>Bilan vidéo de vos mouvements</li></ul>
+      <div class="price">149 €<small>/ mois</small></div>
+      <a class="btn ghost" href="#essai" data-plan="Coaché">Choisir <span class="arr" aria-hidden="true">→</span></a>
+    </article>
+  </div>
+  <p class="note mono dim">Tarif étudiant : −20 % sur présentation d'une carte valide.</p>
+</section>
+
+<section class="band" id="coachs" aria-labelledby="c-t">
+  <div class="head">
+    <p class="mono dim">04 — Coachs</p>
+    <div><h2 id="c-t">Ceux qui<br>corrigent</h2></div>
+  </div>
+  <div class="coachs">
+    <article class="coach"><div class="mono-badge" aria-hidden="true">IN</div><div><span class="mono dim">Force athlétique</span><h3>Inès N.</h3><p>Programme les cycles de force du club. Obsédée par la position des hanches au squat.</p></div></article>
+    <article class="coach"><div class="mono-badge" aria-hidden="true">KB</div><div><span class="mono dim">Haltérophilie</span><h3>Karim B.</h3><p>Ancien compétiteur. Enseigne l'arraché en partant d'un manche à balai, et c'est volontaire.</p></div></article>
+    <article class="coach"><div class="mono-badge" aria-hidden="true">LM</div><div><span class="mono dim">Boxe</span><h3>Léa M.</h3><p>Encadre la boxe et le sparring. Règle numéro un : on protège son partenaire.</p></div></article>
+    <article class="coach"><div class="mono-badge" aria-hidden="true">TD</div><div><span class="mono dim">Conditioning &amp; mobilité</span><h3>Théo D.</h3><p>Construit les circuits et les séances de récupération. Garde un œil sur vos genoux.</p></div></article>
+  </div>
+</section>
+
+<section class="band essai" id="essai" aria-labelledby="e-t">
+  <div>
+    <h2 id="e-t" class="reveal">Première<br>séance<br><span>offerte.</span></h2>
+    <div class="info">
+      <div><span class="mono dim">Adresse</span><p>14 rue des Forges<br>Bâtiment C, rez-de-chaussée</p></div>
+      <div><span class="mono dim">Horaires</span><p>Lun–Ven 6h–23h<br>Sam–Dim 8h–20h</p></div>
+    </div>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <div class="field"><label class="mono" for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="mono" for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="mono" for="formule">Formule envisagée</label>
+        <select id="formule" name="formule" required><option value="">Choisir…</option><option>Libre</option><option>Club</option><option>Coaché</option><option>Je ne sais pas encore</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="mono" for="moment">Créneau préféré</label>
+        <select id="moment" name="moment"><option>Matin (6h–12h)</option><option>Midi (12h–14h)</option><option selected>Soir (17h–23h)</option><option>Week-end</option></select></div>
+      <label class="check"><input type="checkbox" id="rgpd" required> J'accepte d'être recontacté pour fixer ma séance d'essai.</label>
+      <span class="rgpd-err" id="rgpd-err" aria-live="polite"></span>
+      <button class="btn" type="submit"><span class="lbl">Réserver ma séance</span> <span class="arr" aria-hidden="true">→</span></button>
+    </form>
+    <div class="ok" id="ok" role="status" tabindex="-1"><strong>C'est noté.</strong><span class="dim">Démo : aucune donnée n'est envoyée. Sur le vrai site, un coach vous rappellerait sous 24&nbsp;h.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-word" aria-hidden="true">FERRUM</div>
+  <span class="mono dim">© 2026 Ferrum, club de force — site de démonstration</span>
+  <nav aria-label="Pied de page"><a class="mono dim" href="#planning">Planning</a><a class="mono dim" href="#tarifs">Tarifs</a><a class="mono dim" href="#essai">Contact</a></nav>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Jauge « charge » : la progression de la page devient des kilos sur la barre (0 → 180 kg, paliers de 2,5) */
+  const bar = document.querySelector('.load-bar i'), kg = document.querySelector('.load-kg');
+  let ticking = false;
+  const upd = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    bar.style.setProperty('--p', p.toFixed(3));
+    kg.textContent = (Math.round(p * 180 / 2.5) * 2.5).toLocaleString('fr-FR') + ' kg';
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+
+  /* Révélations : deux éléments seulement */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+  document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+
+  /* Planning : [heure, cours, niveau, places, réservées] */
+  const P = {
+    Lun: [['06:30','Force','Tous niveaux',12,9],['12:15','Conditioning','Express 45 min',12,12],['18:00','Haltérophilie','Intermédiaire',8,5],['19:30','Force','Avancé',12,11]],
+    Mar: [['07:00','Conditioning','Tous niveaux',12,6],['12:15','Mobilité','Pause déjeuner',12,4],['18:30','Boxe','Débutant',12,12],['20:00','Boxe','Sparring',10,7]],
+    Mer: [['06:30','Force','Tous niveaux',12,10],['18:00','Haltérophilie','Débutant',8,8],['19:30','Conditioning','Tous niveaux',12,9]],
+    Jeu: [['07:00','Conditioning','Tous niveaux',12,5],['12:15','Force','Express 45 min',12,7],['18:30','Boxe','Intermédiaire',12,10],['20:00','Force','Avancé',12,12]],
+    Ven: [['06:30','Force','Tous niveaux',12,8],['18:00','Boxe','Tous niveaux',12,11],['19:30','Conditioning','Finisher',12,6]],
+    Sam: [['09:00','Haltérophilie','Open plateforme',8,3],['10:30','Force','Tous niveaux',12,12],['12:00','Conditioning','En binôme',12,9]],
+    Dim: []
+  };
+  const days = Object.keys(P);
+  const tabs = document.querySelector('.days'), slots = document.getElementById('slots');
+  const today = days[(new Date().getDay() + 6) % 7];
+  const render = d => {
+    tabs.querySelectorAll('button').forEach(b => { const on = b.dataset.d === d; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    slots.classList.remove('swap'); void slots.offsetWidth; if (!reduce) slots.classList.add('swap');
+    slots.innerHTML = P[d].length ? P[d].map(([t, n, l, cap, used], i) => {
+      const left = cap - used, full = left <= 0;
+      return `<article class="slot${full ? ' full' : ''}" style="--i:${i}"><time>${t}</time><strong>${n}</strong><span class="dim">${l}</span>
+        <div class="lvl mono"><span>${left} place${left > 1 ? 's' : ''}</span><span>${full ? 'Complet' : 'Ouvert'}</span></div></article>`;
+    }).join('') : `<div class="empty"><strong>Pas de cours le dimanche.</strong><br><span class="dim">Le plateau reste ouvert de 8h à 20h en accès libre.</span></div>`;
+  };
+  days.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.d = d; b.textContent = d + (d === today ? ' · auj.' : '');
+    b.addEventListener('click', () => render(d));
+    tabs.appendChild(b);
+  });
+  tabs.addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    const i = days.indexOf(tabs.querySelector('[aria-selected="true"]').dataset.d);
+    const n = days[(i + (e.key === 'ArrowRight' ? 1 : days.length - 1)) % days.length];
+    render(n); tabs.querySelector(`[data-d="${n}"]`).focus();
+  });
+  render(today);
+
+  /* Choix d'une formule → présélection dans le formulaire */
+  document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { document.getElementById('formule').value = a.dataset.plan; }));
+
+  /* Formulaire : validation, chargement, succès (aucun envoi) */
+  const form = document.getElementById('form'), ok = document.getElementById('ok');
+  const msg = { nom: 'Indiquez votre nom.', email: 'Une adresse e-mail valide, par exemple nom@exemple.fr.', formule: 'Choisissez une formule, même provisoire.' };
+  const check = el => {
+    const f = el.closest('.field'), err = f.querySelector('.err');
+    const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value));
+    bad ? f.setAttribute('data-invalid', '') : f.removeAttribute('data-invalid');
+    el.setAttribute('aria-invalid', bad); err.textContent = bad ? msg[el.name] : '';
+    return !bad;
+  };
+  ['nom','email','formule'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => el.value && check(el));
+    el.addEventListener('input', () => el.closest('.field').hasAttribute('data-invalid') && check(el));
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fields = ['nom','email','formule'].map(id => document.getElementById(id));
+    const valid = fields.map(check);
+    const rg = document.getElementById('rgpd'), rgErr = document.getElementById('rgpd-err');
+    rgErr.textContent = rg.checked ? '' : 'Cochez la case pour qu\'on puisse vous rappeler.';
+    if (valid.includes(false) || !rg.checked) { (fields[valid.indexOf(false)] || rg).focus(); return; }
+    const btn = form.querySelector('button'); btn.disabled = true; btn.querySelector('.lbl').textContent = 'Envoi…';
+    setTimeout(() => { form.hidden = true; ok.classList.add('show'); ok.focus(); }, 700);
+  });
+})();
+</script>
+</body>
+</html>

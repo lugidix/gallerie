@@ -1,0 +1,225 @@
+/* ============================================================
+   STYLE STRIPE — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Bande inclinée à -12°, dégradé maillé WebGL à 4 couleurs, titre fondu
+   dans la couleur (color-burn), bleu nuit, violet d'action, ombres longues.
+   Préfixe : st. Classe de base : .st sur <body>.
+   ============================================================ */
+
+:root {
+  /* --- Couleurs --- */
+  --st-navy: #0a2540;        /* titres et fonds sombres : jamais de noir */
+  --st-slate: #425466;       /* texte courant */
+  --st-slate-2: #697386;     /* texte secondaire ≈ (4,8:1 sur blanc) */
+  --st-blurple: #635bff;     /* action : pilules, liens */
+  --st-cyan: #00d4ff;        /* accent sur fond sombre ≈ */
+  --st-on-dark: #adbdcc;     /* texte courant sur bleu nuit ≈ */
+  --st-bg: #ffffff;
+  --st-bg-2: #f6f9fc;        /* fond de section clair */
+  --st-line: #e3e8ee;        /* filets ≈ */
+  --st-burn: #3a3a3a;        /* gris du titre en color-burn ≈ */
+  --st-ok-bg: #d7f7c2;       /* pastille « réussi » ≈ */
+  --st-ok: #05690d;
+
+  /* --- Les 4 couleurs du dégradé maillé (hexadécimal : lues par le JS) --- */
+  --st-g1: #ef008f;          /* magenta */
+  --st-g2: #6ec3f4;          /* ciel */
+  --st-g3: #7038ff;          /* violet */
+  --st-g4: #ffba27;          /* ambre */
+  --st-band-fallback: linear-gradient(120deg, var(--st-g1) 0%, var(--st-g3) 35%, var(--st-g2) 68%, var(--st-g4) 100%);
+
+  /* --- Géométrie --- */
+  --st-angle: -12deg;        /* LA diagonale, répétée partout */
+  --st-rise: 21.3vw;         /* tan(12°) × largeur d'écran : dénivelé de la diagonale */
+  --st-page: 1080px;
+  --st-radius: 8px;          /* ≈ */
+  --st-radius-pill: 999px;
+
+  /* --- Ombres longues à deux couches --- */
+  --st-shadow-lg: 0 50px 100px -20px rgba(50, 50, 93, 0.25), 0 30px 60px -30px rgba(0, 0, 0, 0.3);
+  --st-shadow-sm: 0 13px 27px -5px rgba(50, 50, 93, 0.25), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+
+  /* --- Typographie (Söhne est payante : Inter 500–600 serré la remplace) --- */
+  --st-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --st-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --st-h1: clamp(40px, 7.6vw, 94px);
+  --st-h2: clamp(30px, 4.2vw, 48px);
+  --st-h3: 17px;
+  --st-body: 17px;
+  --st-track-display: -0.04em;   /* ≈ */
+  --st-track-title: -0.02em;
+
+  /* --- Mouvement : interface vive, couleur lente --- */
+  --st-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --st-dur: 0.15s;           /* survols, boutons, flèches */
+  --st-dur-slow: 0.6s;       /* apparitions */
+  --st-flow: 1;              /* vitesse du dégradé WebGL (multiplicateur lu par le JS) */
+}
+
+/* --- Base --- */
+.st {
+  margin: 0;
+  background: var(--st-bg);
+  color: var(--st-slate);
+  font: 400 var(--st-body)/1.6 var(--st-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.st *, .st *::before, .st *::after { box-sizing: border-box; }
+.st :where(h1, h2, h3) { margin: 0; color: var(--st-navy); font-weight: 600; letter-spacing: var(--st-track-title); }
+.st :where(h1) { font-size: var(--st-h1); line-height: 1.04; letter-spacing: var(--st-track-display); }
+.st :where(h2) { font-size: var(--st-h2); line-height: 1.12; }
+.st :where(h3) { font-size: var(--st-h3); line-height: 1.4; }
+.st :where(p) { margin: 0; }
+.st :where(a) { color: var(--st-blurple); text-decoration: none; transition: color var(--st-dur) var(--st-ease); }
+.st :where(a:hover) { color: var(--st-navy); }
+.st-eyebrow { font-size: 15px; font-weight: 600; color: var(--st-blurple); }
+.st-mono { font-family: var(--st-mono); }
+
+/* --- Bande de couleur inclinée : porte tout le mouvement ---
+   Le fond CSS sert de secours si WebGL manque : le canvas reste alors transparent. */
+.st-band {
+  position: absolute;
+  inset: 0;
+  transform: skewY(var(--st-angle));
+  transform-origin: 0 0;
+  background: var(--st-band-fallback);
+  overflow: hidden;
+}
+.st-band canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* --- Titre fondu dans le dégradé : UNIQUEMENT entièrement posé sur la bande ---
+   Aucun parent entre le titre et la bande ne doit créer de contexte d'empilement
+   (z-index, opacity, transform…), sinon le mélange ne voit plus la couleur. */
+.st-burn { color: var(--st-burn); mix-blend-mode: color-burn; }
+
+/* --- Boutons pilule : violet, survol → bleu nuit --- */
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: var(--st-radius-pill);
+  background: var(--st-blurple);
+  color: #fff;
+  font: 600 15px/1.2 var(--st-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--st-dur) var(--st-ease), color var(--st-dur) var(--st-ease);
+}
+.st-btn:hover { background: var(--st-navy); color: #fff; }
+.st-btn--ghost { background: transparent; color: var(--st-blurple); padding-inline: 12px; }
+.st-btn--ghost:hover { background: transparent; color: var(--st-navy); }
+
+/* --- Lien d'action en texte (toujours avec la flèche) --- */
+.st-link {
+  display: inline-flex;
+  align-items: center;
+  font: 600 15px/1.3 var(--st-font);
+  color: var(--st-blurple);
+  text-decoration: none;
+  transition: color var(--st-dur) var(--st-ease);
+}
+.st-link:hover { color: var(--st-navy); }
+
+/* --- Flèche de survol : la tige apparaît, la pointe avance de 3 px ---
+   <svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true">
+     <path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg> */
+.st-arrow {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-left: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  overflow: visible;
+}
+.st-arrow__stem { opacity: 0; transition: opacity var(--st-dur) var(--st-ease); }
+.st-arrow__head { transition: transform var(--st-dur) var(--st-ease); }
+:is(a, button):is(:hover, :focus-visible) > .st-arrow .st-arrow__stem { opacity: 1; }
+:is(a, button):is(:hover, :focus-visible) > .st-arrow .st-arrow__head { transform: translateX(3px); }
+
+/* --- Cartes blanches sans bordure, ombres longues --- */
+.st-card {
+  background: #fff;
+  border-radius: var(--st-radius);
+  box-shadow: var(--st-shadow-sm);
+  padding: 28px;
+  transition: box-shadow var(--st-dur) var(--st-ease), transform var(--st-dur) var(--st-ease);
+}
+.st-card--float { box-shadow: var(--st-shadow-lg); }
+a.st-card:hover, .st-card--hover:hover { transform: translateY(-2px); box-shadow: var(--st-shadow-lg); }
+
+/* --- Pastille d'état --- */
+.st-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--st-ok-bg);
+  color: var(--st-ok);
+  font: 600 12px/1.6 var(--st-font);
+  white-space: nowrap;
+}
+
+/* --- Section sombre inclinée : même angle, fond sur ::before ---
+   Le haut suit la diagonale ; le texte commence sous --st-rise. */
+.st-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--st-on-dark);
+  padding-top: calc(var(--st-rise) + 72px);
+}
+.st-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--st-navy);
+  transform: skewY(var(--st-angle));
+  transform-origin: 100% 0;
+}
+.st-dark :where(h1, h2, h3) { color: #fff; }
+.st-dark .st-eyebrow { color: var(--st-cyan); }
+.st-dark .st-btn:hover { background: #fff; color: var(--st-navy); }
+.st-dark .st-btn--ghost { color: var(--st-cyan); }
+.st-dark .st-btn--ghost:hover { background: transparent; color: #fff; }
+.st-dark .st-link { color: var(--st-cyan); }
+.st-dark .st-link:hover { color: #fff; }
+
+/* --- Bloc de code (sur fond sombre) --- */
+.st-code {
+  margin: 0;
+  padding: 22px 24px;
+  overflow: auto;
+  border-radius: var(--st-radius);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), var(--st-shadow-lg);
+  color: #f6f9fc;
+  font: 400 13.5px/1.7 var(--st-mono);
+  tab-size: 2;
+}
+.st-code .c { color: #a3b1c2; }   /* commentaire */
+.st-code .k { color: #80e9ff; }   /* mot-clé */
+.st-code .f { color: #c9b8ff; }   /* fonction */
+.st-code .s { color: #ffd58a; }   /* texte */
+.st-code .n { color: #ff9ad5; }   /* nombre */
+
+/* --- Keyframes --- */
+@keyframes st-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes st-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.st-rise { animation: st-rise var(--st-dur-slow) var(--st-ease) both; }
+
+/* --- Focus clavier --- */
+.st :focus-visible { outline: 2px solid var(--st-blurple); outline-offset: 3px; }
+.st-dark :focus-visible { outline-color: var(--st-cyan); }
+
+/* --- Mouvement réduit : le JS fige aussi le dégradé sur une image fixe --- */
+@media (prefers-reduced-motion: reduce) {
+  .st *, .st *::before, .st *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

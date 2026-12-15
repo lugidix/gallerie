@@ -1,0 +1,362 @@
+/* ============================================================
+   STYLE DUOLINGO — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Palette nommée de la marque (noms d'animaux). Chaque couleur est une
+   paire : la face, et sa tranche calculée (face + 20 % de noir en OKLCH).
+   Aucune ombre floue, aucun dégradé.
+   ============================================================ */
+
+:root {
+  /* --- Couleurs vives : une par fonction --- */
+  --du-feather: #58cc02;   /* vert : avancer, valider */
+  --du-mask: #89e219;      /* vert clair : accents de réussite */
+  --du-macaw: #1cb0f6;     /* bleu : information, sélection */
+  --du-humpback: #2b70c9;  /* bleu profond : liens, focus ≈ */
+  --du-cardinal: #ff4b4b;  /* rouge : erreur, vies */
+  --du-bee: #ffc800;       /* jaune : récompense */
+  --du-fox: #ff9600;       /* orange : série, récompense */
+  --du-beetle: #ce82ff;    /* violet : premium ≈ */
+
+  /* --- Neutres : gris, jamais de noir --- */
+  --du-eel: #4b4b4b;       /* texte principal */
+  --du-wolf: #777777;      /* secondaire : 4,48:1 sur blanc, réservé aux textes ≥ 19 px gras */
+  --du-hare: #afafaf;      /* désactivé */
+  --du-swan: #e5e5e5;      /* contours, tranche des neutres */
+  --du-polar: #f7f7f7;     /* fonds discrets, survol */
+  --du-snow: #ffffff;      /* fond, cartes */
+
+  /* --- Sélection et bandeaux ≈ --- */
+  --du-select-border: #84d8ff;
+  --du-select-bg: #ddf4ff;
+  --du-select-text: #116ba0;   /* ajout : bleu assombri pour 4,5:1 sur #DDF4FF */
+  --du-success-bg: #d7ffb8;
+  --du-success-ink: #58a700;   /* icônes du bandeau de réussite */
+  --du-success-text: #3e7600;  /* ajout : texte lisible sur #D7FFB8 */
+  --du-success-border: #a5ed6e;
+  --du-error-bg: #ffdfe0;
+  --du-error-ink: #ea2b2b;     /* icônes du bandeau d'erreur */
+  --du-error-text: #be1b1b;    /* ajout : texte lisible sur #FFDFE0 */
+  --du-error-border: #ffb2b2;
+
+  /* --- Typographie (Feather Bold / DIN Next Rounded payantes → Nunito) --- */
+  --du-font: "Nunito", "DIN Next Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --du-h1: clamp(30px, 5vw, 48px);
+  --du-h2: clamp(22px, 3vw, 30px);
+  --du-body: 17px;
+  --du-small: 15px;
+  --du-w-text: 600;
+  --du-w-bold: 800;
+  --du-w-black: 900;
+  --du-caps: 0.06em;       /* espacement des capitales des boutons */
+
+  /* --- Formes : coins ronds et tranches --- */
+  --du-radius-sm: 12px;
+  --du-radius: 16px;
+  --du-radius-pill: 999px;
+  --du-line: 2px;          /* contour des neutres */
+  --du-edge: 5px;          /* tranche des boutons de couleur */
+  --du-edge-card: 2px;     /* tranche des cartes, sous le contour : 2 + 2 = 4 px en bas */
+  --du-shade: 20%;         /* part de noir dans la tranche */
+
+  /* --- Mouvement --- */
+  --du-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --du-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --du-dur-press: 0.07s;
+  --du-dur-ui: 0.2s;
+  --du-dur-reward: 0.5s;
+}
+
+/* --- Base (à poser sur <body>) --- */
+.du {
+  margin: 0;
+  background: var(--du-snow);
+  color: var(--du-eel);
+  font-family: var(--du-font);
+  font-size: var(--du-body);
+  font-weight: var(--du-w-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.du h1, .du h2, .du h3 {
+  margin: 0;
+  font-weight: var(--du-w-black);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+:where(.du) a { color: var(--du-humpback); }  /* :where = sans poids, les composants gardent leur couleur */
+.du :focus-visible { outline: 3px solid var(--du-humpback); outline-offset: 3px; }
+
+/* --- Bouton à tranche : une seule valeur à choisir (--c) --- */
+.du-btn {
+  --c: var(--du-feather);
+  --s: color-mix(in oklch, var(--c), black var(--du-shade));
+  --ink: var(--du-snow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--du-radius);
+  background: var(--c);
+  color: var(--ink);
+  font-family: var(--du-font);
+  font-size: var(--du-small);
+  font-weight: var(--du-w-bold);
+  line-height: 1;
+  letter-spacing: var(--du-caps);
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 var(--du-edge) 0 var(--s);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--du-dur-press) linear,
+    box-shadow var(--du-dur-press) linear,
+    filter var(--du-dur-ui) ease;
+}
+.du-btn:hover { filter: brightness(1.06); }
+.du-btn:active { transform: translateY(var(--du-edge)); box-shadow: 0 0 0 var(--s); }
+.du-btn--block { width: 100%; }
+
+/* Fantôme : neutre blanc, contour gris et tranche grise de 4 px.
+   Le site met le libellé en #AFAFAF ≈ ; wolf ici, plus lisible. */
+.du-btn--ghost {
+  --c: var(--du-snow);
+  --s: var(--du-swan);
+  --ink: var(--du-wolf);
+  box-shadow: inset 0 0 0 var(--du-line) var(--du-swan), 0 4px 0 var(--du-swan);
+}
+.du-btn--ghost:hover { background: var(--du-polar); filter: none; }
+.du-btn--ghost:active {
+  transform: translateY(4px);
+  box-shadow: inset 0 0 0 var(--du-line) var(--du-swan), 0 0 0 var(--du-swan);
+}
+
+/* Désactivé : gris plat, sans tranche */
+.du-btn:disabled,
+.du-btn[aria-disabled="true"] {
+  --c: var(--du-swan);
+  --ink: var(--du-hare);
+  box-shadow: none;
+  transform: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* --- Carte-réponse : contour gris 2 px, bas de 4 px --- */
+.du-choice {
+  --edge: var(--du-swan);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 58px;
+  padding: 12px 16px;
+  border: var(--du-line) solid var(--edge);
+  border-radius: var(--du-radius-sm);
+  background: var(--du-snow);
+  box-shadow: 0 var(--du-edge-card) 0 var(--edge);
+  color: var(--du-eel);
+  font-size: var(--du-body);
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--du-dur-press) linear,
+    box-shadow var(--du-dur-press) linear,
+    background-color var(--du-dur-ui) ease,
+    border-color var(--du-dur-ui) ease;
+}
+.du-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.du-choice:not(:has(:checked, :disabled)):hover { background: var(--du-polar); }
+.du-choice:active { transform: translateY(var(--du-edge-card)); box-shadow: 0 0 0 var(--edge); }
+.du-choice:has(input:focus-visible) { outline: 3px solid var(--du-humpback); outline-offset: 3px; }
+.du-choice:has(:checked),
+.du-choice[aria-pressed="true"] {
+  --edge: var(--du-select-border);
+  background: var(--du-select-bg);
+  color: var(--du-select-text);
+}
+.du-choice.is-correct {
+  --edge: var(--du-success-border);
+  background: var(--du-success-bg);
+  color: var(--du-success-text);
+}
+.du-choice.is-wrong {
+  --edge: var(--du-error-border);
+  background: var(--du-error-bg);
+  color: var(--du-error-text);
+}
+.du-choice:has(:disabled) { cursor: default; }
+.du-choice:has(:disabled):active { transform: none; box-shadow: 0 var(--du-edge-card) 0 var(--edge); }
+.du-choice__key {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: var(--du-line) solid var(--edge);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: var(--du-w-bold);
+}
+
+/* --- Barre de progression pleine, avec reflet clair --- */
+.du-progress {
+  --p: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  border-radius: var(--du-radius-pill);
+  background: var(--du-swan);
+  overflow: hidden;
+}
+.du-progress__bar {
+  position: relative;
+  display: block;
+  width: var(--p);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--du-feather);
+  transition: width var(--du-dur-reward) var(--du-ease-bounce);
+}
+.du-progress__bar::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Bulle de dialogue --- */
+.du-bubble {
+  position: relative;
+  margin: 0;
+  padding: 12px 18px;
+  border: var(--du-line) solid var(--du-swan);
+  border-radius: var(--du-radius);
+  background: var(--du-snow);
+  font-weight: 700;
+}
+.du-bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--du-snow);
+  border-left: var(--du-line) solid var(--du-swan);
+  border-bottom: var(--du-line) solid var(--du-swan);
+  transform: rotate(45deg);
+}
+
+/* --- Bandeau de résultat (pied de l'écran de leçon) --- */
+.du-banner {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px clamp(16px, 4vw, 40px);
+  border-top: var(--du-line) solid var(--du-swan);
+  background: var(--du-snow);
+}
+.du-banner--success { background: var(--du-success-bg); border-top-color: transparent; color: var(--du-success-text); }
+.du-banner--error { background: var(--du-error-bg); border-top-color: transparent; color: var(--du-error-text); }
+.du-banner__msg { display: flex; align-items: center; gap: 16px; flex: 1 1 260px; min-width: 0; }
+.du-banner__msg:empty { position: absolute; }  /* vide : hors du flux, mais toujours lu */
+.du-banner__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--du-snow);
+  animation: du-pop var(--du-dur-reward) var(--du-ease-bounce) both;
+}
+.du-banner--success .du-banner__icon { color: var(--du-success-ink); }
+.du-banner--error .du-banner__icon { color: var(--du-error-ink); }
+.du-banner__body { animation: du-rise 0.3s var(--du-ease-out) both; }
+.du-banner__title { margin: 0; font-size: 24px; font-weight: var(--du-w-black); line-height: 1.2; }
+.du-banner__text { margin: 4px 0 0; font-size: var(--du-body); font-weight: 700; }
+
+/* --- Pastille de palette (face + tranche) --- */
+.du-swatch {
+  --c: var(--du-feather);
+  --s: color-mix(in oklch, var(--c), black var(--du-shade));
+  display: block;
+  height: 56px;
+  border-radius: var(--du-radius-sm);
+  background: var(--c);
+  box-shadow: 0 var(--du-edge) 0 var(--s);
+  transition: transform var(--du-dur-press) linear, box-shadow var(--du-dur-press) linear;
+}
+.du-swatch:active { transform: translateY(var(--du-edge)); box-shadow: 0 0 0 var(--s); }
+.du-swatch--neutral {
+  --c: var(--du-snow);
+  --s: var(--du-swan);
+  border: var(--du-line) solid var(--du-swan);
+  box-shadow: 0 var(--du-edge-card) 0 var(--s);
+}
+.du-swatch--neutral:active { transform: translateY(var(--du-edge-card)); }
+
+/* --- Keyframes --- */
+@keyframes du-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes du-rise {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes du-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes du-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes du-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(2px) scale(1.08, 0.9); }
+  55% { transform: translateY(-16px) scale(0.95, 1.06); }
+  80% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.du-shake { animation: du-shake 0.4s var(--du-ease-out); }
+.du-rise { animation: du-rise 0.3s var(--du-ease-out) both; }
+
+/* --- Mouvement réduit --- */
+@media (prefers-reduced-motion: reduce) {
+  .du *, .du *::before, .du *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

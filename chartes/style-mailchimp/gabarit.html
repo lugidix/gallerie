@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Mailchimp</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Mise en page seulement : les couleurs et composants viennent de tokens.css */
+    .wrap { max-width: var(--mc-page-width); margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+    header.top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 16px; }
+    .brand { color: var(--mc-ink); font: 400 28px/1 var(--mc-font-display); text-decoration: none; }
+    header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px clamp(14px, 2.4vw, 28px); }
+
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+    .hero-text { display: grid; gap: 28px; justify-items: start; }
+    .hero-text p { font-size: clamp(18px, 1.6vw, 21px); }
+    .hero figure { margin: 0; display: grid; gap: 12px; justify-items: end; }
+    .hero svg { display: block; width: 100%; max-width: 520px; height: auto; justify-self: center; }
+
+    /* Réglages propres à l'illustration : points d'attache des ailes */
+    .wing-l { transform-origin: 100% 50%; --mc-flap: 16deg; }
+    .wing-r { transform-origin: 0% 50%; --mc-flap: -16deg; }
+    .finger-ink { fill: none; stroke: var(--mc-ink); stroke-width: 14; stroke-linecap: round; }
+    .finger-fill { fill: none; stroke: var(--mc-white); stroke-width: 8; stroke-linecap: round; }
+
+    .section-head { display: grid; gap: 16px; margin-bottom: clamp(40px, 6vw, 64px); }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: clamp(32px, 4vw, 56px); }
+
+    .testimony .wrap { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .testimony svg { display: block; width: 100%; max-width: 220px; height: auto; }
+
+    .closing .wrap { display: grid; gap: 24px; justify-items: center; text-align: center; }
+    .closing p { margin-inline: auto; }
+
+    footer.mc-section { padding-block: 40px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: var(--mc-small-size); }
+
+    @media (max-width: 860px) {
+      .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+      .testimony .wrap { grid-template-columns: minmax(0, 1fr); }
+      .testimony svg { max-width: 160px; }
+    }
+  </style>
+</head>
+<body class="mc">
+
+  <header class="top mc-section--white">
+    <div class="wrap">
+      <a class="brand" href="#">VotreProduit</a>
+      <nav aria-label="Navigation principale">
+        <a class="mc-nav-link" href="#outils">Outils</a>
+        <a class="mc-nav-link" href="#avis">Avis</a>
+        <a class="mc-btn mc-btn--outline mc-btn--small" href="#fin">Connexion</a>
+        <a class="mc-btn mc-btn--small" href="#fin">S'inscrire</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Héros : le jaune couvre toute la largeur -->
+    <section class="hero mc-section mc-section--yellow">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="mc-kicker">Nouveau · courriels et pages</p>
+          <h1>Des nouvelles qu'on a envie d'ouvrir.</h1>
+          <p>VotreProduit vous aide à écrire à vos clients sans avoir l'air d'un robot. Une seule couleur forte, un noir chaud, et un peu d'humour dans les dessins.</p>
+          <a class="mc-btn" href="#fin">Essayer gratuitement</a>
+        </div>
+
+        <figure id="scene-hero">
+          <svg viewBox="0 0 440 380" role="img" aria-labelledby="hero-illus-titre">
+            <title id="hero-illus-titre">Une enveloppe souriante munie d'ailes s'envole, pendant qu'une main lui fait coucou.</title>
+            <!-- traînées de vitesse -->
+            <path class="mc-draw" d="M22 232 C 44 226, 64 216, 80 202"/>
+            <path class="mc-draw" d="M30 262 C 60 254, 86 240, 108 220"/>
+            <path class="mc-draw" d="M48 292 C 80 284, 104 270, 122 254"/>
+
+            <!-- l'enveloppe qui flotte -->
+            <g class="mc-anim-float">
+              <path class="mc-draw mc-fill-white mc-anim-flap wing-l" d="M132 144 C 100 104, 60 94, 38 108 C 58 116, 68 126, 74 132 C 54 132, 44 142, 42 154 C 70 148, 100 154, 132 166 Z"/>
+              <path class="mc-draw mc-fill-white mc-anim-flap wing-r" d="M288 144 C 320 104, 360 94, 382 108 C 362 116, 352 126, 346 132 C 366 132, 376 142, 378 154 C 350 148, 320 154, 288 166 Z"/>
+              <rect class="mc-draw mc-fill-white" x="130" y="116" width="160" height="110" rx="8"/>
+              <path class="mc-draw" d="M134 122 L210 178 L286 122"/>
+              <circle class="mc-fill-yellow" cx="176" cy="210" r="6"/>
+              <circle class="mc-fill-yellow" cx="244" cy="210" r="6"/>
+              <path class="mc-draw" d="M184 196 q6 -7 12 0 M224 196 q6 -7 12 0"/>
+              <path class="mc-draw" d="M198 208 q12 10 24 0"/>
+            </g>
+
+            <!-- la main qui fait coucou -->
+            <g class="mc-anim-wave">
+              <rect class="mc-draw mc-fill-white" x="320" y="318" width="52" height="56" rx="6"/>
+              <path class="mc-draw" d="M320 336 H372"/>
+              <path class="finger-ink" d="M332 284 V 240 M344 280 V 230 M356 280 V 234 M367 286 V 248 M326 306 C 312 302, 304 292, 306 282"/>
+              <path class="finger-fill" d="M332 284 V 240 M344 280 V 230 M356 280 V 234 M367 286 V 248 M326 306 C 312 302, 304 292, 306 282"/>
+              <path class="mc-draw mc-fill-white" d="M324 322 C 320 300, 322 284, 328 276 L 372 278 C 378 290, 378 306, 370 322 Z"/>
+            </g>
+            <path class="mc-draw" d="M404 222 q 9 9 5 22 M418 208 q 13 14 7 34"/>
+          </svg>
+          <button class="mc-btn mc-btn--outline mc-btn--small" type="button" id="pause" aria-pressed="false" hidden>Mettre l'animation en pause</button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Blanc : trois colonnes, icônes au trait, liens bleu canard -->
+    <section class="mc-section mc-section--white" id="outils">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Tout ce qu'il faut, rien de trop.</h2>
+          <p class="mc-text-2">Sur blanc, le jaune ne remplit plus que de petites formes. Les liens passent en bleu canard, la seule autre couleur du système.</p>
+        </div>
+        <div class="features">
+          <article class="mc-feature">
+            <svg class="mc-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+              <path class="mc-draw mc-fill-yellow" d="M16 52 L46 22 L54 30 L24 60 Z"/>
+              <path class="mc-draw" d="M16 52 L12 64 L24 60 M41 27 L49 35"/>
+            </svg>
+            <h3>Écrire</h3>
+            <p class="mc-text-2">Des modèles simples et un ton qui vous ressemble, sans jargon ni majuscules partout.</p>
+            <a class="mc-link" href="#avis">Voir les modèles</a>
+          </article>
+          <article class="mc-feature">
+            <svg class="mc-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+              <path class="mc-draw mc-fill-yellow" d="M8 34 L64 12 L48 62 L34 42 Z"/>
+              <path class="mc-draw" d="M34 42 L64 12 M8 58 h8 M22 58 h6"/>
+            </svg>
+            <h3>Envoyer</h3>
+            <p class="mc-text-2">Au bon moment, aux bonnes personnes. Le calendrier se remplit tout seul, vous gardez la main.</p>
+            <a class="mc-link" href="#avis">Planifier un envoi</a>
+          </article>
+          <article class="mc-feature">
+            <svg class="mc-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+              <rect class="mc-draw mc-fill-yellow" x="12" y="40" width="12" height="20"/>
+              <rect class="mc-draw mc-fill-yellow" x="30" y="28" width="12" height="32"/>
+              <rect class="mc-draw mc-fill-yellow" x="48" y="14" width="12" height="46"/>
+              <path class="mc-draw" d="M6 62 H66"/>
+            </svg>
+            <h3>Mesurer</h3>
+            <p class="mc-text-2">Trois chiffres clairs plutôt que trente graphiques : qui a ouvert, qui a cliqué, qui est revenu.</p>
+            <a class="mc-link" href="#avis">Lire les résultats</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Crème : témoignage fictif -->
+    <section class="testimony mc-section mc-section--cream" id="avis">
+      <div class="wrap">
+        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <circle class="mc-fill-yellow" cx="100" cy="100" r="88"/>
+          <path class="mc-draw mc-fill-white" d="M60 172 C 64 146, 136 146, 140 172 Z"/>
+          <rect class="mc-fill-white" x="90" y="124" width="20" height="32"/>
+          <path class="mc-draw" d="M90 126 V 153 M110 126 V 153"/>
+          <ellipse class="mc-draw mc-fill-white" cx="100" cy="92" rx="34" ry="40"/>
+          <path class="mc-draw" d="M66 84 C 62 50, 92 40, 104 52 C 116 40, 142 54, 134 84"/>
+          <path class="mc-draw" d="M86 94 v5 M114 94 v5 M90 112 q10 8 20 0"/>
+        </svg>
+        <figure class="mc-quote">
+          <blockquote>
+            <p>« On a enfin des courriels qui ressemblent à notre boutique. »</p>
+          </blockquote>
+          <figcaption>Inès Morel, fleuriste — témoignage fictif</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Jaune : appel final -->
+    <section class="closing mc-section mc-section--yellow" id="fin">
+      <div class="wrap">
+        <h2>On s'y met&nbsp;?</h2>
+        <p>Créez votre premier envoi en dix minutes. Le jaune reste une surface : jamais une couleur de texte.</p>
+        <a class="mc-btn" href="#">Créer un compte</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mc-section mc-section--ink">
+    <div class="wrap">
+      <span>© 2026 VotreProduit</span>
+      <span>Construit avec le skill style-mailchimp</span>
+    </div>
+  </footer>
+
+  <script>
+    /* Interaction unique : mettre en pause l'animation de l'illustration (elle tourne en boucle). */
+    (function () {
+      'use strict';
+      var scene = document.getElementById('scene-hero');
+      var bouton = document.getElementById('pause');
+      if (!scene || !bouton) { return; }
+      bouton.hidden = false;
+      bouton.addEventListener('click', function () {
+        var enPause = scene.classList.toggle('mc-paused');
+        bouton.setAttribute('aria-pressed', enPause ? 'true' : 'false');
+      });
+    })();
+  </script>
+</body>
+</html>

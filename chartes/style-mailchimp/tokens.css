@@ -1,0 +1,163 @@
+/* ============================================================
+   STYLE MAILCHIMP — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Identité de 2018 : un jaune, un noir brun, du blanc et du crème.
+   Polices payantes remplacées : Means → DM Serif Display, Graphik → Work Sans.
+   ============================================================ */
+
+:root {
+  /* --- Couleurs --- */
+  --mc-yellow: #ffe01b;        /* jaune signature : grandes sections, jamais du texte */
+  --mc-ink: #241c15;           /* noir brun : texte, trait, boutons (≈ 13:1 sur le jaune) */
+  --mc-ink-2: #5a5148;         /* ≈ texte secondaire (≥ 5,8:1 sur jaune, blanc et crème) */
+  --mc-white: #ffffff;
+  --mc-cream: #efeeea;         /* ≈ fond crème */
+  --mc-teal: #007c89;          /* ≈ liens, sur blanc seulement (4,9:1) */
+  --mc-teal-dark: #005f69;     /* ≈ lien au survol */
+  --mc-on-ink: #efeeea;        /* texte sur fond noir brun */
+
+  /* --- Typographie --- */
+  --mc-font-display: "DM Serif Display", Georgia, "Times New Roman", serif;  /* remplace Means */
+  --mc-font-text: "Work Sans", "Helvetica Neue", Arial, sans-serif;          /* remplace Graphik */
+  --mc-h1-size: clamp(48px, 8vw, 112px);
+  --mc-h2-size: clamp(36px, 5.4vw, 72px);
+  --mc-h3-size: 28px;
+  --mc-body-size: 18px;
+  --mc-small-size: 15px;
+  --mc-line-height: 1.55;
+
+  /* --- Formes --- */
+  --mc-radius-pill: 999px;     /* boutons */
+  --mc-radius: 4px;            /* ≈ cartes, presque carrées */
+  --mc-shadow: none;           /* pas d'ombre : l'aplat suffit */
+  --mc-stroke: 3px;            /* trait des illustrations */
+  --mc-page-width: 1240px;     /* ≈ */
+
+  /* --- Mouvement --- */
+  --mc-ease: cubic-bezier(0.4, 0, 0.2, 1);       /* ≈ */
+  --mc-ease-wobble: cubic-bezier(0.45, 0, 0.55, 1);
+  --mc-dur: 0.2s;
+}
+
+/* --- Base : à poser sur <body class="mc"> --- */
+.mc {
+  margin: 0;
+  background: var(--mc-white);
+  color: var(--mc-ink);
+  font-family: var(--mc-font-text);
+  font-size: var(--mc-body-size);
+  line-height: var(--mc-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+.mc h1, .mc h2, .mc h3 {
+  margin: 0;
+  font-family: var(--mc-font-display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.mc h1 { font-size: var(--mc-h1-size); }
+.mc h2 { font-size: var(--mc-h2-size); }
+.mc h3 { font-size: var(--mc-h3-size); line-height: 1.1; }
+.mc p { margin: 0; max-width: 58ch; }
+.mc .mc-text-2 { color: var(--mc-ink-2); }
+.mc .mc-kicker { font: 600 14px/1.4 var(--mc-font-text); letter-spacing: 0.08em; text-transform: uppercase; }
+.mc [hidden] { display: none !important; }
+.mc ::selection { background: var(--mc-ink); color: var(--mc-yellow); }
+
+/* --- Sections pleine largeur : l'alternance fait le rythme --- */
+.mc-section { padding-block: clamp(64px, 10vw, 128px); }
+.mc-section--yellow { background: var(--mc-yellow); color: var(--mc-ink); }
+.mc-section--white { background: var(--mc-white); color: var(--mc-ink); }
+.mc-section--cream { background: var(--mc-cream); color: var(--mc-ink); }
+.mc-section--ink { background: var(--mc-ink); color: var(--mc-on-ink); }
+
+/* --- Boutons pilule : noir brun, jaune au survol --- */
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 28px;
+  border: 2px solid var(--mc-ink);
+  border-radius: var(--mc-radius-pill);
+  background: var(--mc-ink);
+  color: var(--mc-white);
+  font: 600 16px/1.2 var(--mc-font-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--mc-dur) var(--mc-ease),
+              color var(--mc-dur) var(--mc-ease),
+              transform var(--mc-dur) var(--mc-ease);
+}
+.mc-btn:hover { background: var(--mc-yellow); color: var(--mc-ink); }
+.mc-btn:active { transform: translateY(1px); }
+.mc-btn--outline { background: transparent; color: var(--mc-ink); }
+.mc-btn--outline:hover { background: var(--mc-ink); color: var(--mc-white); }
+.mc-btn--small { min-height: 40px; padding: 6px 18px; font-size: 15px; }
+/* Sur fond noir brun : bouton jaune, qui s'inverse au survol */
+.mc-section--ink .mc-btn { border-color: var(--mc-yellow); background: var(--mc-yellow); color: var(--mc-ink); }
+.mc-section--ink .mc-btn:hover { background: var(--mc-ink); color: var(--mc-white); }
+
+/* --- Liens : bleu canard sur blanc, noir brun ailleurs --- */
+.mc-link {
+  color: var(--mc-teal);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--mc-dur) var(--mc-ease);
+}
+.mc-link:hover { color: var(--mc-teal-dark); text-decoration-thickness: 2px; }
+.mc-section--yellow .mc-link,
+.mc-section--cream .mc-link { color: var(--mc-ink); }
+.mc-section--ink .mc-link { color: var(--mc-on-ink); }
+.mc-nav-link { color: var(--mc-ink); font-weight: 500; text-decoration: none; }
+.mc-nav-link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+/* --- Dessin au trait (SVG) --- */
+.mc-draw { fill: none; stroke: var(--mc-ink); stroke-width: var(--mc-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.mc-fill-yellow { fill: var(--mc-yellow); }
+.mc-fill-white { fill: var(--mc-white); }
+.mc-fill-cream { fill: var(--mc-cream); }
+.mc-fill-ink { fill: var(--mc-ink); stroke: none; }
+.mc-icon { display: block; width: 72px; height: 72px; overflow: visible; }
+
+/* --- Colonnes et citation --- */
+.mc-feature { display: grid; align-content: start; gap: 14px; }
+.mc-quote { margin: 0; display: grid; gap: 20px; }
+.mc-quote blockquote { margin: 0; }
+.mc-quote blockquote p { max-width: 22ch; font: 400 clamp(30px, 4.4vw, 54px)/1.08 var(--mc-font-display); }
+.mc-quote figcaption { font-size: var(--mc-small-size); color: var(--mc-ink-2); }
+
+/* --- Mouvement : de l'humour, mais court et doux ---
+   Les éléments SVG animés doivent avoir transform-box: fill-box. */
+@keyframes mc-float {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-12px) rotate(-3deg); }
+}
+@keyframes mc-flap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(var(--mc-flap, 16deg)); }
+}
+@keyframes mc-wave {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(12deg); }
+}
+.mc-anim-float { transform-box: fill-box; transform-origin: center; transform: rotate(-6deg); animation: mc-float 3.2s var(--mc-ease-wobble) infinite; }
+.mc-anim-flap { transform-box: fill-box; animation: mc-flap 0.9s var(--mc-ease-wobble) infinite; }
+.mc-anim-wave { transform-box: fill-box; transform-origin: 50% 100%; animation: mc-wave 1.4s var(--mc-ease-wobble) infinite; }
+.mc-paused * { animation-play-state: paused !important; }
+
+/* --- Focus clavier --- */
+.mc :focus-visible { outline: 3px solid var(--mc-ink); outline-offset: 3px; }
+.mc-section--ink :focus-visible { outline-color: var(--mc-yellow); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mc *, .mc *::before, .mc *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  MAQUETTE 02 — "NOVA" plateforme d'automatisation (SaaS)
+  Langage : style-vercel (noir #0A0A0A, cartes bordées, pilules,
+  dégradé de titre). Planche multi-écrans 1:1, HTML/CSS pur, zéro JS.
+  Images de démo neutres (picsum). Prête pour html.to.design.
+  ============================================================ -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAQUETTE 02 — Nova · SaaS automatisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ================= CANVAS DE PLANCHE ================= */
+  :root {
+    --board-bg: #e9e9e7;
+    --frame-label: #4a72f5;
+    --annot: #8a8a86;
+    /* ---- charte (mesurée style-vercel) ---- */
+    --bg: #0a0a0a;
+    --panel: #111111;
+    --border: #262626;
+    --txt: #ededed;
+    --muted: #8f8f8f;
+    --blue: #0070f3;
+    --cyan: #00dfd8;
+    --grad: linear-gradient(90deg, #0070f3, #00dfd8);
+    --sans: "Inter", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: var(--board-bg); font-family: var(--sans); }
+
+  .board-head { padding: 3.5rem 4rem 2rem; }
+  .board-head h1 { font-family: var(--mono); font-weight: 500; font-size: 15px;
+    letter-spacing: .18em; text-transform: uppercase; }
+  .board-head p { font-family: var(--mono); font-size: 12px; color: var(--annot);
+    margin-top: .6rem; line-height: 1.8; }
+  .frame-wrap { padding: 0 4rem 5rem; }
+  .frame-label { font-family: var(--mono); font-size: 12px; color: var(--frame-label);
+    margin-bottom: .7rem; display: flex; gap: 1rem; align-items: baseline; }
+  .frame-label b { font-weight: 500; }
+  .frame-label .dim { color: var(--annot); }
+  .frame { background: var(--bg); box-shadow: 0 2px 24px rgba(0,0,0,.18); }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .row { display: flex; gap: 3rem; align-items: flex-start; }
+
+  .note { font-family: var(--mono); font-size: 10.5px; color: var(--annot); line-height: 1.7; }
+  .annot-col { width: 250px; flex: none; position: sticky; top: 2rem; padding-top: 2.4rem; }
+  .annot-col h3 { font-family: var(--mono); font-weight: 500; font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase; color: #111;
+    margin: 1.6rem 0 .7rem; }
+  .swatches { display: grid; gap: 6px; }
+  .sw { display: flex; align-items: center; gap: 8px; font-family: var(--mono);
+    font-size: 10.5px; color: var(--annot); }
+  .sw i { width: 22px; height: 22px; border: 1px solid #c9c9c5; flex: none; }
+  .type-sample { line-height: 1.35; border-bottom: 1px dashed #c9c9c5; padding: .45rem 0; color: #111; }
+  .type-sample small { display: block; font-family: var(--mono); font-size: 10px; color: var(--annot); margin-top: 2px; }
+  .grid-demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+  .grid-demo i { height: 34px; background: rgba(74, 114, 245, .16); border: 1px solid rgba(74, 114, 245, .35); }
+  .grid-demo i:nth-child(2n) { background: rgba(74, 114, 245, .07); }
+
+  /* ================= LA MAQUETTE (sombre) ================= */
+  .frame-inner { font-family: var(--sans); color: var(--txt); }
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
+    text-transform: uppercase; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 3.2rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(10, 10, 10, .8); }
+  .nav .logo { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+  .nav .logo i { color: var(--blue); font-style: normal; }
+  .nav ul { display: flex; gap: 1.8rem; list-style: none; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; }
+  .nav a:hover { color: var(--txt); }
+  .btn { display: inline-block; border-radius: 999px; padding: .6rem 1.3rem;
+    font-size: 13.5px; font-weight: 500; text-decoration: none; }
+  .btn-w { background: #fff; color: #000; }
+  .btn-g { color: var(--txt); border: 1px solid var(--border); }
+  .nav .c { display: flex; gap: .8rem; align-items: center; }
+  .nav .c .btn-g { padding: .55rem 1.1rem; }
+
+  .hero { text-align: center; padding: 7rem 3.2rem 5.5rem;
+    background: radial-gradient(60% 50% at 50% 0%, rgba(0, 112, 243, .12), transparent 70%); }
+  .badge { display: inline-flex; gap: .6rem; align-items: center; border: 1px solid var(--border);
+    border-radius: 999px; padding: .35rem 1rem .35rem .5rem; font-size: 12.5px;
+    color: var(--muted); margin-bottom: 2rem; }
+  .badge b { background: var(--panel); border: 1px solid var(--border); border-radius: 999px;
+    padding: .15rem .7rem; font-weight: 500; color: var(--txt); font-size: 11.5px; }
+  .hero h1 { font-size: 74px; font-weight: 700; letter-spacing: -.045em; line-height: 1.02; }
+  .hero h1 span { background: var(--grad); -webkit-background-clip: text;
+    background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: 18px; max-width: 40rem; margin: 1.6rem auto 2.4rem;
+    line-height: 1.6; }
+  .hero .c { display: flex; gap: .9rem; justify-content: center; }
+  .hero .c .btn { padding: .75rem 1.6rem; }
+  .logos { display: flex; gap: 2.6rem; justify-content: center; margin-top: 4.2rem;
+    color: #555; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+
+  .band { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--border); }
+  .band > div { padding: 2.2rem 3.2rem; text-align: center; }
+  .band > div + div { border-left: 1px solid var(--border); }
+  .band b { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .band span { display: block; color: var(--muted); font-size: 13px; margin-top: .3rem; }
+
+  .section { padding: 5.5rem 3.2rem; }
+  .sec-head { text-align: center; margin-bottom: 3rem; }
+  .sec-head .mono { color: var(--blue); }
+  .sec-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -.03em; margin-top: .9rem; }
+  .sec-head p { color: var(--muted); margin-top: .8rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 1.6rem;
+    background: linear-gradient(180deg, #0d0d0d, var(--bg)); }
+  .card .ic { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px;
+    display: grid; place-items: center; font-size: 15px; margin-bottom: 1.1rem; }
+  .card h3 { font-size: 15.5px; font-weight: 600; margin-bottom: .45rem; }
+  .card p { color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+
+  .shot { margin: 0 3.2rem; border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; }
+  .shot .bar { display: flex; gap: .4rem; padding: .7rem .9rem; border-bottom: 1px solid var(--border); }
+  .shot .bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+  .shot .body { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .shot img { height: 300px; }
+  .shot-cap { text-align: center; color: var(--muted); font-size: 13px;
+    margin: 1.1rem 0 0; }
+
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .price-card { border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem;
+    display: flex; flex-direction: column; gap: 1rem; }
+  .price-card.hot { border-color: #fff; }
+  .price-card .tag { align-self: flex-start; border: 1px solid var(--border); border-radius: 999px;
+    padding: .2rem .8rem; font-size: 11px; color: var(--muted); }
+  .price-card.hot .tag { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+  .price-card h3 { font-size: 15px; color: var(--muted); font-weight: 500; }
+  .price-card .prix { font-size: 38px; font-weight: 700; letter-spacing: -.03em; }
+  .price-card .prix small { font-size: 14px; color: var(--muted); font-weight: 400; }
+  .price-card ul { list-style: none; display: grid; gap: .5rem; flex: 1; }
+  .price-card li { color: var(--muted); font-size: 13.5px; }
+  .price-card li::before { content: "✓"; color: var(--cyan); margin-right: .6rem; }
+  .price-card .btn { text-align: center; }
+  .price-card.hot .btn { background: #fff; color: #000; border: none; }
+
+  .faq { max-width: 46rem; margin: 0 auto; }
+  .faq > div { border-bottom: 1px solid var(--border); padding: 1.2rem .2rem;
+    display: flex; justify-content: space-between; align-items: center; }
+  .faq b { font-size: 14.5px; font-weight: 500; }
+  .faq span { color: var(--muted); }
+
+  .cta { text-align: center; padding: 6rem 3.2rem;
+    background: radial-gradient(50% 60% at 50% 100%, rgba(0, 223, 216, .08), transparent 70%); }
+  .cta h2 { font-size: 42px; font-weight: 700; letter-spacing: -.03em; }
+  .cta p { color: var(--muted); margin: 1rem 0 2rem; }
+  .cta .c { display: flex; gap: .9rem; justify-content: center; }
+
+  .foot { border-top: 1px solid var(--border); padding: 3.2rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.4rem; }
+  .foot h5 { font-family: var(--mono); font-weight: 500; font-size: 11px;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+  .foot li { list-style: none; font-size: 13.5px; color: var(--muted); margin-bottom: .5rem; }
+  .foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.3rem;
+    display: flex; justify-content: space-between; color: #555; font-size: 12px; }
+
+  /* ---- mobile ---- */
+  .frame.mobile { width: 390px; flex: none; }
+  .frame.mobile .nav { padding: 1rem 1.3rem; }
+  .frame.mobile .nav ul { display: none; }
+  .frame.mobile .hero { padding: 4rem 1.5rem 3.4rem; }
+  .frame.mobile .hero h1 { font-size: 44px; }
+  .frame.mobile .hero .c { flex-direction: column; align-items: stretch; }
+  .frame.mobile .logos { flex-wrap: wrap; gap: 1.2rem 1.8rem; }
+  .frame.mobile .band { grid-template-columns: 1fr; }
+  .frame.mobile .band > div + div { border-left: none; border-top: 1px solid var(--border); }
+  .frame.mobile .cards { grid-template-columns: 1fr; }
+  .frame.mobile .shot { margin: 0 1.5rem; }
+  .frame.mobile .shot .body { grid-template-columns: 1fr; }
+  .frame.mobile .pricing { grid-template-columns: 1fr; }
+  .frame.mobile .foot { grid-template-columns: 1fr 1fr; padding: 2.4rem 1.5rem; }
+</style>
+</head>
+<body>
+
+<div class="board-head">
+  <h1>Maquette 02 — Nova · plateforme d'automatisation (SaaS)</h1>
+  <p>Planche multi-écrans · échelle 1:1 · langage « dark dev-tool » (réf. bibliothèque : style-vercel)<br>
+     HTML/CSS statique, zéro JS · importée dans Figma via le MCP html.to.design</p>
+</div>
+
+<!-- ============ CADRE 01 · LANDING DESKTOP ============ -->
+<div class="frame-wrap row">
+  <div class="annot-col">
+    <h3>Écran 01 · Landing</h3>
+    <div class="note">Héros centré, halo radial bleu 12 %.<br>
+      Titre 74/-4.5 %, span en dégradé bleu→cyan.<br>
+      Bande métriques 3 colonnes, filets verticaux.<br>
+      Cartes features : bord #262626, dégradé 180° subtil.<br>
+      Boutons pilule : blanc plein / ghost bordé.</div>
+    <h3>Palette</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:#0a0a0a"></i> noir · fond</div>
+      <div class="sw"><i style="background:#262626"></i> bordure · 1 px</div>
+      <div class="sw"><i style="background:#ededed"></i> texte · titre</div>
+      <div class="sw"><i style="background:#8f8f8f"></i> muted · textes</div>
+      <div class="sw"><i style="background:linear-gradient(90deg,#0070f3,#00dfd8)"></i> dégradé · accent</div>
+    </div>
+    <h3>Typographie</h3>
+    <div class="type-sample" style="font-family:var(--sans);font-weight:700;font-size:30px">Aa — Inter 74
+      <small>sans · titres · 74/40 · 700 · tracking -4,5 %</small></div>
+    <div class="type-sample" style="font-family:var(--sans);font-size:14px">Aa — Inter 15.5
+      <small>sans · UI · 15.5/13.5 · 400-500</small></div>
+    <div class="type-sample" style="font-family:var(--mono);font-size:11px">AA — PLEX MONO 11
+      <small>mono · labels · +16 % tracking</small></div>
+    <h3>Grille</h3>
+    <div class="grid-demo">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="note" style="margin-top:.5rem">12 colonnes · paddings 51 px · gap 16 px</div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-inner">
+      <div class="nav">
+        <div class="logo">NOVA<i>°</i></div>
+        <ul><li><a>Produit</a></li><li><a>Solutions</a></li><li><a>Docs</a></li><li><a>Tarifs</a></li></ul>
+        <div class="c"><a class="btn btn-g">Se connecter</a><a class="btn btn-w">Commencer</a></div>
+      </div>
+      <div class="hero">
+        <div class="badge"><b>Nouveau</b> Nova 2.0 — les workflows en temps réel</div>
+        <h1>L'automatisation<br><span>sans compromis</span></h1>
+        <p>Connectez vos outils, décrivez le flux, Nova exécute. Des milliers de tâches
+           par seconde, une latence de 120 ms, zéro maintenance.</p>
+        <div class="c"><a class="btn btn-w">Commencer gratuitement</a><a class="btn btn-g">Voir la démo →</a></div>
+        <div class="logos"><span>LINEAR</span><span>VERCEL</span><span>NOTION</span><span>STRIPE</span><span>RAYCAST</span></div>
+      </div>
+      <div class="band">
+        <div><b>99,99 %</b><span>disponibilité mesurée</span></div>
+        <div><b>4,2 M</b><span>tâches exécutées / jour</span></div>
+        <div><b>120 ms</b><span>latence médiane</span></div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <div class="mono">Plateforme</div>
+          <h2>Tout ce qu'il faut, rien de plus</h2>
+          <p>Un moteur, une interface, une facture.</p>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="ic">⚡</div><h3>Déclencheurs</h3>
+            <p>Webhooks, horloges, files d'attente — chaque événement devient un départ de workflow.</p></div>
+          <div class="card"><div class="ic">◆</div><h3>Éditeur visuel</h3>
+            <p>Composez les flux en glissant les étapes. Le code reste lisible, toujours.</p></div>
+          <div class="card"><div class="ic">▣</div><h3>Observabilité</h3>
+            <p>Chaque exécution est traçable pas à pas : entrées, sorties, durées, rejeux.</p></div>
+          <div class="card"><div class="ic">⬡</div><h3>Connecteurs</h3>
+            <p>180 intégrations natives. La vôtre manquante ? Un webhook suffit.</p></div>
+          <div class="card"><div class="ic">⊘</div><h3>Garde-fous</h3>
+            <p>Environnements isolés, secrets chiffrés, permissions par projet.</p></div>
+          <div class="card"><div class="ic">↗</div><h3>API-first</h3>
+            <p>Tout ce que l'interface fait, l'API le fait — SDKs TS, Python, Go.</p></div>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="body">
+          <img src="https://picsum.photos/seed/nova-ui1/900/620" alt="">
+          <img src="https://picsum.photos/seed/nova-ui2/900/620" alt="">
+        </div>
+      </div>
+      <p class="shot-cap">Le tableau d'exécution en temps réel — chaque tâche, chaque latence, chaque rejeu.</p>
+      <div class="cta">
+        <h2>Prêt à automatiser ?</h2>
+        <p>Gratuit jusqu'à 10 000 exécutions par mois. Sans carte bancaire.</p>
+        <div class="c"><a class="btn btn-w">Créer un compte</a><a class="btn btn-g">Parler à l'équipe</a></div>
+      </div>
+      <div class="foot">
+        <div><div class="logo">NOVA<i style="color:var(--blue)">°</i></div>
+          <p style="color:var(--muted);font-size:12.5px;margin-top:.7rem;line-height:1.6">Le moteur d'automatisation<br>pour les équipes produit.</p></div>
+        <ul><h5>Produit</h5><li>Fonctionnalités</li><li>Tarifs</li><li>Changelog</li><li>Statut</li></ul>
+        <ul><h5>Ressources</h5><li>Documentation</li><li>Guides</li><li>API</li><li>Communauté</li></ul>
+        <ul><h5>Entreprise</h5><li>À propos</li><li>Blog</li><li>Recrutement</li><li>Contact</li></ul>
+        <div class="legal"><span>© Nova · MMXXVI</span><span>Confidentialité · Conditions</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CADRE 02 · TARIFS + CADRE 03 · MOBILE ============ -->
+<div class="frame-wrap row">
+  <div class="annot-col">
+    <h3>Écran 02 · Tarifs</h3>
+    <div class="note">3 cartes, la centrale bordée blanc<br>
+      + badge plein. Check cyan #00DFD8.<br>
+      FAQ en filets, chevrons muted.</div>
+    <h3>Écran 03 · Mobile 390</h3>
+    <div class="note">Titre 44, CTAs en pile pleine largeur.<br>
+      Métriques empilées, cartes en colonne.</div>
+  </div>
+
+  <div class="frame" style="flex:1; min-width:0">
+    <div class="frame-inner">
+      <div class="nav">
+        <div class="logo">NOVA<i>°</i></div>
+        <ul><li><a>Produit</a></li><li><a>Solutions</a></li><li><a>Docs</a></li></ul>
+        <div class="c"><a class="btn btn-g">Se connecter</a><a class="btn btn-w">Commencer</a></div>
+      </div>
+      <div class="section">
+        <div class="sec-head">
+          <div class="mono">Tarifs</div>
+          <h2>Un prix qui suit votre usage</h2>
+          <p>Changez ou annulez à tout moment.</p>
+        </div>
+        <div class="pricing">
+          <div class="price-card">
+            <div class="tag">Découverte</div>
+            <h3>Pour essayer</h3>
+            <div class="prix">0 €<small> /mois</small></div>
+            <ul><li>10 000 exécutions / mois</li><li>2 workflows actifs</li>
+                <li>Historique 7 jours</li><li>Communauté</li></ul>
+            <a class="btn btn-g">Commencer</a>
+          </div>
+          <div class="price-card hot">
+            <div class="tag">Populaire</div>
+            <h3>Pro</h3>
+            <div class="prix">29 €<small> /mois</small></div>
+            <ul><li>1 M d'exécutions / mois</li><li>Workflows illimités</li>
+                <li>Historique 90 jours</li><li>Environnements &amp; secrets</li>
+                <li>Support 24 h</li></ul>
+            <a class="btn">Choisir Pro</a>
+          </div>
+          <div class="price-card">
+            <div class="tag">Entreprise</div>
+            <h3>Sur mesure</h3>
+            <div class="prix">Sur devis</div>
+            <ul><li>SLA 99,99 % contractuel</li><li>SSO / SAML</li>
+                <li>Région dédiée</li><li>Ingénieur attitré</li></ul>
+            <a class="btn btn-g">Nous écrire</a>
+          </div>
+        </div>
+      </div>
+      <div class="section" style="padding-top:2rem">
+        <div class="sec-head"><div class="mono">Questions</div><h2>FAQ</h2></div>
+        <div class="faq">
+          <div><b>Que compte comme une exécution ?</b><span>→</span></div>
+          <div><b>Puis-je changer de plan en cours de mois ?</b><span>→</span></div>
+          <div><b>Mes données quittent-elles la région UE ?</b><span>→</span></div>
+          <div><b>Proposez-vous une remise annuelle ?</b><span>→</span></div>
+        </div>
+      </div>
+      <div class="cta">
+        <h2>Commencez en 3 minutes</h2>
+        <div class="c"><a class="btn btn-w">Créer un compte</a><a class="btn btn-g">Lire la doc</a></div>
+      </div>
+      <div class="foot">
+        <div><div class="logo">NOVA<i style="color:var(--blue)">°</i></div></div>
+        <ul><h5>Produit</h5><li>Fonctionnalités</li><li>Tarifs</li><li>Statut</li></ul>
+        <ul><h5>Ressources</h5><li>Documentation</li><li>API</li><li>Communauté</li></ul>
+        <ul><h5>Entreprise</h5><li>À propos</li><li>Blog</li><li>Contact</li></ul>
+        <div class="legal"><span>© Nova · MMXXVI</span><span>Confidentialité · Conditions</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame mobile">
+    <div class="frame-inner">
+      <div class="nav">
+        <div class="logo">NOVA<i>°</i></div>
+        <div class="c"><a class="btn btn-w" style="padding:.5rem 1.1rem;font-size:12.5px">Commencer</a></div>
+      </div>
+      <div class="hero">
+        <div class="badge"><b>Nouveau</b> Nova 2.0</div>
+        <h1>L'automatisation<br><span>sans compromis</span></h1>
+        <p>Connectez vos outils, décrivez le flux, Nova exécute.</p>
+        <div class="c"><a class="btn btn-w">Commencer gratuitement</a><a class="btn btn-g">Voir la démo →</a></div>
+        <div class="logos"><span>LINEAR</span><span>VERCEL</span><span>NOTION</span><span>STRIPE</span></div>
+      </div>
+      <div class="band">
+        <div><b>99,99 %</b><span>disponibilité</span></div>
+        <div><b>4,2 M</b><span>tâches / jour</span></div>
+        <div><b>120 ms</b><span>latence</span></div>
+      </div>
+      <div class="section">
+        <div class="sec-head"><div class="mono">Plateforme</div>
+          <h2 style="font-size:30px">Tout ce qu'il faut</h2></div>
+        <div class="cards">
+          <div class="card"><div class="ic">⚡</div><h3>Déclencheurs</h3>
+            <p>Chaque événement devient un départ de workflow.</p></div>
+          <div class="card"><div class="ic">◆</div><h3>Éditeur visuel</h3>
+            <p>Composez en glissant, le code reste lisible.</p></div>
+          <div class="card"><div class="ic">▣</div><h3>Observabilité</h3>
+            <p>Chaque exécution traçable pas à pas.</p></div>
+        </div>
+      </div>
+      <div class="cta">
+        <h2 style="font-size:30px">Prêt à<br>automatiser ?</h2>
+        <div class="c"><a class="btn btn-w" style="width:100%">Créer un compte</a></div>
+      </div>
+      <div class="foot">
+        <div><div class="logo">NOVA<i style="color:var(--blue)">°</i></div></div>
+        <ul><h5>Produit</h5><li>Tarifs</li><li>Docs</li><li>Contact</li></ul>
+        <div class="legal"><span>© MMXXVI</span><span>Confidentialité</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

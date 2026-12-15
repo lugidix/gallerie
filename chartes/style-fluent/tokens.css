@@ -1,0 +1,297 @@
+/* ============================================================
+   STYLE FLUENT — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Microsoft Fluent 2 / Windows 11 : deux matières laissent passer la
+   couleur du fond d'écran — Mica (ce qui dure), Acrylique (ce qui passe).
+   ============================================================ */
+
+/* --fl-wall est déclarée comme couleur : elle peut glisser d'une teinte à l'autre */
+@property --fl-wall {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3a7bd5;
+}
+
+:root {
+  /* --- Fond d'écran : la teinte qui traverse l'interface --- */
+  --fl-wall: #3a7bd5;
+
+  /* --- Marque : actions, sélection, focus --- */
+  --fl-brand: #0f6cbd;
+  --fl-brand-hover: #115ea3;
+  --fl-brand-pressed: #0f548c;
+  --fl-on-brand: #ffffff;
+
+  /* --- Neutres --- */
+  --fl-ink: #242424;
+  --fl-ink-2: #616161;
+  --fl-line: #d1d1d1;
+  --fl-line-hover: #c7c7c7;       /* ≈ */
+  --fl-line-subtle: #e0e0e0;      /* ≈ séparateurs */
+  --fl-bg-1: #ffffff;
+  --fl-bg-2: #fafafa;
+  --fl-bg-3: #f5f5f5;
+  --fl-bg-pressed: #e0e0e0;       /* ≈ */
+  --fl-subtle-hover: rgba(0, 0, 0, 0.04);    /* ≈ survol discret sur une matière */
+  --fl-subtle-selected: rgba(0, 0, 0, 0.06); /* ≈ élément sélectionné */
+  --fl-danger: #c42b1c;           /* ≈ survol du bouton Fermer de la fenêtre */
+
+  /* --- Mica : opaque, légèrement teintée par le fond d'écran --- */
+  --fl-mica-base: #f3f3f3;        /* ≈ base Mica claire */
+  --fl-mica-mix: 10%;             /* ≈ 8–12 % de la teinte du fond d'écran */
+  --fl-mica: color-mix(in srgb, var(--fl-wall) var(--fl-mica-mix), var(--fl-mica-base));
+  --fl-layer: rgba(255, 255, 255, 0.5);       /* ≈ calque de contenu posé sur la Mica */
+
+  /* --- Acrylique : flou + teinte + voile de luminosité + grain --- */
+  --fl-acrylic-blur: blur(30px) saturate(125%);
+  --fl-acrylic-tint: rgba(252, 252, 252, 0.72); /* teinte neutre : c'est elle qui garantit la lisibilité */
+  --fl-acrylic-lum: rgba(255, 255, 255, 0.2);   /* voile de luminosité */
+  --fl-acrylic-fallback: #f9f9f9;               /* ≈ aplat si le flou est indisponible ou désactivé */
+  /* Grain ≈ 2–4 % : bruit gris dont l'alpha est réduit à 0,08 */
+  --fl-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* --- Typographie : Segoe UI Variable (système Windows), Inter en secours ailleurs --- */
+  --fl-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --fl-font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --fl-caption: 12px;   --fl-caption-lh: 16px;
+  --fl-body: 14px;      --fl-body-lh: 20px;
+  --fl-subtitle: 20px;  --fl-subtitle-lh: 28px;
+  --fl-title: 28px;     --fl-title-lh: 36px;
+  --fl-large: 40px;     --fl-large-lh: 52px;
+  --fl-semibold: 600;
+
+  /* --- Formes --- */
+  --fl-radius-control: 4px;       /* boutons, champs, éléments de liste */
+  --fl-radius-surface: 8px;       /* cartes, menus, fenêtres */
+  --fl-radius-circle: 9999px;
+
+  /* --- Ombres à deux couches (contour diffus + portée) selon l'élévation --- */
+  --fl-shadow-2:  0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --fl-shadow-4:  0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+  --fl-shadow-8:  0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+  --fl-shadow-16: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+  --fl-shadow-28: 0 0 8px rgba(0, 0, 0, 0.12), 0 14px 28px rgba(0, 0, 0, 0.14);
+  --fl-shadow-64: 0 0 8px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.14);
+
+  /* --- Mouvement --- */
+  --fl-ease: cubic-bezier(0.33, 0, 0.67, 1);        /* ≈ courbe standard */
+  --fl-ease-decel: cubic-bezier(0, 0, 0, 1);        /* ≈ décélération (entrées) */
+  --fl-ease-decel-mid: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --fl-ease-accel: cubic-bezier(0.7, 0, 1, 0.5);    /* ≈ accélération (sorties) */
+  --fl-dur-faster: 100ms;
+  --fl-dur-fast: 150ms;
+  --fl-dur-normal: 200ms;
+  --fl-dur-slow: 300ms;
+  --fl-dur-slowest: 500ms;
+  --fl-menu-shift: 10px;          /* un menu glisse de 8–12 px en se dévoilant */
+
+  /* La teinte du fond d'écran glisse quand on la change */
+  transition: --fl-wall var(--fl-dur-slowest) var(--fl-ease);
+}
+
+/* --- Base : posée sur <body class="fl"> --- */
+.fl {
+  margin: 0;
+  background: var(--fl-bg-3);
+  color: var(--fl-ink);
+  font: 400 var(--fl-body)/var(--fl-body-lh) var(--fl-font);
+  -webkit-font-smoothing: antialiased;
+}
+.fl button, .fl input { font: inherit; }
+
+/* --- Matières --- */
+.fl-mica { background-color: var(--fl-mica); transition: background-color var(--fl-dur-slow) var(--fl-ease); }
+.fl-layer { background-color: var(--fl-layer); }
+.fl-acrylic {
+  background-color: transparent;
+  /* de haut en bas : grain, voile de luminosité, teinte neutre (le flou est en dessous) */
+  background-image: var(--fl-grain),
+                    linear-gradient(var(--fl-acrylic-lum), var(--fl-acrylic-lum)),
+                    linear-gradient(var(--fl-acrylic-tint), var(--fl-acrylic-tint));
+  background-size: 160px 160px, auto, auto;
+  -webkit-backdrop-filter: var(--fl-acrylic-blur);
+  backdrop-filter: var(--fl-acrylic-blur);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fl-acrylic { background-image: none; background-color: var(--fl-acrylic-fallback); }
+}
+/* Effets de transparence désactivés : la Mica perd sa teinte, l'Acrylique devient un aplat */
+.fl.fl--opaque { --fl-mica: var(--fl-mica-base); }
+.fl.fl--opaque .fl-acrylic {
+  background-image: none;
+  background-color: var(--fl-acrylic-fallback);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* --- Surfaces --- */
+.fl-card {
+  padding: 16px;
+  border-radius: var(--fl-radius-surface);
+  background: var(--fl-bg-1);
+  box-shadow: var(--fl-shadow-4);
+}
+.fl-window {
+  border-radius: var(--fl-radius-surface);
+  box-shadow: var(--fl-shadow-64);
+  outline: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+/* --- Boutons (coins de 4 px) --- */
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  min-width: 96px;
+  padding: 5px 12px;
+  border: 1px solid var(--fl-line);
+  border-radius: var(--fl-radius-control);
+  background: var(--fl-bg-1);
+  color: var(--fl-ink);
+  font-weight: var(--fl-semibold);
+  line-height: var(--fl-body-lh);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--fl-dur-faster) var(--fl-ease), border-color var(--fl-dur-faster) var(--fl-ease);
+}
+.fl-btn:hover { background: var(--fl-bg-3); border-color: var(--fl-line-hover); }
+.fl-btn:active { background: var(--fl-bg-pressed); }
+.fl-btn svg { width: 16px; height: 16px; flex: none; }
+.fl-btn--primary { background: var(--fl-brand); border-color: transparent; color: var(--fl-on-brand); }
+.fl-btn--primary:hover { background: var(--fl-brand-hover); border-color: transparent; }
+.fl-btn--primary:active { background: var(--fl-brand-pressed); }
+.fl-btn--subtle { min-width: 0; background: transparent; border-color: transparent; }
+.fl-btn--subtle:hover { background: var(--fl-subtle-hover); border-color: transparent; }
+
+/* --- Navigation : l'élément sélectionné porte une barre bleue --- */
+.fl-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--fl-radius-control);
+  color: var(--fl-ink);
+  text-decoration: none;
+  transition: background-color var(--fl-dur-faster) var(--fl-ease);
+}
+.fl-nav-item:hover { background: var(--fl-subtle-hover); }
+.fl-nav-item svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.fl-nav-item[aria-current="page"] { background: var(--fl-subtle-selected); font-weight: var(--fl-semibold); }
+.fl-nav-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background: var(--fl-brand);
+}
+
+/* --- Interrupteur --- */
+.fl-switch { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.fl-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.fl-switch__track {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 20px;
+  border: 1px solid var(--fl-ink-2);
+  border-radius: 10px;
+  background: var(--fl-bg-1);
+  transition: background-color var(--fl-dur-fast) var(--fl-ease), border-color var(--fl-dur-fast) var(--fl-ease);
+}
+.fl-switch__track::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fl-ink-2);
+  transition: transform var(--fl-dur-normal) var(--fl-ease-decel), background-color var(--fl-dur-fast) var(--fl-ease);
+}
+.fl-switch input:checked + .fl-switch__track { background: var(--fl-brand); border-color: var(--fl-brand); }
+.fl-switch input:checked + .fl-switch__track::before { transform: translateX(20px); background: var(--fl-on-brand); }
+.fl-switch input:focus-visible + .fl-switch__track { outline: 2px solid var(--fl-brand); outline-offset: 2px; }
+
+/* --- Menu en Acrylique (ombre 16, glisse de 10 px en se dévoilant) --- */
+.fl-menu {
+  position: absolute;
+  z-index: 10;
+  min-width: 220px;
+  padding: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--fl-radius-surface);
+  box-shadow: var(--fl-shadow-16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-1 * var(--fl-menu-shift)));
+  transition: opacity var(--fl-dur-faster) var(--fl-ease-accel),
+              transform var(--fl-dur-fast) var(--fl-ease-accel),
+              visibility 0s linear var(--fl-dur-fast);
+}
+.fl-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--fl-dur-fast) var(--fl-ease),
+              transform var(--fl-dur-slow) var(--fl-ease-decel),
+              visibility 0s linear 0s;
+}
+.fl-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--fl-radius-control);
+  background: transparent;
+  color: var(--fl-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.fl-menu-item:hover, .fl-menu-item:focus-visible { background: var(--fl-subtle-selected); }
+.fl-menu-item svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.fl-menu-sep { height: 1px; margin: 4px -4px; background: var(--fl-line-subtle); }
+
+/* --- Boutons de fenêtre dessinés en CSS (réduire, agrandir, fermer) --- */
+.fl-caption-btn {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 32px;
+  color: var(--fl-ink);
+  transition: background-color var(--fl-dur-faster) var(--fl-ease), color var(--fl-dur-faster) var(--fl-ease);
+}
+.fl-caption-btn:hover { background: var(--fl-subtle-hover); }
+.fl-caption-btn::before, .fl-caption-btn::after { content: ""; position: absolute; left: 50%; top: 50%; }
+.fl-caption-btn--min::before { width: 10px; height: 1px; margin: 0 0 0 -5px; background: currentColor; }
+.fl-caption-btn--max::before { box-sizing: border-box; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 1px solid currentColor; border-radius: 2px; }
+.fl-caption-btn--close::before, .fl-caption-btn--close::after { width: 14px; height: 1px; margin: 0 0 0 -7px; background: currentColor; transform: rotate(45deg); }
+.fl-caption-btn--close::after { transform: rotate(-45deg); }
+.fl-caption-btn--close:hover { background: var(--fl-danger); color: #ffffff; }
+
+/* --- Focus clavier : bleu de marque --- */
+.fl :focus-visible { outline: 2px solid var(--fl-brand); outline-offset: 2px; }
+.fl .fl-menu-item:focus-visible { outline-offset: -2px; }
+
+/* --- Mouvement réduit : les changements restent, sans glissement --- */
+@media (prefers-reduced-motion: reduce) {
+  :root { transition: none; }
+  .fl *, .fl *::before, .fl *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .fl .fl-menu { transform: none; }
+}

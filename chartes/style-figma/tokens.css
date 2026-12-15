@@ -1,0 +1,228 @@
+/* ============================================================
+   STYLE FIGMA — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Cinq couleurs pures juxtaposées, jamais mélangées ; une couleur = un rôle.
+   Polices payantes remplacées : Figma Sans / Whyte → Inter.
+   ============================================================ */
+
+:root {
+  /* --- Les cinq couleurs pures --- */
+  --fg-red: #f24e1e;
+  --fg-coral: #ff7262;
+  --fg-purple: #a259ff;
+  --fg-blue: #1abcfe;
+  --fg-green: #0acf83;
+
+  /* --- Une couleur = un rôle (rôles d'exemple, à remplacer par ceux du projet) --- */
+  --fg-role-selection: var(--fg-red);
+  --fg-role-comment: var(--fg-coral);
+  --fg-role-component: var(--fg-purple);   /* dans l'outil, le violet des composants est ≈ #9747FF */
+  --fg-role-prototype: var(--fg-blue);
+  --fg-role-done: var(--fg-green);
+  --fg-component: #9747ff;                 /* ≈ */
+
+  /* --- Interface : noir, blanc et le seul bleu de sélection --- */
+  --fg-select: #0d99ff;        /* ≈ cadre et poignées de sélection */
+  --fg-black: #000000;
+  --fg-white: #ffffff;
+  --fg-gray: #616161;          /* ≈ texte secondaire (6,2:1 sur blanc) */
+  --fg-gray-on-dark: #b3b3b3;  /* ≈ texte secondaire sur noir */
+  --fg-line: #e6e6e6;          /* ≈ filet */
+
+  /* --- Typographie --- */
+  --fg-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --fg-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --fg-h1-size: clamp(44px, 8.4vw, 128px);
+  --fg-h2-size: clamp(32px, 5vw, 72px);
+  --fg-body-size: 18px;
+  --fg-small-size: 14px;
+  --fg-tracking-tight: -0.045em;
+
+  /* --- Formes --- */
+  --fg-radius-pill: 999px;
+  --fg-radius-card: 12px;      /* ≈ */
+  --fg-radius-label: 4px;      /* ≈ étiquettes de curseur */
+  --fg-handle: 8px;            /* poignée de sélection */
+  --fg-shadow-cursor: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --fg-page-width: 1280px;     /* ≈ */
+
+  /* --- Mouvement : vif --- */
+  --fg-ease: cubic-bezier(0.2, 0, 0, 1);         /* ≈ */
+  --fg-ease-move: cubic-bezier(0.45, 0, 0.55, 1);
+  --fg-dur: 0.2s;
+  --fg-dur-cursor: 11s;
+}
+
+/* --- Base : à poser sur <body class="fg"> --- */
+.fg {
+  margin: 0;
+  background: var(--fg-white);
+  color: var(--fg-black);
+  font-family: var(--fg-font);
+  font-size: var(--fg-body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.fg h1, .fg h2, .fg h3 { margin: 0; font-weight: 600; letter-spacing: var(--fg-tracking-tight); line-height: 0.95; text-wrap: balance; }
+.fg h1 { font-size: var(--fg-h1-size); }
+.fg h2 { font-size: var(--fg-h2-size); }
+.fg h3 { font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; }
+.fg p { margin: 0; max-width: 56ch; }
+.fg .fg-text-2 { color: var(--fg-gray); }
+.fg .fg-mono { font-family: var(--fg-font-mono); font-size: 13px; letter-spacing: 0; }
+.fg [hidden] { display: none !important; }
+.fg ::selection { background: var(--fg-select); color: var(--fg-black); }
+.fg-section--dark { background: var(--fg-black); color: var(--fg-white); }
+.fg-section--dark .fg-text-2 { color: var(--fg-gray-on-dark); }
+
+/* --- Boutons pilule noirs --- */
+.fg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--fg-black);
+  border-radius: var(--fg-radius-pill);
+  background: var(--fg-black);
+  color: var(--fg-white);
+  font: 500 16px/1.2 var(--fg-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--fg-dur) var(--fg-ease), border-color var(--fg-dur) var(--fg-ease), color var(--fg-dur) var(--fg-ease);
+}
+.fg-btn:hover { background: #2c2c2c; border-color: #2c2c2c; }
+.fg-btn--ghost { background: var(--fg-white); color: var(--fg-black); }
+.fg-btn--ghost:hover { background: #f0f0f0; border-color: var(--fg-black); }
+.fg-btn--small { min-height: 36px; padding: 6px 16px; font-size: 14px; }
+
+.fg-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.fg-link:hover { text-decoration-thickness: 2px; }
+
+/* --- Sélection bleue : cadre de 1 px + 4 poignées carrées blanches ---
+   .fg-sel pour un élément toujours sélectionné, .fg-field[aria-pressed="true"]
+   pour un champ choisi au clic. Le survol d'un champ montre le cadre seul. */
+.fg-sel { position: relative; display: inline-block; padding: 0 0.04em; }
+.fg-sel::before,
+.fg-field:hover::before,
+.fg-field[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--fg-select);
+  pointer-events: none;
+}
+.fg-sel::after,
+.fg-field[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--fg-handle) / -2);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--fg-white), var(--fg-white)) left 1px top 1px / calc(var(--fg-handle) - 2px) calc(var(--fg-handle) - 2px) no-repeat,
+    linear-gradient(var(--fg-white), var(--fg-white)) right 1px top 1px / calc(var(--fg-handle) - 2px) calc(var(--fg-handle) - 2px) no-repeat,
+    linear-gradient(var(--fg-white), var(--fg-white)) left 1px bottom 1px / calc(var(--fg-handle) - 2px) calc(var(--fg-handle) - 2px) no-repeat,
+    linear-gradient(var(--fg-white), var(--fg-white)) right 1px bottom 1px / calc(var(--fg-handle) - 2px) calc(var(--fg-handle) - 2px) no-repeat,
+    linear-gradient(var(--fg-select), var(--fg-select)) left top / var(--fg-handle) var(--fg-handle) no-repeat,
+    linear-gradient(var(--fg-select), var(--fg-select)) right top / var(--fg-handle) var(--fg-handle) no-repeat,
+    linear-gradient(var(--fg-select), var(--fg-select)) left bottom / var(--fg-handle) var(--fg-handle) no-repeat,
+    linear-gradient(var(--fg-select), var(--fg-select)) right bottom / var(--fg-handle) var(--fg-handle) no-repeat;
+  animation: fg-pop var(--fg-dur) var(--fg-ease) both;
+}
+
+/* --- Champs de couleur bord à bord (composition) --- */
+.fg-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fg-field {
+  position: relative;
+  aspect-ratio: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--c, var(--fg-white));
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fg-field--wide { grid-column: span 2; aspect-ratio: 2 / 1; }
+.fg-field[aria-pressed="true"] { z-index: 2; }
+.fg-field__clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.fg-field__clip > * { position: absolute; }
+.fg .fg-field:focus-visible { outline: 3px solid var(--fg-black); outline-offset: -3px; }
+.fg .fg-field--dark:focus-visible { outline-color: var(--fg-white); }
+
+/* --- Curseurs collaboratifs nommés ---
+   Chaque curseur reçoit --c (sa couleur) et un trajet --x0..--x3 / --y0..--y3
+   (en % de la scène, qui doit être en position: relative). */
+.fg-cursor {
+  position: absolute;
+  left: var(--x0, 10%);
+  top: var(--y0, 10%);
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+  animation: fg-cursor-path var(--fg-dur-cursor) var(--fg-ease-move) infinite;
+}
+.fg-cursor svg { flex: none; width: 22px; height: 22px; overflow: visible; filter: drop-shadow(var(--fg-shadow-cursor)); }
+.fg-cursor__arrow { fill: var(--c, var(--fg-purple)); stroke: var(--fg-white); stroke-width: 1.5; stroke-linejoin: round; }
+.fg-cursor__name {
+  margin: 16px 0 0 -6px;
+  padding: 3px 9px;
+  border-radius: var(--fg-radius-label);
+  background: var(--c, var(--fg-purple));
+  box-shadow: 0 0 0 1.5px var(--fg-white);
+  color: var(--fg-black);
+  font: 600 12px/1.4 var(--fg-font);
+  white-space: nowrap;
+}
+.fg-paused .fg-cursor { animation-play-state: paused; }
+
+/* --- Cartes « une couleur = un rôle » --- */
+.fg-role {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border: 1px solid var(--fg-line);
+  border-radius: var(--fg-radius-card);
+  background: var(--fg-white);
+  transition: transform var(--fg-dur) var(--fg-ease);
+}
+.fg-role:hover { transform: translateY(-4px); }
+.fg-role__swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 132px;
+  padding: 14px;
+  background: var(--c);
+  color: var(--fg-black);   /* noir sur les cinq couleurs : ≥ 5,4:1 */
+  font: 600 14px/1.3 var(--fg-font);
+}
+.fg-role__body { display: grid; align-content: start; gap: 8px; padding: 18px; }
+.fg-role__body p { font-size: 15px; }
+
+/* --- Keyframes --- */
+@keyframes fg-cursor-path {
+  0%, 100% { left: var(--x0); top: var(--y0); }
+  25% { left: var(--x1); top: var(--y1); }
+  55% { left: var(--x2); top: var(--y2); }
+  80% { left: var(--x3); top: var(--y3); }
+}
+@keyframes fg-pop { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+
+/* --- Focus clavier --- */
+.fg :focus-visible { outline: 2px solid var(--fg-select); outline-offset: 3px; }
+.fg-btn:focus-visible { outline-color: var(--fg-black); }
+.fg-section--dark :focus-visible { outline-color: var(--fg-white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fg *, .fg *::before, .fg *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

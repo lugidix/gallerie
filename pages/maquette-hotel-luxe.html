@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  MAQUETTE 01 — Hôtel "Maison Aurel" (luxe méditerranéen)
+  Planche de maquette au format Figma : plusieurs écrans 1:1 sur
+  un canvas unique, annotations + spécifications.
+  HTML/CSS PUR — aucun JS. Ouvrable en double-clic.
+  Images de démonstration neutres (picsum.photos) — méthodologie biblio.
+  Langage de référence : anim-elyse / style-luxe-creme (valeurs mesurées).
+  ============================================================ -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAQUETTE 01 — Maison Aurel · hôtel de luxe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ================= CANVAS DE PLANCHE (chrome façon Figma) ================= */
+  :root {
+    --board-bg: #e9e9e7;
+    --frame-label: #4a72f5;         /* étiquettes de cadre */
+    --annot: #8a8a86;
+    /* ---- charte de la maquette ---- */
+    --sand: #f6f2ec;
+    --sand-2: #efe9df;
+    --ink: #20262b;
+    --ink-60: rgba(32, 38, 43, .62);
+    --bronze: #a9744f;
+    --line: rgba(32, 38, 43, .16);
+    --line-dark: rgba(246, 242, 236, .22);
+    --serif: "Cormorant Garamond", serif;
+    --sans: "Inter", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  * { margin: 0; box-sizing: border-box; }
+  body { background: var(--board-bg); font-family: var(--sans); color: var(--ink); }
+
+  .board-head { padding: 3.5rem 4rem 2rem; }
+  .board-head h1 { font-family: var(--mono); font-weight: 500; font-size: 15px;
+    letter-spacing: .18em; text-transform: uppercase; }
+  .board-head p { font-family: var(--mono); font-size: 12px; color: var(--annot);
+    margin-top: .6rem; line-height: 1.8; }
+
+  .frame-wrap { padding: 0 4rem 5rem; }
+  .frame-label { font-family: var(--mono); font-size: 12px; color: var(--frame-label);
+    margin-bottom: .7rem; display: flex; gap: 1rem; align-items: baseline; }
+  .frame-label b { font-weight: 500; }
+  .frame-label .dim { color: var(--annot); }
+  .frame { background: var(--sand); box-shadow: 0 2px 24px rgba(0,0,0,.10); }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .row { display: flex; gap: 3rem; align-items: flex-start; }
+  .row .frame-wrap { padding: 0 0 5rem; }
+
+  /* annotations flottantes */
+  .note { font-family: var(--mono); font-size: 10.5px; color: var(--annot);
+    line-height: 1.7; }
+  .annot-col { width: 250px; flex: none; position: sticky; top: 2rem;
+    padding-top: 2.4rem; }
+  .annot-col h3 { font-family: var(--mono); font-weight: 500; font-size: 11px;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+    margin: 1.6rem 0 .7rem; }
+  .swatches { display: grid; gap: 6px; }
+  .sw { display: flex; align-items: center; gap: 8px; font-family: var(--mono);
+    font-size: 10.5px; color: var(--annot); }
+  .sw i { width: 22px; height: 22px; border: 1px solid var(--line); flex: none; }
+  .type-sample { line-height: 1.35; border-bottom: 1px dashed var(--line);
+    padding: .45rem 0; }
+  .type-sample small { display: block; font-family: var(--mono); font-size: 10px;
+    color: var(--annot); margin-top: 2px; }
+  .grid-demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; }
+  .grid-demo i { height: 34px; background: rgba(74, 114, 245, .16);
+    border: 1px solid rgba(74, 114, 245, .35); }
+  .grid-demo i:nth-child(2n) { background: rgba(74, 114, 245, .07); }
+
+  /* ================= LA MAQUETTE ================= */
+  .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .22em;
+    text-transform: uppercase; }
+  .frame-inner { font-family: var(--sans); }
+
+  /* ---- barre de navigation ---- */
+  .nav { display: flex; justify-content: space-between; align-items: center;
+    padding: 1.6rem 4rem; }
+  .nav .wordmark { font-family: var(--serif); font-size: 1.55rem; letter-spacing: .3em; }
+  .nav ul { display: flex; gap: 2.4rem; list-style: none; }
+  .nav a { color: inherit; text-decoration: none; font-size: 11px;
+    letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+  .nav a.hot { opacity: 1; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+  .btn-line { border: 1px solid var(--ink); padding: .85rem 2rem; font-size: 11px;
+    letter-spacing: .2em; text-transform: uppercase; display: inline-block; }
+
+  /* ---- héros ---- */
+  .hero { position: relative; height: 620px; overflow: hidden; }
+  .hero .veil { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,25,30,.42), rgba(20,25,30,.08) 45%, rgba(20,25,30,.5)); }
+  .hero .txt { position: absolute; inset: 0; display: grid; place-content: center;
+    text-align: center; color: var(--sand); }
+  .hero .kicker { margin-bottom: 1.3rem; opacity: .92; }
+  .hero h2 { font-family: var(--serif); font-weight: 500; font-size: 84px;
+    line-height: .98; letter-spacing: .04em; }
+  .hero .it { display: block; font-style: italic; font-size: 30px; letter-spacing: .08em;
+    margin-top: 1.1rem; }
+  .hero .corner { position: absolute; bottom: 2rem; left: 4rem; right: 4rem;
+    display: flex; justify-content: space-between; color: var(--sand); opacity: .85; }
+
+  /* ---- sections communes ---- */
+  .section { padding: 6.5rem 4rem; }
+  .lede { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: end; }
+  .lede .tag { color: var(--bronze); margin-bottom: 1.6rem; }
+  .lede h3 { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1.15; }
+  .lede p { font-size: 15.5px; line-height: 1.85; color: var(--ink-60); max-width: 34rem; }
+  .hairline { height: 1px; background: var(--line); margin: 0 4rem; }
+
+  /* ---- cartes chambres ---- */
+  .rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; }
+  .room .ph { aspect-ratio: 4/5; overflow: hidden; position: relative; }
+  .room .ph .num { position: absolute; top: 1rem; left: 1rem; color: #fff; }
+  .room h4 { font-family: var(--serif); font-weight: 400; font-size: 27px; margin: 1.3rem 0 .5rem; }
+  .room .meta { color: var(--ink-60); font-size: 13px; }
+  .room .price { margin-top: .8rem; display: flex; justify-content: space-between;
+    align-items: baseline; border-top: 1px solid var(--line); padding-top: .8rem; }
+  .room .price b { font-family: var(--serif); font-weight: 500; font-size: 21px; }
+  .room .price span { font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink-60); }
+
+  /* ---- citation ---- */
+  .quote { text-align: center; padding: 7rem 12rem; background: var(--sand-2); }
+  .quote p { font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: 34px; line-height: 1.4; }
+  .quote .who { margin-top: 1.6rem; color: var(--ink-60); }
+
+  /* ---- bande CTA ---- */
+  .cta { background: var(--ink); color: var(--sand); text-align: center;
+    padding: 6.5rem 4rem; }
+  .cta h3 { font-family: var(--serif); font-weight: 400; font-size: 46px; }
+  .cta .btn-line { border-color: var(--sand); margin-top: 2.2rem; color: var(--sand); }
+  .cta .sub { opacity: .65; margin-top: 1.1rem; font-size: 13.5px; }
+
+  /* ---- pied de page ---- */
+  .foot { padding: 4.5rem 4rem 3rem; display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 3rem; }
+  .foot .wm { font-family: var(--serif); font-size: 2.2rem; letter-spacing: .22em; }
+  .foot h5 { font-family: var(--mono); font-weight: 400; font-size: 10px;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--ink-60);
+    margin-bottom: 1rem; }
+  .foot li { list-style: none; font-size: 13.5px; margin-bottom: .55rem; }
+  .foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line);
+    padding-top: 1.4rem; display: flex; justify-content: space-between;
+    color: var(--ink-60); }
+
+  /* ---- page chambres ---- */
+  .page-head { padding: 5.5rem 4rem 3.5rem; text-align: center; }
+  .page-head h2 { font-family: var(--serif); font-weight: 400; font-size: 62px; }
+  .page-head .it { font-family: var(--serif); font-style: italic; font-size: 20px;
+    color: var(--ink-60); margin-top: .8rem; }
+  .room-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4.5rem;
+    align-items: center; padding: 3.6rem 4rem; }
+  .room-row:nth-child(2n) { direction: rtl; }
+  .room-row > * { direction: ltr; }
+  .room-row .ph { aspect-ratio: 16/10; overflow: hidden; }
+  .room-row h4 { font-family: var(--serif); font-weight: 400; font-size: 36px; }
+  .room-row .desc { font-size: 15px; line-height: 1.85; color: var(--ink-60);
+    margin: 1.2rem 0 1.6rem; max-width: 30rem; }
+  .room-row ul { list-style: none; display: grid; gap: .45rem; margin-bottom: 1.8rem; }
+  .room-row li { font-size: 13px; color: var(--ink-60); display: flex; gap: .7rem; }
+  .room-row li::before { content: "—"; color: var(--bronze); }
+  .amenities { display: flex; justify-content: space-around; padding: 3.4rem 6rem;
+    border-block: 1px solid var(--line); margin: 2rem 0; }
+  .amenities div { text-align: center; }
+  .amenities .ic { font-size: 22px; }
+  .amenities .lb { margin-top: .6rem; color: var(--ink-60); }
+
+  /* ---- cadre mobile ---- */
+  .frame.mobile { width: 390px; }
+  .frame.mobile .nav { padding: 1.2rem 1.4rem; }
+  .frame.mobile .nav ul { display: none; }
+  .frame.mobile .hero { height: 520px; }
+  .frame.mobile .hero h2 { font-size: 54px; }
+  .frame.mobile .section { padding: 3.6rem 1.5rem; }
+  .frame.mobile .lede { grid-template-columns: 1fr; gap: 1.8rem; }
+  .frame.mobile .lede h3 { font-size: 32px; }
+  .frame.mobile .rooms { grid-template-columns: 1fr; gap: 2.2rem; }
+  .frame.mobile .quote { padding: 4rem 1.8rem; }
+  .frame.mobile .quote p { font-size: 26px; }
+  .frame.mobile .foot { grid-template-columns: 1fr 1fr; padding: 3rem 1.5rem; }
+  .frame.mobile .foot .legal { flex-direction: column; gap: .4rem; }
+</style>
+</head>
+<body>
+
+<div class="board-head">
+  <h1>Maquette 01 — Maison Aurel · résidence de luxe méditerranéenne</h1>
+  <p>Planche multi-écrans · échelle 1:1 · langage « photo-luxe » (réf. bibliothèque : anim-elyse)<br>
+     HTML/CSS statique — importable dans Figma via un plugin HTML→Figma · images de démo neutres</p>
+</div>
+
+<!-- ============ CADRE 01 · ACCUEIL DESKTOP ============ -->
+<div class="frame-wrap row">
+  <div class="annot-col">
+    <h3>Écran 01 · Accueil</h3>
+    <div class="note">Héros pleine page 620 px, voile dégradé 42 % → 8 %.<br>
+      Titre serif 84/0.98, tracking +4 %. Mono 11 px pour les étiquettes.<br>
+      Trois cartes chambres 4:5, filet 1 px au-dessus du prix.<br>
+      CTA sur bandeau encre #20262B.</div>
+    <h3>Palette</h3>
+    <div class="swatches">
+      <div class="sw"><i style="background:#f6f2ec"></i> sable · fond</div>
+      <div class="sw"><i style="background:#efe9df"></i> sable 2 · alternance</div>
+      <div class="sw"><i style="background:#20262b"></i> encre · texte/CTA</div>
+      <div class="sw"><i style="background:#a9744f"></i> bronze · accents</div>
+      <div class="sw"><i style="background:rgba(32,38,43,.16)"></i> filet 16 %</div>
+    </div>
+    <h3>Typographie</h3>
+    <div class="type-sample" style="font-family:var(--serif);font-size:34px">Aa — Cormorant 44
+      <small>serif · titres · 84/44/27 · 500</small></div>
+    <div class="type-sample" style="font-family:var(--sans);font-size:14px">Aa — Inter 15
+      <small>sans · textes · 15.5/13.5 · 300-400</small></div>
+    <div class="type-sample" style="font-family:var(--mono);font-size:11px">AA — PLEX MONO 11
+      <small>mono · étiquettes · 11/10 · +22 % tracking</small></div>
+    <h3>Grille</h3>
+    <div class="grid-demo">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="note" style="margin-top:.5rem">12 colonnes · marges 64 px · gouttière 24 px</div>
+  </div>
+
+  <div class="frame">
+    <div class="frame-inner">
+      <div class="nav">
+        <div class="wordmark">AUREL</div>
+        <ul>
+          <li><a class="hot">La Résidence</a></li>
+          <li><a>Chambres</a></li>
+          <li><a>Table</a></li>
+          <li><a>Spa &amp; Mer</a></li>
+          <li><a>Journal</a></li>
+        </ul>
+        <div class="btn-line">Réserver</div>
+      </div>
+      <div class="hero">
+        <img src="https://picsum.photos/seed/aurel-hero/1600/900" alt="">
+        <div class="veil"></div>
+        <div class="txt">
+          <div class="kicker mono">Résidence face à la mer · Côte d'Azur</div>
+          <h2>MAISON AUREL<span class="it">où la lumière devient séjour</span></h2>
+        </div>
+        <div class="corner"><span class="mono">Défiler</span><span class="mono">[43.54° N]</span></div>
+      </div>
+      <div class="section">
+        <div class="lede">
+          <div>
+            <div class="tag mono">01 — L'esprit</div>
+            <h3>Onze suites, un jardin de pinède,<br>et le bruit de la mer pour tout<br>horloge.</h3>
+          </div>
+          <p>Ancienne villa des années 30 ouverte sur la baie, la Maison Aurel
+             compose le luxe comme un silence : matières brutes, lumière rasante,
+             service invisible. Rien ne s'affiche, tout se ressent — la piscine
+             se fond dans l'horizon, la table cueille le jardin, les chambres
+             regardent la mer sans jamais l'expliquer.</p>
+        </div>
+      </div>
+      <div class="hairline"></div>
+      <div class="section">
+        <div class="lede" style="margin-bottom:3.2rem">
+          <div>
+            <div class="tag mono">02 — Séjourner</div>
+            <h3>Trois manières<br>d'habiter la maison</h3>
+          </div>
+          <p style="align-self:end">Chaque chambre est une pièce unique — meubles
+             dessinés sur place, lin lavé, terrasse privée orientée à l'ouest.</p>
+        </div>
+        <div class="rooms">
+          <div class="room">
+            <div class="ph"><img src="https://picsum.photos/seed/aurel-r1/700/880" alt=""><span class="num mono">01</span></div>
+            <h4>Chambre Jardin</h4>
+            <div class="meta">28 m² · vue pinède · baignoire</div>
+            <div class="price"><b>240 €</b><span>la nuit · petit-déj. inclus</span></div>
+          </div>
+          <div class="room">
+            <div class="ph"><img src="https://picsum.photos/seed/aurel-r2/700/880" alt=""><span class="num mono">02</span></div>
+            <h4>Suite Horizon</h4>
+            <div class="meta">46 m² · vue mer · terrasse 12 m²</div>
+            <div class="price"><b>410 €</b><span>la nuit · petit-déj. inclus</span></div>
+          </div>
+          <div class="room">
+            <div class="ph"><img src="https://picsum.photos/seed/aurel-r3/700/880" alt=""><span class="num mono">03</span></div>
+            <h4>Villa du Pin</h4>
+            <div class="meta">82 m² · privative · piscine chauffée</div>
+            <div class="price"><b>780 €</b><span>la nuit · sur demande</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <p>« On n'y vient pas pour être impressionné.<br>On y vient pour se souvenir de ce qui compte. »</p>
+        <div class="who mono">— Revue du Séjour · mars</div>
+      </div>
+      <div class="cta">
+        <h3>Votre saison commence ici</h3>
+        <div class="btn-line">Demander une date</div>
+        <div class="sub">Réponse en moins de 24 h · meilleures conditions en direct</div>
+      </div>
+      <div class="foot">
+        <div><div class="wm">AUREL</div>
+          <p style="color:var(--ink-60);font-size:12.5px;margin-top:.8rem;line-height:1.7">Chemin de la Pinède<br>06140 · Côte d'Azur</p></div>
+        <ul><h5>Maison</h5><li>La Résidence</li><li>Chambres</li><li>Table</li><li>Spa &amp; Mer</li></ul>
+        <ul><h5>Séjour</h5><li>Réserver</li><li>Offrir</li><li>Conditions</li><li>Journal</li></ul>
+        <ul><h5>Suivre</h5><li>Instagram</li><li>Pinterest</li><li>Presse</li><li>Contact</li></ul>
+        <div class="legal"><span class="mono" style="letter-spacing:.14em">© Maison Aurel · MMXXVI</span>
+          <span class="mono" style="letter-spacing:.14em">Mentions · Confidentialité</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CADRE 02 · PAGE CHAMBRES + CADRE 03 · MOBILE ============ -->
+<div class="frame-wrap row">
+  <div class="annot-col">
+    <h3>Écran 02 · Chambres</h3>
+    <div class="note">Rangées alternées 16:10, direction RTL pour<br>
+      inverser image/texte. Prix en serif 36, filets<br>
+      en « — » bronze pour les équipements.</div>
+    <h3>Écran 03 · Mobile 390</h3>
+    <div class="note">Nav réduite au wordmark + bouton.<br>
+      Héros 520 px, titre 54. Cartes en pile.<br>
+      Footer 2 colonnes.</div>
+  </div>
+
+  <div class="frame" style="flex:1; min-width:0">
+    <div class="frame-inner">
+      <div class="nav">
+        <div class="wordmark">AUREL</div>
+        <ul><li><a>La Résidence</a></li><li><a class="hot">Chambres</a></li>
+            <li><a>Table</a></li><li><a>Journal</a></li></ul>
+        <div class="btn-line">Réserver</div>
+      </div>
+      <div class="page-head">
+        <div class="tag mono" style="color:var(--bronze)">02 — Séjourner</div>
+        <h2>Les Chambres</h2>
+        <div class="it">onze pièces, aucune identique</div>
+      </div>
+      <div class="room-row">
+        <div class="ph"><img src="https://picsum.photos/seed/aurel-c1/1200/760" alt=""></div>
+        <div>
+          <div class="mono" style="color:var(--bronze);margin-bottom:.8rem">Nº 01</div>
+          <h4>Chambre Jardin</h4>
+          <p class="desc">Pleine pignon sur le jardin de pinède, la baignoire
+            taillée dans la pierre reçoit la lumière du matin. Lin lavé,
+            bibliothèque choisie, plancher de châtaignier.</p>
+          <ul><li>28 m² · deux personnes</li><li>Baignoire en pierre</li>
+              <li>Terrasse côté jardin</li></ul>
+          <div class="price" style="max-width:18rem"><b>240 €</b><span>la nuit</span></div>
+        </div>
+      </div>
+      <div class="room-row">
+        <div class="ph"><img src="https://picsum.photos/seed/aurel-c2/1200/760" alt=""></div>
+        <div>
+          <div class="mono" style="color:var(--bronze);margin-bottom:.8rem">Nº 02</div>
+          <h4>Suite Horizon</h4>
+          <p class="desc">Le dernier étage et sa terrasse de 12 m² face à la baie.
+            La pièce se traverse d'un seul geste — lit au centre, mer au fond,
+            et cette lumière de fin d'après-midi que l'on ne dessine pas.</p>
+          <ul><li>46 m² + terrasse 12 m²</li><li>Vue mer à 180°</li>
+              <li>Bureau en noyer</li></ul>
+          <div class="price" style="max-width:18rem"><b>410 €</b><span>la nuit</span></div>
+        </div>
+      </div>
+      <div class="room-row">
+        <div class="ph"><img src="https://picsum.photos/seed/aurel-c3/1200/760" alt=""></div>
+        <div>
+          <div class="mono" style="color:var(--bronze);margin-bottom:.8rem">Nº 03</div>
+          <h4>Villa du Pin</h4>
+          <p class="desc">La maison dans la maison : deux chambres, un séjour
+            ouvert, piscine chauffée privée au cœur des pins. Pour rester
+            une semaine et ne plus descendre.</p>
+          <ul><li>82 m² + jardin privatif</li><li>Piscine chauffée 8 m</li>
+              <li>Service de cuisine inclus</li></ul>
+          <div class="price" style="max-width:18rem"><b>780 €</b><span>la nuit</span></div>
+        </div>
+      </div>
+      <div class="amenities">
+        <div><div class="ic">◐</div><div class="lb mono">Piscine miroir</div></div>
+        <div><div class="ic">✦</div><div class="lb mono">Spa &amp; hammam</div></div>
+        <div><div class="ic">✿</div><div class="lb mono">Table du jardin</div></div>
+        <div><div class="ic">⚓</div><div class="lb mono">Sorties en mer</div></div>
+        <div><div class="ic">❖</div><div class="lb mono">Cave</div></div>
+      </div>
+      <div class="cta">
+        <h3>Un séjour, une conversation</h3>
+        <div class="btn-line">Écrire à la maison</div>
+        <div class="sub">+33 4 00 00 00 00 · sejour@maisonaurel.demo</div>
+      </div>
+      <div class="foot">
+        <div><div class="wm">AUREL</div></div>
+        <ul><h5>Maison</h5><li>La Résidence</li><li>Chambres</li><li>Table</li></ul>
+        <ul><h5>Séjour</h5><li>Réserver</li><li>Offrir</li><li>Conditions</li></ul>
+        <ul><h5>Suivre</h5><li>Instagram</li><li>Presse</li><li>Contact</li></ul>
+        <div class="legal"><span class="mono" style="letter-spacing:.14em">© Maison Aurel · MMXXVI</span>
+          <span class="mono" style="letter-spacing:.14em">Mentions · Confidentialité</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame mobile">
+    <div class="frame-inner">
+      <div class="nav">
+        <div class="wordmark" style="font-size:1.3rem">AUREL</div>
+        <div class="btn-line" style="padding:.6rem 1.2rem;font-size:10px">Réserver</div>
+      </div>
+      <div class="hero">
+        <img src="https://picsum.photos/seed/aurel-hero/1600/900" alt="">
+        <div class="veil"></div>
+        <div class="txt">
+          <div class="kicker mono" style="font-size:9px">Résidence face à la mer</div>
+          <h2>MAISON<br>AUREL<span class="it" style="font-size:19px">où la lumière devient séjour</span></h2>
+        </div>
+        <div class="corner"><span class="mono" style="font-size:9px">Défiler</span></div>
+      </div>
+      <div class="section">
+        <div class="lede">
+          <div>
+            <div class="tag mono" style="color:var(--bronze)">01 — L'esprit</div>
+            <h3>Onze suites, un jardin de pinède, et la mer.</h3>
+          </div>
+          <p>Ancienne villa des années 30 ouverte sur la baie. Matières brutes,
+             lumière rasante, service invisible.</p>
+          <div class="btn-line" style="font-size:10px;padding:.7rem 1.4rem">Découvrir</div>
+        </div>
+      </div>
+      <div class="section" style="background:var(--sand-2)">
+        <div class="tag mono" style="color:var(--bronze);margin-bottom:1.6rem">02 — Séjourner</div>
+        <div class="rooms">
+          <div class="room">
+            <div class="ph"><img src="https://picsum.photos/seed/aurel-r1/700/880" alt=""><span class="num mono">01</span></div>
+            <h4>Chambre Jardin</h4>
+            <div class="meta">28 m² · vue pinède</div>
+            <div class="price"><b>240 €</b><span>la nuit</span></div>
+          </div>
+          <div class="room">
+            <div class="ph"><img src="https://picsum.photos/seed/aurel-r2/700/880" alt=""><span class="num mono">02</span></div>
+            <h4>Suite Horizon</h4>
+            <div class="meta">46 m² · vue mer</div>
+            <div class="price"><b>410 €</b><span>la nuit</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cta">
+        <h3 style="font-size:32px">Votre saison<br>commence ici</h3>
+        <div class="btn-line">Demander une date</div>
+      </div>
+      <div class="foot">
+        <div><div class="wm" style="font-size:1.7rem">AUREL</div></div>
+        <ul><h5>Maison</h5><li>Réserver</li><li>Journal</li><li>Contact</li></ul>
+        <div class="legal"><span class="mono" style="letter-spacing:.12em;font-size:9px">© MMXXVI · Mentions</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="board-head" style="padding-top:0">
+  <p>Fin de la planche · Maquette 01 · Maison Aurel — pour passer à Figma :
+     installer le plugin html.to.design et importer cette page (tout devient calques éditables).</p>
+</div>
+
+</body>
+</html>

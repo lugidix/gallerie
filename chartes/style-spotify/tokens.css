@@ -1,0 +1,242 @@
+/* ============================================================
+   STYLE SPOTIFY — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Deux mélanges : la bichromie des images et l'en-tête teinté par la
+   couleur dominante, qui glisse grâce à une propriété CSS enregistrée.
+   Polices payantes remplacées : Circular / Spotify Mix → Figtree.
+   ============================================================ */
+
+/* Couleur dominante de l'en-tête : enregistrée pour pouvoir être animée */
+@property --sp-dominant {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5038a0;
+}
+
+:root {
+  /* --- Fonds et texte --- */
+  --sp-bg: #121212;            /* fond de page */
+  --sp-base: #000000;          /* ≈ encadrement, pied de page */
+  --sp-card: #181818;          /* carte au repos */
+  --sp-card-hover: #282828;    /* carte au survol */
+  --sp-ink: #ffffff;
+  --sp-ink-2: #b3b3b3;         /* gris secondaire (8,9:1 sur #121212) */
+  --sp-line: #282828;          /* filet */
+  --sp-chip: rgba(255, 255, 255, 0.07);        /* ≈ pastille au repos */
+  --sp-chip-hover: rgba(255, 255, 255, 0.12);  /* ≈ */
+  --sp-shortcut: rgba(255, 255, 255, 0.1);     /* ≈ raccourci au repos */
+  --sp-shortcut-hover: rgba(255, 255, 255, 0.2);
+
+  /* --- Action : le vert, et rien d'autre --- */
+  --sp-green: #1ed760;
+  --sp-green-hover: #3be477;   /* ≈ */
+
+  /* --- Typographie --- */
+  --sp-font: "Figtree", "Helvetica Neue", Arial, sans-serif;  /* remplace Circular / Spotify Mix */
+  --sp-h1-size: clamp(28px, 3.2vw, 36px);
+  --sp-h2-size: 24px;
+  --sp-display-size: clamp(44px, 8vw, 104px);   /* titre de bannière */
+  --sp-body-size: 16px;
+  --sp-small-size: 14px;
+  --sp-tracking-tight: -0.04em;
+
+  /* --- Formes --- */
+  --sp-radius-pill: 999px;
+  --sp-radius-card: 8px;
+  --sp-radius-cover: 6px;
+  --sp-radius-shortcut: 4px;
+  --sp-play-size: 48px;
+  --sp-shadow-play: 0 8px 8px rgba(0, 0, 0, 0.3);
+  --sp-shadow-cover: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --sp-tint-height: 330px;     /* ≈ longueur du fondu de l'en-tête */
+  --sp-page-width: 1440px;
+
+  /* --- Mouvement --- */
+  --sp-ease: cubic-bezier(0.3, 0, 0, 1);        /* ≈ */
+  --sp-dur-fast: 0.2s;
+  --sp-dur: 0.3s;
+  --sp-dur-tint: 0.6s;
+}
+
+/* --- Base : à poser sur <body class="sp"> --- */
+.sp {
+  margin: 0;
+  background: var(--sp-bg);
+  color: var(--sp-ink);
+  font-family: var(--sp-font);
+  font-size: var(--sp-body-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.sp h1, .sp h2, .sp h3 { margin: 0; font-weight: 800; letter-spacing: var(--sp-tracking-tight); line-height: 1.05; }
+.sp h1 { font-size: var(--sp-h1-size); }
+.sp h2 { font-size: var(--sp-h2-size); letter-spacing: -0.02em; }
+.sp h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.sp p { margin: 0; }
+.sp .sp-text-2 { color: var(--sp-ink-2); }
+.sp [hidden] { display: none !important; }
+.sp ::selection { background: var(--sp-green); color: #000; }
+
+/* --- En-tête teinté : la dominante se fond vers le fond de page --- */
+.sp-tint {
+  background-color: var(--sp-bg);
+  background-image: linear-gradient(to bottom, var(--sp-dominant) 0, var(--sp-bg) var(--sp-tint-height));
+  background-repeat: no-repeat;
+  transition: --sp-dominant var(--sp-dur-tint) ease;
+}
+
+/* --- Pastilles (filtres, paires) --- */
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-chip);
+  color: var(--sp-ink);
+  font: 600 14px/1.2 var(--sp-font);
+  cursor: pointer;
+  transition: background-color var(--sp-dur-fast) ease, color var(--sp-dur-fast) ease;
+}
+.sp-chip:hover { background: var(--sp-chip-hover); }
+.sp-chip[aria-pressed="true"] { background: var(--sp-ink); color: #000; }
+
+/* --- Bouton principal : pilule verte --- */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 32px;
+  border: 0;
+  border-radius: var(--sp-radius-pill);
+  background: var(--sp-green);
+  color: #000;
+  font: 700 16px/1.2 var(--sp-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--sp-dur-fast) ease, background-color var(--sp-dur-fast) ease;
+}
+.sp-btn:hover { background: var(--sp-green-hover); transform: scale(1.04); }
+
+/* --- Liens --- */
+.sp-link { color: var(--sp-ink-2); font-weight: 700; font-size: var(--sp-small-size); text-decoration: none; }
+.sp-link:hover { color: var(--sp-ink); text-decoration: underline; }
+
+/* --- Bouton lecture rond : surgit au survol d'une carte ou d'un raccourci --- */
+.sp-play {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--sp-play-size);
+  height: var(--sp-play-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sp-green);
+  color: #000;
+  box-shadow: var(--sp-shadow-play);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--sp-dur) var(--sp-ease), transform var(--sp-dur) var(--sp-ease), background-color var(--sp-dur-fast) ease;
+}
+.sp-play svg { width: 45%; height: 45%; fill: currentColor; }
+.sp-play .sp-icon-pause { display: none; }
+.sp-play[aria-pressed="true"] .sp-icon-play { display: none; }
+.sp-play[aria-pressed="true"] .sp-icon-pause { display: block; }
+.sp-card:hover .sp-play,
+.sp-card:focus-within .sp-play,
+.sp-shortcut:hover .sp-play,
+.sp-shortcut:focus-within .sp-play,
+.sp-play[aria-pressed="true"],
+.sp-play--static { opacity: 1; transform: none; }
+.sp .sp-play:hover { background: var(--sp-green-hover); transform: scale(1.04); }
+.sp-play--small { --sp-play-size: 32px; box-shadow: none; }
+@media (hover: none) { .sp-play { opacity: 1; transform: none; } }
+
+/* --- Raccourcis (petite pochette + titre) --- */
+.sp-shortcut {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 64px;
+  padding-right: 8px;
+  overflow: hidden;
+  border-radius: var(--sp-radius-shortcut);
+  background: var(--sp-shortcut);
+  transition: background-color var(--sp-dur) ease;
+}
+.sp-shortcut:hover { background: var(--sp-shortcut-hover); }
+.sp-shortcut__cover { display: block; flex: none; width: 64px; height: 64px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); }
+.sp-shortcut__link { flex: 1; min-width: 0; overflow: hidden; color: var(--sp-ink); font: 700 15px/1.25 var(--sp-font); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.sp-shortcut__link::after { content: ""; position: absolute; inset: 0; }   /* tout le raccourci est cliquable */
+
+/* --- Cartes --- */
+.sp-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px;
+  border-radius: var(--sp-radius-card);
+  background: var(--sp-card);
+  transition: background-color var(--sp-dur) ease;
+}
+.sp-card:hover { background: var(--sp-card-hover); }
+.sp-card__media { position: relative; margin-bottom: 10px; }
+.sp-card__media > svg { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--sp-radius-cover); box-shadow: var(--sp-shadow-cover); }
+.sp-card__media .sp-play { position: absolute; right: 8px; bottom: 8px; }
+.sp-card__media .sp-play:hover { transform: scale(1.04); }
+.sp-card__link { color: var(--sp-ink); text-decoration: none; }
+.sp-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }  /* toute la carte est cliquable */
+.sp-card p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--sp-ink-2); font-size: var(--sp-small-size); line-height: 1.4; }
+
+/* État « en lecture » : le titre passe au vert (état actif) et l'égaliseur s'anime */
+.is-playing .sp-card__link,
+.is-playing .sp-shortcut__link { color: var(--sp-green); }
+.sp-eq { display: none; align-items: flex-end; gap: 2px; width: 14px; height: 14px; margin-right: 6px; vertical-align: -1px; }
+.is-playing .sp-eq { display: inline-flex; }
+.sp-eq i { flex: 1; height: 100%; background: var(--sp-green); transform-origin: bottom; animation: sp-bar 0.9s ease-in-out infinite; }
+.sp-eq i:nth-child(2) { animation-delay: -0.3s; }
+.sp-eq i:nth-child(3) { animation-delay: -0.6s; }
+
+/* --- Bannière en bichromie --- */
+.sp-banner {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 16px;
+  min-height: clamp(280px, 34vw, 440px);
+  padding: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  border-radius: var(--sp-radius-card);
+  background: var(--sp-banner-dark, #1e3264);
+  isolation: isolate;
+}
+.sp-banner > svg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.sp-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 75%); }
+.sp .sp-banner__title { margin: 0; color: var(--sp-hi, var(--sp-ink)); font: 900 var(--sp-display-size)/0.9 var(--sp-font); letter-spacing: var(--sp-tracking-tight); }
+
+/* --- Keyframes --- */
+@keyframes sp-bar { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+/* --- Focus clavier : contour blanc --- */
+.sp :focus-visible { outline: 2px solid var(--sp-ink); outline-offset: 2px; }
+.sp-shortcut__link:focus-visible { outline: none; }
+.sp-shortcut__link:focus-visible::after { outline: 2px solid var(--sp-ink); outline-offset: -2px; border-radius: var(--sp-radius-shortcut); }
+.sp-card__link:focus-visible { outline: none; }
+.sp-card__link:focus-visible::after { outline: 2px solid var(--sp-ink); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp *, .sp *::before, .sp *::after,
+  .sp-tint {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

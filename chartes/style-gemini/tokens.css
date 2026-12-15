@@ -1,0 +1,264 @@
+/* ============================================================
+   STYLE GEMINI — reconstitué de mémoire (2026-11-17). Valeurs ≈ à vérifier.
+   Fond anthracite, tout est gris. La couleur (bleu, violet, rose)
+   n'apparaît qu'au moment de l'IA : salut, réflexion, activité.
+   ============================================================ */
+
+:root {
+  /* --- Neutres (thème sombre, par défaut) --- */
+  --gm-bg: #131314;
+  --gm-surface: #1e1f20;        /* ≈ rail, champ de saisie, cartes */
+  --gm-surface-2: #282a2c;      /* ≈ bulle de l'utilisateur, survol */
+  --gm-surface-3: #333537;      /* ≈ survol appuyé */
+  --gm-ink: #e3e3e3;            /* texte principal */
+  --gm-ink-2: #8e918f;          /* ≈ texte secondaire (≈ 5,8:1 sur le fond) */
+  --gm-line: #444746;           /* ≈ filets, contour au focus du champ */
+  --gm-focus: #a8c7fa;          /* ≈ anneau de focus clavier */
+
+  /* --- Les trois teintes de l'IA : voisines sur le cercle, jamais de gris entre elles --- */
+  --gm-blue: #4285f4;
+  --gm-violet: #9b72cb;
+  --gm-rose: #d96570;
+
+  /* --- Typographie --- */
+  /* Google Sans est propriétaire → Outfit (Google Fonts). */
+  --gm-font: "Outfit", "Google Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --gm-size-hello: clamp(36px, 6vw, 56px);
+  --gm-size-body: 16px;
+  --gm-line-body: 1.75;         /* ≈ réponses aérées */
+  --gm-size-sm: 14px;
+  --gm-size-xs: 12px;
+  --gm-weight: 400;
+  --gm-weight-medium: 500;
+
+  /* --- Formes : tout en pilule --- */
+  --gm-radius-input: 32px;      /* champ de saisie */
+  --gm-radius-chip: 16px;       /* puces et cartes de suggestion */
+  --gm-radius-bubble: 24px;     /* bulle de l'utilisateur */
+  --gm-col: 760px;              /* ≈ largeur de la colonne de lecture */
+  --gm-rail: 72px;              /* ≈ largeur du rail d'icônes */
+
+  /* --- Mouvement : doux, 0,3–0,5 s --- */
+  --gm-ease: cubic-bezier(0.2, 0, 0, 1);
+  --gm-ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gm-dur-ui: 0.3s;
+  --gm-dur-slow: 0.5s;
+  --gm-dur-reveal: 3s;          /* révélation du salut */
+  --gm-dur-shimmer: 1.6s;       /* une boucle de chargement */
+}
+
+/* --- Base : posée sur <body class="gm"> --- */
+.gm {
+  margin: 0;
+  background: var(--gm-bg);
+  color: var(--gm-ink);
+  font: var(--gm-weight) var(--gm-size-body)/1.5 var(--gm-font);
+  -webkit-font-smoothing: antialiased;
+}
+.gm button, .gm input, .gm textarea { font: inherit; color: inherit; }
+.gm .gm-muted { color: var(--gm-ink-2); }
+
+/* Thème clair (≈) : poser sur <body class="gm gm--clair"> */
+.gm.gm--clair {
+  --gm-bg: #ffffff;
+  --gm-surface: #f0f4f9;
+  --gm-surface-2: #e9eef6;
+  --gm-surface-3: #dde3ea;
+  --gm-ink: #1f1f1f;
+  --gm-ink-2: #444746;
+  --gm-line: #c4c7c5;
+  --gm-focus: #0b57d0;
+}
+
+/* --- Révélation par dégradé ---
+   Le dégradé fait 4 fois la largeur du mot ; son dernier quart a la
+   couleur du fond. En glissant de 100 % à 0 %, le mot sort de l'ombre.
+   La fin du dégradé lit var(--gm-bg) ici même : elle suit le thème. */
+.gm-reveal {
+  display: inline-block;
+  padding-bottom: 0.08em;       /* garde les jambages (j, g) dans la zone peinte */
+  background-image: linear-gradient(74deg,
+    var(--gm-blue) 0, var(--gm-violet) 9%, var(--gm-rose) 20%, var(--gm-rose) 24%,
+    var(--gm-violet) 35%, var(--gm-blue) 44%, var(--gm-violet) 50%, var(--gm-rose) 56%,
+    var(--gm-bg) 75%, var(--gm-bg) 100%);
+  background-size: 400% 100%;
+  background-position: 0 0;     /* état final : le mot visible */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gm-reveal var(--gm-dur-reveal) var(--gm-ease-reveal) 0.2s both;
+}
+.gm-hello {
+  margin: 0;
+  font-size: var(--gm-size-hello);
+  font-weight: var(--gm-weight-medium);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* --- Indicateur de réflexion : lignes arrondies qui scintillent --- */
+.gm-shimmer { display: grid; gap: 10px; padding: 6px 0; }
+.gm-shimmer__line {
+  display: block;
+  height: 14px;
+  border-radius: 8px;
+  background-image: linear-gradient(90deg,
+    var(--gm-surface-2) 0%, var(--gm-surface-2) 30%,
+    var(--gm-blue) 40%, var(--gm-violet) 50%, var(--gm-rose) 60%,
+    var(--gm-surface-2) 70%, var(--gm-surface-2) 100%);
+  background-size: 300% 100%;
+  opacity: 0.85;
+  animation: gm-shimmer var(--gm-dur-shimmer) linear infinite;
+}
+.gm-shimmer__line:nth-child(2) { width: 92%; animation-delay: 0.12s; }
+.gm-shimmer__line:nth-child(3) { width: 64%; animation-delay: 0.24s; }
+
+/* --- Marque d'activité de l'IA (pastille en dégradé, tourne pendant la réflexion) --- */
+.gm-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--gm-blue), var(--gm-violet), var(--gm-rose), var(--gm-blue));
+}
+.gm-mark.is-thinking { animation: gm-spin var(--gm-dur-shimmer) linear infinite; }
+
+/* --- Champ de saisie en pilule --- */
+.gm-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 8px 8px 8px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--gm-radius-input);
+  background: var(--gm-surface);
+  transition: background-color var(--gm-dur-ui) var(--gm-ease), border-color var(--gm-dur-ui) var(--gm-ease);
+}
+.gm-input:focus-within { background: var(--gm-surface-2); border-color: var(--gm-line); }
+.gm-input input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;                /* le focus est porté par la pilule entière */
+  font-size: var(--gm-size-body);
+}
+.gm-input input::placeholder { color: var(--gm-ink-2); }
+
+/* --- Boutons ronds (icônes, envoi) --- */
+.gm-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--gm-ink);
+  cursor: pointer;
+  transition: background-color var(--gm-dur-ui) var(--gm-ease), color var(--gm-dur-ui) var(--gm-ease);
+}
+.gm-icon-btn:hover { background: var(--gm-surface-3); }
+.gm-icon-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gm-icon-btn:disabled { color: var(--gm-ink-2); background: transparent; cursor: default; }
+
+/* --- Puces et cartes de suggestion --- */
+.gm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--gm-line);
+  border-radius: var(--gm-radius-chip);
+  background: transparent;
+  color: var(--gm-ink);
+  font-size: var(--gm-size-sm);
+  cursor: pointer;
+  transition: background-color var(--gm-dur-ui) var(--gm-ease);
+}
+.gm-chip:hover { background: var(--gm-surface-2); }
+.gm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 168px;
+  padding: 16px;
+  border: 0;
+  border-radius: var(--gm-radius-chip);
+  background: var(--gm-surface);
+  color: var(--gm-ink);
+  font-size: var(--gm-size-body);
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--gm-dur-ui) var(--gm-ease);
+}
+.gm-card:hover { background: var(--gm-surface-3); }
+.gm-card__icon {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gm-bg);
+}
+.gm-card__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Bulle de l'utilisateur (à droite, coin haut droit cassé) --- */
+.gm-bubble {
+  justify-self: end;
+  max-width: min(80%, 560px);
+  padding: 12px 18px;
+  border-radius: var(--gm-radius-bubble) 4px var(--gm-radius-bubble) var(--gm-radius-bubble);
+  background: var(--gm-surface-2);
+  overflow-wrap: anywhere;
+}
+
+/* --- Bouton discret (texte) --- */
+.gm-ghost {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--gm-radius-chip);
+  background: transparent;
+  color: var(--gm-ink-2);
+  font-size: var(--gm-size-sm);
+  cursor: pointer;
+  transition: background-color var(--gm-dur-ui) var(--gm-ease), color var(--gm-dur-ui) var(--gm-ease);
+}
+.gm-ghost:hover { background: var(--gm-surface); color: var(--gm-ink); }
+
+/* --- Apparition en fondu (réponses) --- */
+.gm-fade-in { animation: gm-fade-in var(--gm-dur-slow) var(--gm-ease) both; }
+
+/* --- Keyframes --- */
+@keyframes gm-reveal { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes gm-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes gm-spin { to { transform: rotate(360deg); } }
+@keyframes gm-fade-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* --- Focus clavier --- */
+.gm :focus-visible { outline: 2px solid var(--gm-focus); outline-offset: 2px; }
+.gm .gm-input:focus-within { outline: 2px solid var(--gm-focus); outline-offset: 2px; }
+.gm .gm-input input:focus-visible { outline: none; }   /* un seul anneau : celui de la pilule */
+
+/* --- Mouvement réduit : salut visible d'emblée, lignes immobiles --- */
+@media (prefers-reduced-motion: reduce) {
+  .gm *, .gm *::before, .gm *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .gm .gm-reveal { animation: none !important; background-position: 0 0; }
+  .gm .gm-shimmer__line { animation: none !important; background-position: 50% 0; }
+  .gm .gm-mark.is-thinking { animation: none !important; }
+}

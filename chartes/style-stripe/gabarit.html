@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabarit — style Stripe</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; }
+    .wrap { max-width: var(--st-page); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+
+    /* Zone d'en-tête : la bande inclinée couvre tout le contenu ; le padding du bas
+       (= tan 12° × largeur + 30 px) laisse la diagonale passer sous le titre. */
+    .zone { position: relative; isolation: isolate; overflow: hidden; padding-bottom: calc(21.3vw + 30px); }
+    .zone-in { position: relative; } /* surtout pas de z-index : le titre doit « voir » la bande */
+
+    .nav { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 8px 8px 8px 18px;
+           border-radius: var(--st-radius-pill); background: rgb(255 255 255 / 0.82);
+           -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
+           box-shadow: var(--st-shadow-sm); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; min-width: 0; font-weight: 700; font-size: 17px;
+            letter-spacing: -0.02em; color: var(--st-navy); white-space: nowrap; }
+    .logo span { overflow: hidden; text-overflow: ellipsis; }
+    .logo i { width: 22px; height: 22px; border-radius: 6px; flex: none;
+              background: linear-gradient(135deg, var(--st-g1), var(--st-g3) 55%, var(--st-g2)); }
+    .links { display: flex; gap: 2px; margin-left: 12px; }
+    .links a { padding: 8px 12px; border-radius: var(--st-radius-pill); color: var(--st-navy); font-weight: 500; font-size: 15px; }
+    .links a:hover { color: var(--st-slate); }
+    .nav-cta { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+
+    .hero-title { max-width: 11em; margin: clamp(56px, 10vw, 128px) 0 0; padding-bottom: 8px; }
+
+    /* Cartes qui chevauchent le bas de la bande */
+    .over { position: relative; z-index: 1; margin-top: -21vw; display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 24px; align-items: start; }
+    .intro { padding: clamp(24px, 4vw, 44px); display: grid; gap: 20px; }
+    .lead { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .small { font-size: 14px; color: var(--st-slate-2); }
+
+    .dash { padding: 24px; display: grid; gap: 14px; }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; }
+    .dash-num { font-size: clamp(28px, 3.4vw, 36px); font-weight: 600; letter-spacing: -0.02em;
+                color: var(--st-navy); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .dash-chart { width: 100%; height: 72px; display: block; }
+    .dash-goal { display: flex; justify-content: space-between; font-size: 14px; }
+    .dash-bar { height: 8px; border-radius: 99px; background: var(--st-bg-2); overflow: hidden; }
+    .dash-bar i { display: block; width: 72%; height: 100%; border-radius: inherit; transform-origin: 0 50%;
+                  background: linear-gradient(90deg, var(--st-g3), var(--st-g1), var(--st-g4));
+                  animation: st-grow 1.2s var(--st-ease) 0.4s both; }
+    .dash-list { list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid var(--st-line); }
+    .dash-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center;
+                    padding: 10px 0; border-bottom: 1px solid var(--st-line); font-size: 14px; }
+    .dash-list b { font-weight: 600; color: var(--st-navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    /* Trois cartes */
+    .feat { padding-top: clamp(80px, 10vw, 128px); padding-bottom: clamp(56px, 8vw, 96px); }
+    .feat h2 { max-width: 20ch; margin: 10px 0 40px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px; }
+    .grid3 .st-card { display: grid; gap: 12px; align-content: start; }
+    .ico { width: 40px; height: 40px; border-radius: 10px; }
+    .grid3 p { font-size: 15px; }
+
+    /* Section sombre inclinée */
+    .dev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 64px);
+           align-items: center; padding-bottom: clamp(80px, 10vw, 120px); }
+    .dev h2 { margin: 10px 0 16px; }
+    .dev p { margin-bottom: 24px; }
+
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 28px;
+            padding-bottom: 36px; border-top: 1px solid var(--st-line); font-size: 14px; color: var(--st-slate-2); }
+
+    @media (max-width: 860px) { .over, .dev { grid-template-columns: 1fr; } }
+    @media (max-width: 760px) { .links, .hide-sm { display: none; } }
+    @media (max-width: 420px) {
+      .nav { padding-left: 14px; gap: 8px; }
+      .logo { font-size: 16px; gap: 8px; }
+      .nav-cta .st-btn { padding: 8px 14px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body class="st">
+
+  <!-- ===== Zone d'en-tête : bande inclinée + titre fondu dans la couleur ===== -->
+  <div class="zone">
+    <div class="st-band" aria-hidden="true"><canvas id="st-canvas"></canvas></div>
+    <div class="zone-in wrap">
+      <header class="nav">
+        <a class="logo" href="#"><i aria-hidden="true"></i><span>VotreProduit</span></a>
+        <nav class="links" aria-label="Navigation principale">
+          <a href="#produits">Produits</a>
+          <a href="#produits">Solutions</a>
+          <a href="#developpeurs">Développeurs</a>
+          <a href="#produits">Tarifs</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="st-btn st-btn--ghost hide-sm" href="#">Se connecter<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+          <a class="st-btn" href="#">Commencer<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+        </div>
+      </header>
+      <h1 class="st-burn hero-title">Des paiements qui avancent avec vous</h1>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== Cartes qui chevauchent la diagonale ===== -->
+    <section class="over wrap" aria-label="Présentation">
+      <div class="st-card st-card--float intro st-rise">
+        <p class="st-eyebrow">Plateforme de paiement</p>
+        <p class="lead">VotreProduit réunit l'encaissement, la facturation et les virements dans une seule interface, pour vendre en ligne comme en boutique.</p>
+        <div class="actions">
+          <a class="st-btn" href="#">Commencer<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+          <a class="st-btn st-btn--ghost" href="#">Contacter l'équipe<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+        </div>
+        <p class="small">Sans engagement. Tarifs à l'usage. Survolez les liens : la flèche s'allonge.</p>
+      </div>
+
+      <div class="st-card st-card--float dash st-rise" style="animation-delay: 0.08s;" role="group" aria-label="Exemple de tableau de bord fictif">
+        <div class="dash-top"><span>Volume net · 30 jours</span><span class="st-pill">+18,2&nbsp;%</span></div>
+        <div class="dash-num">12&#8239;480,50&nbsp;€</div>
+        <svg class="dash-chart" viewBox="0 0 300 72" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ligne" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" style="stop-color: var(--st-g3)"/>
+              <stop offset=".55" style="stop-color: var(--st-g1)"/>
+              <stop offset="1" style="stop-color: var(--st-g4)"/>
+            </linearGradient>
+            <linearGradient id="aire" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" style="stop-color: var(--st-g3); stop-opacity: .18"/>
+              <stop offset="1" style="stop-color: var(--st-g3); stop-opacity: 0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 58 C30 54 45 40 70 44 S110 30 135 34 S175 18 200 24 S250 8 300 6 V72 H0Z" fill="url(#aire)"/>
+          <path d="M0 58 C30 54 45 40 70 44 S110 30 135 34 S175 18 200 24 S250 8 300 6" fill="none" stroke="url(#ligne)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="dash-goal"><span>Objectif mensuel</span><b style="color: var(--st-navy);">72&nbsp;%</b></div>
+        <div class="dash-bar"><i></i></div>
+        <ul class="dash-list">
+          <li><span>Abonnement annuel</span><b>49,00&nbsp;€</b><span class="st-pill">Réussi</span></li>
+          <li><span>Commande n°&nbsp;1042</span><b>128,90&nbsp;€</b><span class="st-pill">Réussi</span></li>
+          <li><span>Atelier du jeudi</span><b>35,00&nbsp;€</b><span class="st-pill">Réussi</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Trois cartes ===== -->
+    <section class="feat wrap" id="produits">
+      <p class="st-eyebrow">Une plateforme, trois briques</p>
+      <h2>Tout ce qu'il faut pour encaisser, facturer et reverser</h2>
+      <div class="grid3">
+        <article class="st-card st-card--hover">
+          <span class="ico" aria-hidden="true" style="background: linear-gradient(135deg, var(--st-g1), var(--st-g3));"></span>
+          <h3>Paiements</h3>
+          <p>Cartes, virements et portefeuilles mobiles, dans une seule intégration.</p>
+          <a class="st-link" href="#">En savoir plus<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+        </article>
+        <article class="st-card st-card--hover">
+          <span class="ico" aria-hidden="true" style="background: linear-gradient(135deg, var(--st-g3), var(--st-g2));"></span>
+          <h3>Abonnements</h3>
+          <p>Facturation récurrente, essais gratuits et relances automatiques.</p>
+          <a class="st-link" href="#">En savoir plus<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+        </article>
+        <article class="st-card st-card--hover">
+          <span class="ico" aria-hidden="true" style="background: linear-gradient(135deg, var(--st-g4), var(--st-g1));"></span>
+          <h3>Virements</h3>
+          <p>Reversez l'argent à vos partenaires, chaque jour ou chaque semaine.</p>
+          <a class="st-link" href="#">En savoir plus<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Section sombre inclinée (même angle) ===== -->
+    <section class="st-dark" id="developpeurs">
+      <div class="wrap dev">
+        <div>
+          <p class="st-eyebrow">Pour les développeurs</p>
+          <h2>Une API claire, des exemples qui marchent</h2>
+          <p>Des bibliothèques pour les langages courants, un mode test complet et une documentation où chaque exemple se copie tel quel.</p>
+          <div class="actions">
+            <a class="st-btn" href="#">Lire la documentation<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+            <a class="st-btn st-btn--ghost" href="#">Voir les exemples<svg class="st-arrow" viewBox="0 0 10 10" aria-hidden="true"><path class="st-arrow__stem" d="M0 5h7"/><path class="st-arrow__head" d="M1 1l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <pre class="st-code" tabindex="0" aria-label="Exemple de code fictif"><code><span class="c">// Encaisser 49 € avec l'API fictive de VotreProduit</span>
+<span class="k">const</span> paiement = <span class="k">await</span> votreProduit.paiements.<span class="f">creer</span>({
+  montant: <span class="n">4900</span>,        <span class="c">// en centimes</span>
+  devise: <span class="s">"eur"</span>,
+  description: <span class="s">"Abonnement annuel"</span>,
+});
+
+<span class="c">// Réponse</span>
+{ statut: <span class="s">"réussi"</span>, id: <span class="s">"pai_7Qd2"</span> }</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© 2026 VotreProduit</span>
+    <span>Construit avec le skill style-stripe</span>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hex2rgb = h => {
+      h = h.replace('#', '').trim();
+      if (h.length === 3) h = [...h].map(c => c + c).join('');
+      const n = parseInt(h, 16);
+      return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+    };
+
+    /* Shader repris d'atlas.html : trois couches de bruit simplex très lentes
+       décident du poids de chaque couleur ; mélange en OKLab si u_ok = 1. */
+    const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 u_r; uniform float u_t; uniform float u_ok;
+uniform vec3 u_c0; uniform vec3 u_c1; uniform vec3 u_c2; uniform vec3 u_c3;
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}
+vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){
+  const vec2 C=vec2(1./6.,1./3.); const vec4 D=vec4(0.,.5,1.,2.);
+  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);
+  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);
+  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+  i=mod289(i);
+  vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+  float n_=.142857142857; vec3 ns=n_*D.wyz-D.xzx;
+  vec4 j=p-49.*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.*x_);
+  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.-abs(x)-abs(y);
+  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+  vec4 s0=floor(b0)*2.+1.; vec4 s1=floor(b1)*2.+1.; vec4 sh=-step(h,vec4(0.));
+  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+  vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+  p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+  vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.); m=m*m;
+  return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+}
+vec3 toOk(vec3 c){ c=pow(c,vec3(2.2));
+  float l=.4122214708*c.r+.5363325363*c.g+.0514459929*c.b;
+  float m=.2119034982*c.r+.6806995451*c.g+.1073969566*c.b;
+  float s=.0883024619*c.r+.2817188376*c.g+.6299787005*c.b;
+  l=pow(max(l,0.),1./3.); m=pow(max(m,0.),1./3.); s=pow(max(s,0.),1./3.);
+  return vec3(.2104542553*l+.7936177850*m-.0040720468*s, 1.9779984951*l-2.4285922050*m+.4505937099*s, .0259040371*l+.7827717662*m-.8086757660*s); }
+vec3 fromOk(vec3 c){
+  float l=c.x+.3963377774*c.y+.2158037573*c.z; float m=c.x-.1055613458*c.y-.0638541728*c.z; float s=c.x-.0894841775*c.y-1.2914855480*c.z;
+  l=l*l*l; m=m*m*m; s=s*s*s;
+  vec3 r=vec3(4.0767416621*l-3.3077115913*m+.2309699292*s, -1.2684380046*l+2.6097574011*m-.3413193965*s, -.0041960863*l-.7034186147*m+1.7076147010*s);
+  return pow(clamp(r,0.,1.),vec3(1./2.2)); }
+void main(){
+  vec2 uv=gl_FragCoord.xy/u_r; vec2 p=vec2(uv.x*u_r.x/u_r.y,uv.y)*1.1; float t=u_t;
+  float n1=snoise(vec3(p*vec2(.6,1.2),t*.05));
+  float n2=snoise(vec3(p*vec2(1.,.7)+5.,t*.04));
+  float n3=snoise(vec3(p*.8-9.,t*.06));
+  vec3 a=u_c0,b=u_c1,c=u_c2,d=u_c3;
+  if(u_ok>.5){a=toOk(a);b=toOk(b);c=toOk(c);d=toOk(d);}
+  vec3 col=mix(a,b,smoothstep(-.3,.5,n1));
+  col=mix(col,c,smoothstep(-.1,.6,n2)*.9);
+  col=mix(col,d,smoothstep(.05,.7,n3)*.85);
+  if(u_ok>.5) col=fromOk(col);
+  gl_FragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+
+    /* Classe Field reprise d'atlas.html. Adaptations : vitesse (--st-flow),
+       calcul en demi-résolution (le dégradé est lisse), secours = fond CSS de .st-band. */
+    class Field {
+      constructor(cv) {
+        this.cv = cv; this.ok = 1; this.speed = 1; this.visible = false;
+        this.t0 = performance.now() - Math.random() * 60000;
+        const gl = cv.getContext('webgl', { antialias: false });
+        if (!gl) { cv.style.display = 'none'; return; }
+        this.gl = gl;
+        const prog = gl.createProgram();
+        [[gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'], [gl.FRAGMENT_SHADER, FS]].forEach(([type, src]) => {
+          const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error('Shader :', gl.getShaderInfoLog(sh));
+          gl.attachShader(prog, sh);
+        });
+        gl.linkProgram(prog); gl.useProgram(prog);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        this.u = {};
+        ['r', 't', 'ok', 'c0', 'c1', 'c2', 'c3'].forEach(n => { this.u[n] = gl.getUniformLocation(prog, 'u_' + n); });
+        if ('IntersectionObserver' in window) {
+          /* arrêt hors écran */
+          new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) this.loop(); }).observe(cv);
+        } else { this.visible = true; this.loop(); }
+      }
+      setColors(arr) { this.cols = arr.map(hex2rgb); this.draw(); }
+      draw() {
+        const gl = this.gl; if (!gl || !this.cols) return;
+        const d = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
+        const w = Math.max(1, (this.cv.clientWidth * d) | 0), h = Math.max(1, (this.cv.clientHeight * d) | 0);
+        if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+        gl.viewport(0, 0, w, h); gl.uniform2f(this.u.r, w, h);
+        /* mouvement réduit : image fixe */
+        gl.uniform1f(this.u.t, RM ? 30 : (performance.now() - this.t0) / 1000 * this.speed);
+        gl.uniform1f(this.u.ok, this.ok);
+        this.cols.forEach((c, i) => gl.uniform3fv(this.u['c' + i], c));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      loop() {
+        if (this.raf) return;
+        const f = () => { this.raf = 0; if (!this.visible) return; this.draw(); if (!RM) this.raf = requestAnimationFrame(f); };
+        f();
+      }
+    }
+
+    const cv = document.getElementById('st-canvas');
+    if (!cv) return;
+    const css = getComputedStyle(document.documentElement);
+    const secours = ['#EF008F', '#6EC3F4', '#7038FF', '#FFBA27'];
+    const couleurs = ['--st-g1', '--st-g2', '--st-g3', '--st-g4'].map((v, i) => css.getPropertyValue(v).trim() || secours[i]);
+    const champ = new Field(cv);
+    champ.speed = parseFloat(css.getPropertyValue('--st-flow')) || 1;
+    champ.ok = 1; /* mélange OKLab : passages plus lumineux que le sRGB */
+    champ.setColors(couleurs);
+    addEventListener('resize', () => champ.draw());
+  })();
+  </script>
+</body>
+</html>
